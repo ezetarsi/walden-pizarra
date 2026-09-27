@@ -1,0 +1,990 @@
+/*
+ * Nodos de Walden · Pizarra.
+ * Cada nodo define --accent (hex) y --wz-radius en su raíz (.wz-node); todos los tintes
+ * salen de color-mix() para que funcionen igual en tema oscuro y claro.
+ */
+
+/* ───────────── Ancho automático por tipo (el ancho fijo inline de React Flow lo pisa) ───────────── */
+.react-flow__node-system { width: 260px; }
+.react-flow__node-note { width: 220px; }
+.react-flow__node-module { width: 220px; }
+.react-flow__node-actor { width: 150px; }
+.react-flow__node-text { width: max-content; min-width: 40px; max-width: 640px; }
+.react-flow__node-text.wz-fixed-w { max-width: none; }
+
+/* El foco de teclado se muestra con el anillo del nodo (no con el outline rectangular). */
+.react-flow__node:focus-visible:has(> .wz-node) { outline: none; }
+.react-flow__node:focus-visible > .wz-node .wz-sel-ring { opacity: 1; }
+
+/* ───────────── Raíz y cuerpo ───────────── */
+.wz-node {
+  --accent: #8b5cf6;
+  --wz-radius: 18px;
+  --accent-line: color-mix(in oklab, var(--accent) 30%, var(--line));
+  --accent-text: color-mix(in oklab, var(--accent) 62%, var(--fg));
+  position: relative;
+  width: 100%;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.wz-body {
+  position: relative;
+  animation: wz-node-pop 280ms cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
+}
+.wz-node--zone,
+.wz-node--zone > .wz-body {
+  height: 100%;
+}
+.wz-node--zone > .wz-body {
+  animation: wz-node-fade 320ms ease-out backwards;
+}
+
+.wz-card {
+  position: relative;
+  border-radius: var(--wz-radius);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.wz-spacer { flex: 1 1 auto; }
+
+/* ───────────── Anillo de selección / destino de conexión / hover ───────────── */
+.wz-sel-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--wz-radius);
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 0 32px -6px color-mix(in oklab, var(--accent) calc(var(--glow-strength) + 45%), transparent);
+  transition: opacity 160ms ease;
+}
+.wz-node.is-selected .wz-sel-ring { opacity: 1; }
+.react-flow__node:hover > .wz-node:not(.is-selected):not(.wz-node--zone) .wz-sel-ring {
+  opacity: 0.3;
+}
+.wz-node.is-target .wz-sel-ring {
+  opacity: 1;
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 0 0 7px color-mix(in oklab, var(--accent) 22%, transparent),
+    0 0 40px -4px color-mix(in oklab, var(--accent) 70%, transparent);
+  animation: wz-target-pulse 1.1s ease-in-out infinite;
+}
+.wz-node--zone .wz-sel-ring {
+  box-shadow:
+    0 0 0 1.5px var(--accent),
+    0 0 60px -18px color-mix(in oklab, var(--accent) calc(var(--glow-strength) + 30%), transparent);
+}
+
+/* ───────────── Presencia remota ───────────── */
+.wz-remote-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: calc(var(--wz-radius) + 6px);
+  border: 2px solid var(--c);
+  box-shadow: 0 0 18px -6px var(--c);
+  pointer-events: none;
+  animation: wz-node-fade 200ms ease-out;
+}
+.wz-remote-ring.is-second {
+  inset: -10px;
+  border-radius: calc(var(--wz-radius) + 10px);
+  opacity: 0.85;
+}
+.wz-remote-edit {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  overflow: visible;
+  pointer-events: none;
+  /* Resplandor fijo en la caja (no un filter sobre el trazo animado, que se recalculaba en cada frame). */
+  border-radius: calc(var(--wz-radius) + 6px);
+  box-shadow: 0 0 10px -3px color-mix(in oklab, var(--c) 55%, transparent);
+}
+.wz-remote-edit rect {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+  animation: wz-dash-run 0.9s linear infinite;
+}
+.wz-remote-avatars {
+  position: absolute;
+  top: -12px;
+  left: -10px;
+  z-index: 5;
+  display: flex;
+  pointer-events: none;
+  animation: wz-node-pop 220ms ease-out backwards;
+}
+.wz-remote-avatars > * + * { margin-left: -6px; }
+
+.wz-typing {
+  --on: #fff;
+  position: absolute;
+  left: 12px;
+  bottom: calc(100% + 12px);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  max-width: 280px;
+  padding: 0 10px 0 3px;
+  border-radius: 999px;
+  background: var(--c);
+  color: var(--on);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px -8px var(--c);
+  pointer-events: none;
+  animation: wz-fade-up 200ms ease-out;
+}
+.wz-typing__avatar {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--on) 22%, transparent);
+  font-size: 9px;
+  font-weight: 700;
+}
+.wz-typing__text { overflow: hidden; text-overflow: ellipsis; }
+.wz-typing__dots { display: inline-flex; gap: 2px; }
+.wz-typing__dots i {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.4;
+  animation: wz-typing-dot 1.2s ease-in-out infinite;
+}
+.wz-typing__dots i:nth-child(2) { animation-delay: 0.15s; }
+.wz-typing__dots i:nth-child(3) { animation-delay: 0.3s; }
+
+/* ───────────── Votos y comentarios ───────────── */
+.wz-badges {
+  position: absolute;
+  top: -12px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  gap: 4px;
+}
+.wz-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-solid);
+  color: var(--fg-muted);
+  font: 600 11px/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transition: transform 120ms ease, color 120ms ease, border-color 120ms ease, background-color 120ms ease;
+}
+.wz-badge:hover {
+  transform: translateY(-1px);
+  color: var(--fg);
+  border-color: color-mix(in oklab, var(--accent) 50%, var(--line-strong));
+}
+.wz-badge:active { transform: translateY(0) scale(0.96); }
+.wz-badge.is-mine {
+  color: var(--accent-text);
+  background: color-mix(in oklab, var(--accent) 16%, var(--surface-solid));
+  border-color: color-mix(in oklab, var(--accent) 55%, transparent);
+}
+.wz-badge:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ───────────── Handles de conexión ───────────── */
+.wz-node .react-flow__handle.wz-handle {
+  width: 12px;
+  height: 12px;
+  min-width: 12px;
+  min-height: 12px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--node-bg);
+  opacity: 0;
+  z-index: 6;
+  transition: opacity 140ms ease, scale 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+/* Sin conexiones habilitadas (ej. modo presentación): no mostrar puntos. */
+.wz-node .react-flow__handle.wz-handle:not(.connectable) { visibility: hidden; }
+/* Área de agarre más cómoda que el punto visible. */
+.wz-node .react-flow__handle.wz-handle::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border-radius: 999px;
+}
+.react-flow__node:hover > .wz-node .wz-handle,
+.wz-node.is-selected .wz-handle { opacity: 1; }
+.wz-node.is-connecting .wz-handle { opacity: 0.7; }
+.wz-node.is-target .wz-handle { opacity: 1; }
+.wz-node .react-flow__handle.wz-handle:hover,
+.wz-node .react-flow__handle.wz-handle.connectingfrom,
+.wz-node .react-flow__handle.wz-handle.connectingto {
+  opacity: 1;
+  scale: 1.3;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 25%, transparent);
+}
+
+/* ───────────── Redimensionado ───────────── */
+/* Solo ancho: bordes laterales invisibles (con línea al pasar) + grip abajo a la derecha. */
+.wz-node .react-flow__resize-control.line.wz-resize-x {
+  width: 10px;
+  border: 0;
+  background: transparent;
+  z-index: 5;
+}
+.wz-node .react-flow__resize-control.line.wz-resize-x::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 50%;
+  width: 2px;
+  translate: -50% 0;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+.wz-node .react-flow__resize-control.line.wz-resize-x:hover::after { opacity: 0.9; }
+.wz-node .react-flow__resize-control.handle.wz-resize-grip,
+.wz-node .react-flow__resize-control.handle.wz-resize-handle {
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--accent);
+  border-radius: 3.5px;
+  background: var(--node-bg);
+  box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.45);
+  z-index: 7;
+}
+.wz-node .react-flow__resize-control.handle.wz-resize-grip { cursor: ew-resize; }
+.wz-node .react-flow__resize-control.line.wz-resize-line {
+  border: 0;
+  background: transparent;
+}
+.wz-node .react-flow__resize-control.line.wz-resize-line.left,
+.wz-node .react-flow__resize-control.line.wz-resize-line.right { width: 12px; }
+.wz-node .react-flow__resize-control.line.wz-resize-line.top,
+.wz-node .react-flow__resize-control.line.wz-resize-line.bottom { height: 12px; }
+
+/* ───────────── Texto editable ───────────── */
+.wz-et {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.wz-et__ph {
+  color: var(--fg-subtle);
+  font-weight: 500;
+}
+.wz-grow {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--accent) 8%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--accent) 60%, transparent),
+    0 0 0 4px color-mix(in oklab, var(--accent) 14%, transparent);
+}
+.wz-grow::after {
+  content: attr(data-value);
+  grid-area: 1 / 1 / 2 / 2;
+  min-width: 0;
+  visibility: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.wz-grow > .wz-grow__input {
+  grid-area: 1 / 1 / 2 / 2;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  resize: none;
+  overflow: hidden;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  text-transform: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  caret-color: var(--accent);
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.wz-grow > .wz-grow__input::placeholder {
+  color: var(--fg-subtle);
+  opacity: 1;
+}
+/*
+ * React Flow oculta (visibility: hidden, inline) cada nodo hasta medirlo, y un campo oculto no
+ * puede recibir el foco: un nodo recién creado que entra directo en edición perdía las primeras
+ * teclas. Con nodeOrigin [0,0] la posición no depende de la medida, así que mostrarlo antes es
+ * seguro. El editor toma el foco en el mismo commit en que se monta.
+ */
+.react-flow__node:has(.wz-grow__input) { visibility: visible !important; }
+
+.wz-ghost-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  height: 22px;
+  padding: 0 8px 0 6px;
+  border-radius: 7px;
+  border: 1px dashed color-mix(in oklab, var(--accent) 40%, var(--line-strong));
+  background: transparent;
+  color: var(--fg-muted);
+  font: 500 11.5px/1 var(--font-sans);
+  cursor: pointer;
+  animation: wz-node-fade 160ms ease-out;
+  transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+.wz-ghost-add:hover {
+  color: var(--accent-text);
+  border-color: color-mix(in oklab, var(--accent) 70%, transparent);
+  background: color-mix(in oklab, var(--accent) 10%, transparent);
+}
+.wz-ghost-add:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wz-clamp-2,
+.wz-clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.wz-clamp-2 { -webkit-line-clamp: 2; line-clamp: 2; }
+.wz-clamp-3 { -webkit-line-clamp: 3; line-clamp: 3; }
+
+/* ───────────── Sistema ───────────── */
+.wz-sys {
+  --status: #0ea5e9;
+  padding: 14px 14px 13px;
+  border: 1px solid var(--accent-line);
+  background:
+    radial-gradient(130% 80% at 0% 0%, color-mix(in oklab, var(--accent) 17%, transparent) 0%, transparent 58%),
+    linear-gradient(180deg, var(--node-bg-2), var(--node-bg));
+  box-shadow: var(--node-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+.wz-sys__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wz-sys__disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 30% 24%, color-mix(in oklab, var(--accent) 50%, white) 0%, var(--accent) 48%, color-mix(in oklab, var(--accent) 62%, black) 100%);
+  box-shadow:
+    0 12px 26px -12px var(--accent),
+    0 0 0 4px color-mix(in oklab, var(--accent) 13%, transparent),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 -6px 12px -6px rgba(0, 0, 0, 0.35);
+  transition: filter 200ms ease;
+}
+.wz-sys__disc svg { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25)); }
+.wz-sys__titles {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+.wz-sys__titles > .wz-et,
+.wz-sys__titles > .wz-grow { align-self: stretch; }
+.wz-sys__title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.018em;
+}
+.wz-sys__desc {
+  margin-top: 11px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--fg-muted);
+}
+.wz-sys__ghost { margin-top: 10px; }
+
+/* Estados */
+.wz-sys.is-reemplazar {
+  border: 1.5px dashed color-mix(in oklab, var(--status) 70%, transparent);
+  background:
+    repeating-linear-gradient(135deg, color-mix(in oklab, var(--status) 6%, transparent) 0 9px, transparent 9px 18px),
+    linear-gradient(180deg, var(--node-bg-2), var(--node-bg));
+}
+.wz-sys.is-reemplazar .wz-sys__disc { filter: saturate(0.45) brightness(0.92); }
+.wz-sys.is-reemplazar .wz-chip { filter: saturate(0.5); }
+.wz-sys.is-reemplazar .wz-sys__title { color: color-mix(in oklab, var(--fg) 88%, var(--status)); }
+
+.wz-sys.is-externo {
+  border: 1.5px solid color-mix(in oklab, var(--status) 62%, transparent);
+  background:
+    radial-gradient(130% 80% at 0% 0%, color-mix(in oklab, var(--accent) 15%, transparent) 0%, transparent 58%),
+    linear-gradient(180deg, color-mix(in oklab, var(--status) 5%, var(--node-bg-2)), var(--node-bg));
+}
+
+.wz-sys.is-nuevo {
+  border: 1.5px dashed color-mix(in oklab, var(--status) 72%, transparent);
+}
+/*
+ * Halo que "respira" en los sistemas propuestos. La sombra es fija (en un pseudo-elemento) y
+ * solo se anima su opacidad, que la resuelve el compositor: animar el box-shadow repintaba
+ * el nodo en cada frame, para siempre. La sombra exterior no pinta dentro de la caja.
+ */
+.wz-sys.is-nuevo::after {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 36px -8px color-mix(in oklab, var(--status) 90%, transparent);
+  opacity: 0.35;
+  animation: wz-breathe 3.8s ease-in-out infinite;
+}
+
+.wz-sys.is-construccion { border-color: color-mix(in oklab, var(--status) 45%, var(--line)); }
+.wz-sys__tape {
+  position: absolute;
+  top: -1px;
+  left: 22px;
+  right: 22px;
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+  background: repeating-linear-gradient(135deg, var(--status) 0 7px, color-mix(in oklab, var(--status) 20%, #111) 7px 14px);
+  opacity: 0.9;
+}
+
+.wz-sys.is-produccion {
+  border-color: color-mix(in oklab, var(--status) 48%, var(--line));
+  box-shadow:
+    var(--node-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 0 0 1px color-mix(in oklab, var(--status) 12%, transparent);
+}
+
+/* Badge de estado */
+.wz-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  height: 20px;
+  padding: 0 8px 0 6px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--s) 32%, transparent);
+  background: color-mix(in oklab, var(--s) 15%, transparent);
+  color: color-mix(in oklab, var(--s) 68%, var(--fg));
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.wz-status.is-dashed {
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--s) 65%, transparent);
+}
+.wz-live-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--s);
+  position: relative;
+}
+/* Onda "en vivo": un disco que se agranda y se desvanece (transform + opacity → compositor). */
+.wz-live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--s);
+  opacity: 0;
+  animation: wz-live 2s ease-out infinite;
+}
+
+/* Chips de capacidades */
+.wz-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 11px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.wz-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  height: 21px;
+  padding: 0 7px;
+  border-radius: 7px;
+  border: 1px solid color-mix(in oklab, var(--accent) 20%, transparent);
+  background: color-mix(in oklab, var(--accent) 11%, transparent);
+  color: color-mix(in oklab, var(--accent) 50%, var(--fg));
+  font-size: 11px;
+  font-weight: 550;
+}
+.wz-chip > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wz-chip--more {
+  border-color: var(--line);
+  background: var(--surface-2);
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ───────────── Nota ───────────── */
+.wz-note {
+  --tint: 15%;
+  padding: 13px 14px 12px;
+  border: 1px solid color-mix(in oklab, var(--accent) 32%, transparent);
+  background:
+    linear-gradient(180deg,
+      color-mix(in oklab, var(--accent) calc(var(--tint) + 6%), var(--node-bg)) 0%,
+      color-mix(in oklab, var(--accent) var(--tint), var(--node-bg)) 70%);
+  box-shadow: var(--node-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.wz-note::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  width: 36px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--accent);
+  opacity: 0.9;
+}
+.wz-note__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+  margin-bottom: 6px;
+  color: var(--accent-text);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.wz-note__head > svg { flex: none; }
+.wz-note__title {
+  font-size: 14.5px;
+  font-weight: 650;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+}
+.wz-note__desc {
+  margin-top: 7px;
+  color: color-mix(in oklab, var(--fg) 80%, transparent);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* Descripción con viñetas */
+.wz-rich { display: block; }
+.wz-rich__p,
+.wz-rich__li { display: block; }
+.wz-rich__li {
+  position: relative;
+  padding-left: 14px;
+}
+.wz-rich__li + .wz-rich__li { margin-top: 2px; }
+.wz-rich__dot {
+  position: absolute;
+  left: 1px;
+  top: 0;
+  color: var(--accent);
+  font-weight: 900;
+}
+.wz-rich__gap {
+  display: block;
+  height: 0.55em;
+}
+
+/* ───────────── Metadatos ───────────── */
+.wz-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 11px;
+  min-height: 20px;
+}
+.wz-tag {
+  color: var(--fg-muted);
+  font-size: 11px;
+  font-weight: 550;
+}
+.wz-prio {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 19px;
+  padding: 0 7px 0 6px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--p) 16%, transparent);
+  color: color-mix(in oklab, var(--p) 72%, var(--fg));
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  white-space: nowrap;
+}
+.wz-owner { display: inline-flex; flex: none; }
+.wz-link {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  color: var(--fg-muted);
+  transition: color 120ms ease, background-color 120ms ease;
+}
+.wz-link:hover {
+  color: var(--accent-text);
+  background: color-mix(in oklab, var(--accent) 14%, transparent);
+}
+.wz-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ───────────── Módulo ───────────── */
+.wz-mod {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid var(--accent-line);
+  background: linear-gradient(180deg, var(--node-bg-2), var(--node-bg));
+  box-shadow: var(--node-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.wz-mod__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
+  background: linear-gradient(140deg, color-mix(in oklab, var(--accent) 28%, transparent), color-mix(in oklab, var(--accent) 9%, transparent));
+  color: var(--accent-text);
+}
+.wz-mod__main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 34px;
+}
+.wz-mod__title {
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.wz-mod__desc {
+  margin-top: 2px;
+  color: var(--fg-muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+.wz-mod > .wz-owner { margin-top: 6px; }
+
+.wz-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.wz-progress__track {
+  flex: 1 1 auto;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--fg) 10%, transparent);
+}
+.wz-progress__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--accent) 65%, white), var(--accent));
+  box-shadow: 0 0 10px -2px var(--accent);
+  transition: width 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wz-progress__label {
+  min-width: 30px;
+  color: var(--fg-muted);
+  font: 600 10.5px/1 var(--font-mono);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.wz-progress.is-done .wz-progress__label { color: var(--success); }
+
+/* ───────────── Persona ───────────── */
+.wz-actor {
+  --who: var(--accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 12px 14px;
+  border: 1px solid color-mix(in oklab, var(--who) 22%, var(--line));
+  background:
+    radial-gradient(100% 60% at 50% 0%, color-mix(in oklab, var(--who) 14%, transparent), transparent 70%),
+    color-mix(in oklab, var(--node-bg) 94%, transparent);
+  box-shadow: var(--node-shadow);
+  text-align: center;
+}
+.wz-actor__avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: radial-gradient(circle at 30% 24%, color-mix(in oklab, var(--who) 52%, white), var(--who) 50%, color-mix(in oklab, var(--who) 62%, black));
+  box-shadow:
+    0 0 0 3px var(--node-bg),
+    0 0 0 5px color-mix(in oklab, var(--who) 55%, transparent),
+    0 14px 30px -12px var(--who);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.wz-actor__linked {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--node-bg);
+  color: var(--who);
+  box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.4);
+}
+.wz-actor__name {
+  align-self: stretch;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.wz-actor__role {
+  align-self: stretch;
+  margin-top: 3px;
+  color: var(--fg-muted);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+.wz-actor__ghost { align-self: center; }
+
+/* ───────────── Zona ───────────── */
+.wz-zone {
+  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: var(--wz-radius);
+  border: 1.5px dashed color-mix(in oklab, var(--accent) 48%, transparent);
+  background:
+    radial-gradient(80% 55% at 0% 0%, color-mix(in oklab, var(--accent) 11%, transparent), transparent 70%),
+    color-mix(in oklab, var(--accent) 4%, transparent);
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+.wz-node--zone.is-selected .wz-zone {
+  border-style: solid;
+  border-color: color-mix(in oklab, var(--accent) 75%, transparent);
+  background:
+    radial-gradient(80% 55% at 0% 0%, color-mix(in oklab, var(--accent) 14%, transparent), transparent 70%),
+    color-mix(in oklab, var(--accent) 6%, transparent);
+}
+.wz-zone__header {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: calc(100% - 28px);
+  margin: 14px 0 0 14px;
+  padding: 7px 10px 7px 8px;
+  border-radius: 14px;
+  cursor: grab;
+  transition: background-color 150ms ease;
+}
+.react-flow__node.dragging .wz-zone__header { cursor: grabbing; }
+.wz-zone__header:hover { background: color-mix(in oklab, var(--accent) 10%, transparent); }
+.wz-zone__order {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 30px;
+  height: 30px;
+  margin-top: 1px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on, #fff);
+  font: 700 13px/1 var(--font-mono);
+  box-shadow: 0 8px 18px -8px var(--accent), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.wz-zone__titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.wz-zone__title {
+  color: color-mix(in oklab, var(--accent) 38%, var(--fg));
+  font-size: 24px;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+}
+.wz-zone__desc {
+  max-width: 560px;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--fg-muted);
+  font-size: 13px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wz-zone__grip {
+  flex: none;
+  margin-top: 6px;
+  color: var(--fg-subtle);
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+.wz-zone__header:hover .wz-zone__grip,
+.wz-node--zone.is-selected .wz-zone__grip { opacity: 1; }
+.wz-node--zone .wz-badges { top: 18px; right: 18px; }
+
+/* ───────────── Texto ───────────── */
+.wz-textnode {
+  padding: 4px 8px;
+  border-radius: var(--wz-radius);
+  color: var(--fg);
+  transition: background-color 150ms ease;
+}
+.wz-textnode.has-accent { color: color-mix(in oklab, var(--accent) 72%, var(--fg)); }
+.react-flow__node:hover > .wz-node .wz-textnode { background: color-mix(in oklab, var(--fg) 4%, transparent); }
+.wz-textnode .wz-et__ph { font-weight: inherit; opacity: 0.7; }
+
+/* ───────────── Tema claro: ajustes finos ───────────── */
+[data-theme='light'] .wz-note { --tint: 20%; }
+[data-theme='light'] .wz-sys,
+[data-theme='light'] .wz-mod {
+  box-shadow: var(--node-shadow), 0 1px 0 rgba(15, 23, 42, 0.02);
+}
+[data-theme='light'] .wz-badge { box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.25); }
+/*
+ * Contraste del texto teñido (AA, ≥ 4.5:1 en texto chico). En claro, mezclar 62–72% del acento
+ * con el texto casi negro dejaba los acentos claros (amarillo, lima, ámbar) en ~3.5–4.2:1
+ * (cabecera «IDEA» de la nota, «Plataforma externa», prioridad «Media»). Con 45–50% el peor
+ * caso (amarillo) queda ≥ 5.6:1 y el tono se sigue reconociendo. El tema oscuro ya pasa.
+ */
+[data-theme='light'] .wz-node { --accent-text: color-mix(in oklab, var(--accent) 45%, var(--fg)); }
+[data-theme='light'] .wz-status { color: color-mix(in oklab, var(--s) 50%, var(--fg)); }
+[data-theme='light'] .wz-prio { color: color-mix(in oklab, var(--p) 50%, var(--fg)); }
+
+/* ───────────── Animaciones ───────────── */
+@keyframes wz-node-pop {
+  from { opacity: 0; transform: scale(0.92) translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes wz-node-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes wz-fade-up {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes wz-dash-run {
+  to { stroke-dashoffset: -24; }
+}
+@keyframes wz-typing-dot {
+  0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-2px); }
+}
+@keyframes wz-live {
+  0% { transform: scale(1); opacity: 0.65; }
+  70%, 100% { transform: scale(3); opacity: 0; }
+}
+@keyframes wz-breathe {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+@keyframes wz-target-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wz-body,
+  .wz-node--zone > .wz-body,
+  .wz-remote-ring,
+  .wz-remote-avatars,
+  .wz-typing,
+  .wz-ghost-add,
+  .wz-sys.is-nuevo::after,
+  .wz-node.is-target .wz-sel-ring,
+  .wz-live-dot::after,
+  .wz-typing__dots i,
+  .wz-remote-edit rect {
+    animation: none !important;
+  }
+  .wz-sel-ring,
+  .wz-handle,
+  .wz-badge,
+  .wz-progress__fill {
+    transition: none !important;
+  }
+}

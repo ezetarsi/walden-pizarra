@@ -1,0 +1,460 @@
+/*
+ * Plan de implementación (/plan) y tarjeta del dashboard. Prefijo .pl-*.
+ * Solo tokens de src/styles.css: funciona en claro y oscuro.
+ */
+
+@keyframes pl-stripes {
+  to { background-position: 28px 0; }
+}
+@keyframes pl-glow {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand-2) 55%, transparent), 0 0 18px color-mix(in oklab, var(--brand-2) 55%, transparent); }
+  50% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--brand-2) 0%, transparent), 0 0 26px color-mix(in oklab, var(--brand-2) 75%, transparent); }
+}
+@keyframes pl-sheet-in-right {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes pl-sheet-in-up {
+  from { transform: translateY(32px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.pl-section {
+  scroll-margin-top: 84px;
+}
+
+/* Tarjeta base (misma familia que .wp-card del dashboard). */
+.pl-card {
+  background: color-mix(in oklab, var(--surface-solid) 94%, transparent);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 0 0 color-mix(in oklab, white 4%, transparent) inset, var(--node-shadow);
+}
+.pl-card-interactive {
+  transition: border-color 200ms ease, box-shadow 250ms ease, transform 250ms ease;
+}
+.pl-card-interactive:hover {
+  border-color: color-mix(in oklab, var(--brand) 45%, var(--line));
+  box-shadow: 0 22px 50px -28px color-mix(in oklab, var(--brand) 70%, transparent);
+}
+
+/* Número grande del contador. */
+.pl-countdown-num {
+  font-size: clamp(64px, 11vw, 112px);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ───────────────────────────── Chips de estado ───────────────────────────── */
+
+.pl-status {
+  --s: var(--fg-subtle);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  border-radius: 999px;
+  font-weight: 600;
+  background: color-mix(in oklab, var(--s) 15%, transparent);
+  color: color-mix(in oklab, var(--s) 72%, var(--fg));
+  border: 1px solid color-mix(in oklab, var(--s) 28%, transparent);
+}
+.pl-status[data-status='hecho'] { --s: var(--success); }
+.pl-status[data-status='en_curso'] { --s: var(--brand); }
+.pl-status[data-status='bloqueado'] { --s: var(--danger); }
+.pl-status[data-status='pendiente'] { --s: var(--fg-subtle); background: transparent; }
+
+/* Chip de tarea clickeable (dolores, pedidos). */
+.pl-item-chip {
+  --a: var(--brand);
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 3px 10px 3px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg);
+  background: color-mix(in oklab, var(--a) 10%, var(--surface-solid));
+  border: 1px solid color-mix(in oklab, var(--a) 30%, var(--line));
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+.pl-item-chip:hover {
+  border-color: color-mix(in oklab, var(--a) 65%, transparent);
+  background: color-mix(in oklab, var(--a) 18%, var(--surface-solid));
+}
+.pl-item-chip-dot {
+  height: 7px;
+  width: 7px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--a);
+}
+.pl-item-chip[data-status='hecho'] .pl-item-chip-dot {
+  background: var(--success);
+}
+
+/* ───────────────────────────── Timeline ───────────────────────────── */
+
+.pl-scroll {
+  scrollbar-width: thin;
+  border-radius: 0 0 22px 22px;
+}
+.pl-scroll:focus {
+  outline: none;
+}
+
+.pl-row {
+  border-bottom: 1px solid var(--line);
+}
+.pl-row-head {
+  border-bottom-color: transparent;
+}
+.pl-lane-cell {
+  background: color-mix(in oklab, var(--surface-solid) 97%, transparent);
+  border-right: 1px solid var(--line);
+  box-shadow: 8px 0 16px -14px rgba(0, 0, 0, 0.45);
+}
+
+.pl-weekgrid {
+  background-image: linear-gradient(to right, var(--line) 0 1px, transparent 1px);
+  background-size: var(--wk) 100%;
+}
+.pl-curweek {
+  background: color-mix(in oklab, var(--brand) 6%, transparent);
+}
+.pl-monthline {
+  width: 1px;
+  background: var(--line-strong);
+}
+.pl-weektick {
+  margin-left: 4px;
+  white-space: nowrap;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--fg-subtle);
+  font-variant-numeric: tabular-nums;
+}
+.pl-weektick-now {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* Congelamiento: banda rayada sutil. */
+.pl-freeze {
+  background:
+    repeating-linear-gradient(-45deg, color-mix(in oklab, var(--info) 13%, transparent) 0 2px, transparent 2px 9px),
+    color-mix(in oklab, var(--info) 5%, transparent);
+  border-left: 1px dashed color-mix(in oklab, var(--info) 45%, transparent);
+  border-right: 1px dashed color-mix(in oklab, var(--info) 45%, transparent);
+}
+
+.pl-phase-seg {
+  --a: var(--brand);
+  border-radius: 8px;
+  color: color-mix(in oklab, var(--a) 70%, var(--fg));
+  background: linear-gradient(90deg, color-mix(in oklab, var(--a) 26%, transparent), color-mix(in oklab, var(--a) 12%, transparent));
+  border: 1px solid color-mix(in oklab, var(--a) 40%, transparent);
+  cursor: default;
+}
+
+/* Hoy y arranque */
+.pl-todayline {
+  left: -1px;
+  width: 2px;
+  background: var(--brand);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--brand) 70%, transparent);
+  border-radius: 2px;
+}
+.pl-todaypill {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  padding: 2px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 16px;
+  box-shadow: 0 4px 14px -4px color-mix(in oklab, var(--brand) 80%, transparent);
+}
+.pl-launchline {
+  width: 0;
+  border-left: 2px dashed color-mix(in oklab, var(--brand-2) 75%, transparent);
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--brand-2) 60%, transparent));
+}
+
+/* Hitos */
+.pl-marker {
+  position: absolute;
+  display: inline-flex;
+  height: 20px;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--fg-muted);
+  transform: translateX(-6px);
+  border-radius: 6px;
+  cursor: default;
+}
+.pl-marker[data-left='true'] {
+  flex-direction: row-reverse;
+  transform: translateX(calc(-100% + 6px));
+}
+.pl-marker[data-kind='arranque'] {
+  transform: translateX(-11px);
+  color: var(--fg);
+  font-weight: 700;
+}
+.pl-marker[data-kind='arranque'][data-left='true'] {
+  transform: translateX(calc(-100% + 11px));
+}
+.pl-marker[data-kind='evento'] {
+  color: var(--fg-subtle);
+}
+.pl-marker[data-done='true'] .pl-marker-text {
+  color: var(--fg-subtle);
+}
+.pl-marker-freeze {
+  color: color-mix(in oklab, var(--info) 70%, var(--fg));
+  font-weight: 600;
+}
+.pl-diamond {
+  height: 10px;
+  width: 10px;
+  margin: 0 1px;
+  flex-shrink: 0;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  background: var(--surface-solid);
+  border: 2px solid var(--brand);
+}
+.pl-marker[data-done='true'] .pl-diamond,
+.pl-diamond[data-done='true'] {
+  background: var(--success);
+  border-color: var(--success);
+}
+.pl-rocket {
+  display: grid;
+  height: 22px;
+  width: 22px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+  animation: pl-glow 2.4s ease-in-out infinite;
+}
+
+/* Barras */
+.pl-bar {
+  --a: var(--brand);
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 550;
+  text-align: left;
+  cursor: pointer;
+  isolation: isolate;
+  transition: transform 150ms ease, box-shadow 200ms ease, filter 150ms ease;
+}
+.pl-bar:hover,
+.pl-bar:focus-visible {
+  z-index: 3;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -10px color-mix(in oklab, var(--a) 80%, transparent);
+}
+.pl-bar[data-clip-start='true'] {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.pl-bar[data-clip-end='true'] {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.pl-bar[data-status='pendiente'] {
+  color: var(--fg);
+  background: color-mix(in oklab, var(--a) 17%, var(--surface-solid));
+  border: 1.5px solid color-mix(in oklab, var(--a) 60%, transparent);
+}
+.pl-bar[data-status='hecho'] {
+  color: var(--on-a);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--a) 88%, white), var(--a));
+  border: 1px solid color-mix(in oklab, var(--a) 75%, black);
+}
+.pl-bar[data-status='en_curso'] {
+  color: var(--fg);
+  background: color-mix(in oklab, var(--a) 12%, var(--surface-solid));
+  border: 1.5px solid var(--a);
+}
+.pl-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: var(--p);
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(-45deg, color-mix(in oklab, white 16%, transparent) 0 7px, transparent 7px 14px),
+    color-mix(in oklab, var(--a) 48%, var(--surface-solid));
+  background-size: 28px 100%, auto;
+  animation: pl-stripes 1.1s linear infinite;
+}
+.pl-bar[data-status='bloqueado'] {
+  color: var(--fg);
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in oklab, var(--danger) 22%, var(--surface-solid)) 0 6px,
+    color-mix(in oklab, var(--danger) 8%, var(--surface-solid)) 6px 12px
+  );
+  border: 1.5px solid var(--danger);
+}
+.pl-bar[data-status='bloqueado'] svg {
+  color: var(--danger);
+}
+.pl-bar-star {
+  position: relative;
+  flex-shrink: 0;
+  color: color-mix(in oklab, var(--a) 80%, var(--fg));
+}
+.pl-bar[data-status='hecho'] .pl-bar-star {
+  color: var(--on-a);
+  opacity: 0.85;
+}
+.pl-bar-text {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pl-bar-out {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  color: var(--fg-muted);
+  font-weight: 500;
+  pointer-events: none;
+}
+.pl-bar-out-r {
+  left: calc(100% + 6px);
+}
+.pl-bar-out-l {
+  right: calc(100% + 6px);
+}
+.pl-bar:hover .pl-bar-out,
+.pl-bar:focus-visible .pl-bar-out {
+  color: var(--fg);
+}
+
+/* Leyenda */
+.pl-swatch {
+  --a: #8b5cf6;
+  display: inline-block;
+  height: 12px;
+  width: 22px;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+.pl-swatch[data-status='hecho'] { background: var(--a); }
+.pl-swatch[data-status='pendiente'] {
+  background: color-mix(in oklab, var(--a) 12%, var(--surface-solid));
+  border: 1.5px solid color-mix(in oklab, var(--a) 55%, transparent);
+}
+.pl-swatch[data-status='en_curso'] {
+  border: 1.5px solid var(--a);
+  background:
+    linear-gradient(90deg, transparent 60%, color-mix(in oklab, var(--a) 12%, var(--surface-solid)) 60%),
+    repeating-linear-gradient(-45deg, color-mix(in oklab, white 16%, transparent) 0 3px, transparent 3px 6px),
+    color-mix(in oklab, var(--a) 48%, var(--surface-solid));
+}
+.pl-swatch[data-status='bloqueado'] {
+  border: 1.5px solid var(--danger);
+  background: repeating-linear-gradient(-45deg, color-mix(in oklab, var(--danger) 25%, transparent) 0 3px, transparent 3px 6px);
+}
+.pl-swatch-freeze {
+  background:
+    repeating-linear-gradient(-45deg, color-mix(in oklab, var(--info) 30%, transparent) 0 2px, transparent 2px 5px),
+    color-mix(in oklab, var(--info) 8%, transparent);
+  border: 1px dashed color-mix(in oklab, var(--info) 55%, transparent);
+}
+
+/* ───────────────────────────── Agenda (celular) ───────────────────────────── */
+
+.pl-agenda-week[data-now='true'] {
+  border-color: color-mix(in oklab, var(--brand) 55%, transparent);
+  box-shadow: 0 18px 44px -26px color-mix(in oklab, var(--brand) 80%, transparent);
+}
+.pl-agenda-row {
+  --a: var(--brand);
+  border-left: 3px solid var(--a);
+}
+.pl-agenda-row[data-status='bloqueado'] {
+  border-left-color: var(--danger);
+}
+
+/* ───────────────────────────── Detalle (hoja lateral) ───────────────────────────── */
+
+.pl-sheet {
+  position: fixed;
+  z-index: 901;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-solid);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--panel-shadow);
+  inset: auto 0 0 0;
+  max-height: 88dvh;
+  border-radius: 22px 22px 0 0;
+  animation: pl-sheet-in-up 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (min-width: 640px) {
+  .pl-sheet {
+    inset: 12px 12px 12px auto;
+    width: min(460px, calc(100vw - 24px));
+    max-height: none;
+    border-radius: 22px;
+    animation-name: pl-sheet-in-right;
+  }
+}
+.pl-quote {
+  position: relative;
+  border-left: 3px solid color-mix(in oklab, var(--brand) 70%, transparent);
+  background: color-mix(in oklab, var(--brand) 7%, transparent);
+}
+
+/* ───────────────────────────── Bitácora ───────────────────────────── */
+
+.pl-log-line {
+  background: linear-gradient(to bottom, var(--line-strong), transparent);
+}
+.pl-log-icon {
+  --k: var(--brand);
+  color: var(--k);
+  background: color-mix(in oklab, var(--k) 14%, var(--surface-solid));
+  border: 1px solid color-mix(in oklab, var(--k) 35%, transparent);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-bar-fill,
+  .pl-rocket,
+  .pl-sheet {
+    animation: none !important;
+  }
+  .pl-bar,
+  .pl-card-interactive {
+    transition: none;
+  }
+}

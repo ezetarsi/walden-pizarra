@@ -1,0 +1,180 @@
+/*
+ * Aristas de Walden · Pizarra. Cada arista define --edge (hex del acento) en su <g>.
+ */
+
+/* ───────────── Trazo ───────────── */
+.wz-edge .wz-edge__halo {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-opacity: 0;
+  pointer-events: none;
+  transition: stroke-opacity 160ms ease;
+}
+.react-flow__edge:hover .wz-edge .wz-edge__halo { stroke-opacity: 0.14; }
+.wz-edge.is-selected .wz-edge__halo { stroke-opacity: 0.26; }
+.react-flow__edge:focus-visible .wz-edge .wz-edge__halo { stroke-opacity: 0.3; }
+
+.wz-edge .react-flow__edge-path.wz-edge__path {
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-width 140ms ease;
+}
+.react-flow__edge:hover .wz-edge .react-flow__edge-path.wz-edge__path { stroke-width: 2.6; }
+.wz-edge.is-selected .react-flow__edge-path.wz-edge__path { stroke-width: 2.8; }
+/* Punteadas: "hormiguitas" al seleccionar. */
+.wz-edge.is-dashed.is-selected .react-flow__edge-path.wz-edge__path {
+  animation: wz-edge-march 1.1s linear infinite;
+}
+/* "Relación" es la más neutra: un poco más tenue en reposo. */
+.wz-edge--relacion:not(.is-selected) .react-flow__edge-path.wz-edge__path { stroke-opacity: 0.85; }
+
+/* ───────────── Partículas ───────────── */
+.wz-edge__particles { pointer-events: none; }
+.wz-edge__particle-glow {
+  fill: var(--edge);
+  opacity: 0.28;
+}
+.wz-edge__particle-core {
+  fill: color-mix(in oklab, var(--edge) 45%, white);
+}
+.wz-edge__particle.is-reverse .wz-edge__particle-core {
+  fill: color-mix(in oklab, var(--edge) 75%, white);
+}
+
+/* ───────────── Etiqueta ───────────── */
+.wz-edge-label-wrap {
+  position: absolute;
+  z-index: 1;
+  pointer-events: all;
+}
+.wz-edge-label {
+  --accent: var(--edge);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 240px;
+  min-height: 24px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--edge) 38%, var(--line));
+  /*
+   * Casi opaco y SIN backdrop-filter: con un fondo al ~80% el desenfoque casi no se nota, y cada
+   * etiqueta se volvía su propia superficie de filtro dentro del viewport transformado
+   * (re-desenfocada en cada frame de paneo/zoom y cada vez que una partícula pasaba debajo).
+   */
+  background: color-mix(in oklab, var(--surface-solid) 94%, transparent);
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.5);
+  color: var(--fg);
+  font: 600 11.5px/1.25 var(--font-sans);
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  animation: wz-edge-label-in 160ms ease-out;
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+.wz-edge-label:hover { border-color: color-mix(in oklab, var(--edge) 65%, transparent); }
+.wz-edge-label.is-selected {
+  border-color: var(--edge);
+  box-shadow:
+    0 0 0 3px color-mix(in oklab, var(--edge) 22%, transparent),
+    0 6px 18px -8px rgba(0, 0, 0, 0.5);
+}
+.wz-edge-label:focus-visible {
+  outline: 2px solid var(--edge);
+  outline-offset: 2px;
+}
+.wz-edge-label__dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--edge);
+  box-shadow: 0 0 8px color-mix(in oklab, var(--edge) 70%, transparent);
+}
+.wz-edge-label__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wz-edge-label.is-ghost {
+  gap: 4px;
+  padding: 3px 9px 3px 7px;
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--edge) 55%, transparent);
+  color: var(--fg-muted);
+  font-weight: 550;
+}
+.wz-edge-label.is-ghost:hover {
+  color: color-mix(in oklab, var(--edge) 65%, var(--fg));
+  background: color-mix(in oklab, var(--edge) 12%, var(--surface-solid));
+}
+.wz-edge-label.is-editing {
+  min-width: 90px;
+  max-width: 280px;
+  padding: 3px 8px;
+  cursor: text;
+  border-color: var(--edge);
+}
+/* El editor inline hereda la tipografía de la píldora, sin la "caja" de los nodos. */
+.wz-edge-label.is-editing .wz-grow {
+  flex: 1 1 auto;
+  background: transparent;
+  box-shadow: none;
+  white-space: normal;
+}
+.wz-edge-label.is-editing .wz-grow__input,
+.wz-edge-label.is-editing .wz-grow::after { text-align: center; }
+
+[data-theme='light'] .wz-edge-label { box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.22); }
+
+/* ───────────── Línea de conexión en curso ───────────── */
+.wz-connline__halo {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-opacity: 0.16;
+}
+.wz-connline__path {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.wz-connline__path.is-dashed { animation: wz-edge-march 0.9s linear infinite; }
+.wz-connline__start {
+  fill: var(--edge);
+}
+.wz-connline__end {
+  fill: var(--bg);
+  stroke: var(--edge);
+  stroke-width: 2.5;
+}
+.wz-connline.is-snapped .wz-connline__end {
+  fill: var(--edge);
+  stroke: color-mix(in oklab, var(--edge) 35%, white);
+}
+.wz-connline.is-invalid .wz-connline__path,
+.wz-connline.is-invalid .wz-connline__end { stroke: var(--danger); }
+
+/* ───────────── Animaciones ───────────── */
+@keyframes wz-edge-march {
+  to { stroke-dashoffset: -28; }
+}
+@keyframes wz-edge-label-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wz-edge__particles { display: none; }
+  .wz-edge.is-dashed.is-selected .react-flow__edge-path.wz-edge__path,
+  .wz-connline__path.is-dashed,
+  .wz-edge-label {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,232 @@
+/*
+ * Sistema de diseño de Walden · Pizarra.
+ * Tokens semánticos como variables CSS (tema oscuro por defecto, claro con
+ * [data-theme="light"] en <html>), expuestos a Tailwind vía @theme inline.
+ *
+ * Uso en Tailwind: bg-bg, bg-elev, bg-surface, bg-surface-2, bg-surface-3,
+ * text-fg, text-muted, text-subtle, border-line, border-line-strong,
+ * text-brand, bg-brand, ring-brand, text-success/warning/danger/info.
+ *
+ * Contraste (SPEC §7): --fg, --fg-muted y --fg-subtle se usan para texto y
+ * dan ≥ 4.5:1 sobre --bg, --surface-solid, --surface-2 y --surface-3 en ambos
+ * temas. --fg-subtle es el escalón más claro para texto (labels, metadatos,
+ * placeholders); no bajarlo sin volver a medir.
+ *
+ * Los estilos propios de cada módulo van en su propio .css (board.css,
+ * nodes.css, edges.css, inspector.css, ui.css…) importado desde sus componentes.
+ */
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a0b10;
+  --bg-elev: #10121a;
+  --surface: rgba(19, 21, 30, 0.78);
+  --surface-solid: #13151e;
+  --surface-2: #1a1d29;
+  --surface-3: #242837;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.15);
+  --fg: #eef0f6;
+  --fg-muted: #a0a7ba;
+  --fg-subtle: #8b92a6;
+  --brand: #8b5cf6;
+  --brand-2: #22d3ee;
+  --brand-fg: #ffffff;
+  --success: #10b981;
+  --warning: #f59e0b;
+  /* Texto de advertencia sobre el fondo (en oscuro alcanza con --warning). */
+  --warning-fg: #f59e0b;
+  --danger: #f43f5e;
+  /* Fondo de botones de peligro con texto blanco (≥ 4.5:1). */
+  --danger-strong: #e11d48;
+  --info: #38bdf8;
+  --grid-dot: rgba(255, 255, 255, 0.075);
+  --panel-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.65), 0 2px 8px -2px rgba(0, 0, 0, 0.4);
+  --node-shadow: 0 8px 28px -10px rgba(0, 0, 0, 0.7);
+  --glow-strength: 38%;
+  --node-bg: #151823;
+  --node-bg-2: #1b1f2c;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f5f9;
+  --bg-elev: #ffffff;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-solid: #ffffff;
+  --surface-2: #eef0f5;
+  --surface-3: #e3e6ee;
+  --line: rgba(15, 23, 42, 0.09);
+  --line-strong: rgba(15, 23, 42, 0.16);
+  --fg: #0f1320;
+  --fg-muted: #525b70;
+  --fg-subtle: #5f677b;
+  --brand: #7c3aed;
+  --brand-2: #0891b2;
+  --brand-fg: #ffffff;
+  --success: #059669;
+  --warning: #d97706;
+  /* ~5.0:1 sobre blanco (--warning se queda en ~3.2:1, sirve solo para íconos y bordes). */
+  --warning-fg: #b45309;
+  --danger: #e11d48;
+  --danger-strong: #e11d48;
+  --info: #0284c7;
+  --grid-dot: rgba(15, 23, 42, 0.12);
+  --panel-shadow: 0 12px 32px -14px rgba(15, 23, 42, 0.22), 0 2px 6px -2px rgba(15, 23, 42, 0.08);
+  --node-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.25);
+  --glow-strength: 22%;
+  --node-bg: #ffffff;
+  --node-bg-2: #f7f8fb;
+}
+
+@theme inline {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'Cascadia Code', monospace;
+
+  --color-bg: var(--bg);
+  --color-elev: var(--bg-elev);
+  --color-surface: var(--surface);
+  --color-surface-solid: var(--surface-solid);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-subtle: var(--fg-subtle);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-brand-fg: var(--brand-fg);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-warning-fg: var(--warning-fg);
+  --color-danger: var(--danger);
+  --color-danger-strong: var(--danger-strong);
+  --color-info: var(--info);
+
+  --shadow-panel: var(--panel-shadow);
+  --shadow-node: var(--node-shadow);
+
+  --animate-fade-in: fade-in 180ms ease-out;
+  --animate-pop-in: pop-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.94) translateY(4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Menos movimiento: sin flotes ni rebotes de entrada. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-pop-in {
+    animation: none;
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--brand) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid color-mix(in oklab, var(--brand) 70%, transparent);
+    outline-offset: 2px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-3) transparent;
+  }
+}
+
+@layer components {
+  /* Panel flotante con vidrio esmerilado (barras, inspector, menús). */
+  .glass {
+    background: var(--surface);
+    backdrop-filter: blur(12px) saturate(1.4);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    border: 1px solid var(--line);
+    box-shadow: var(--panel-shadow);
+  }
+  /* Texto con el degradé de marca. */
+  .text-gradient-brand {
+    background: linear-gradient(120deg, #a78bfa 0%, #818cf8 40%, #22d3ee 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-gradient-brand {
+    background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 45%, #06b6d4 100%);
+  }
+  /* Fondo con aurora sutil para pantallas de login/dashboard. */
+  .bg-aurora {
+    background:
+      radial-gradient(60rem 40rem at 10% -10%, color-mix(in oklab, #8b5cf6 22%, transparent), transparent 60%),
+      radial-gradient(50rem 36rem at 110% 10%, color-mix(in oklab, #06b6d4 16%, transparent), transparent 60%),
+      radial-gradient(40rem 30rem at 50% 120%, color-mix(in oklab, #6366f1 14%, transparent), transparent 60%),
+      var(--bg);
+  }
+  .bg-dots {
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+/* ───────────── React Flow: base de tema (el detalle vive en src/board/board.css) ───────────── */
+.react-flow {
+  --xy-background-color: var(--bg);
+  --xy-node-border-radius: 16px;
+  --xy-edge-stroke: var(--fg-subtle);
+  --xy-connectionline-stroke: var(--brand);
+  --xy-selection-background-color: color-mix(in oklab, var(--brand) 10%, transparent);
+  --xy-selection-border: 1px solid color-mix(in oklab, var(--brand) 55%, transparent);
+  --xy-minimap-background-color: var(--surface-solid);
+  --xy-minimap-mask-background-color: color-mix(in oklab, var(--bg) 70%, transparent);
+  --xy-controls-button-background-color: var(--surface-solid);
+  --xy-controls-button-color: var(--fg-muted);
+  --xy-controls-button-border-color: var(--line);
+  --xy-handle-background-color: var(--brand);
+  --xy-handle-border-color: var(--bg);
+}
+
+/*
+ * Zonas: el cuerpo NO captura el puntero (se puede paneo/seleccionar a través),
+ * solo el encabezado (.wz-drag-handle) y los controles de redimensionado.
+ * El mapeo StoredNode→Node de React Flow agrega className 'wz-zone-node'
+ * y dragHandle '.wz-drag-handle' a las zonas.
+ */
+.react-flow__node.wz-zone-node {
+  pointer-events: none !important;
+}
+.react-flow__node.wz-zone-node .wz-drag-handle,
+.react-flow__node.wz-zone-node .react-flow__resize-control,
+.react-flow__node.wz-zone-node .wz-interactive {
+  pointer-events: all;
+}

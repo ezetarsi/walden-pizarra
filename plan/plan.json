@@ -1,0 +1,1225 @@
+{
+  "version": 1,
+  "updatedAt": "2026-09-26T20:10:11-03:00",
+  "title": "Plan de implementación",
+  "subtitle": "Del relevamiento a un ERP funcionando antes de la temporada alta. Acá vamos marcando lo que se hizo, lo que sigue y lo que necesitamos de ustedes.",
+  "goal": {
+    "label": "Arranque del ERP",
+    "date": "2026-11-09",
+    "detail": "El ERP pasa a manejar el stock de Mercado Libre: artículos con proveedor y costo, publicaciones vinculadas sin duplicar, recepción de mercadería con escáner y el tablero de todas las mañanas. Ecomm-App sigue facturando hasta enero."
+  },
+  "focus": {
+    "start": "2026-09-21",
+    "end": "2026-11-29"
+  },
+  "phases": [
+    {
+      "id": "fase-0",
+      "short": "Fase 0",
+      "name": "Preparación",
+      "start": "2026-09-22",
+      "end": "2026-10-04",
+      "accent": "sky",
+      "objective": "Entender la operación, conseguir los accesos (Mercado Libre, Tienda Nube) y los datos (Ecomm-App, lista matriz, proveedores) y definir la arquitectura. Sin esto no se puede construir nada con datos reales."
+    },
+    {
+      "id": "fase-1",
+      "short": "Fase 1",
+      "name": "Núcleo operativo",
+      "start": "2026-10-05",
+      "end": "2026-11-08",
+      "accent": "violet",
+      "objective": "Que el lunes 9 de noviembre el ERP maneje el stock de Mercado Libre: artículos con proveedor y costo, publicaciones vinculadas sin duplicar, stock central (incluidos los envíos a FULL), cancelaciones FLEX bien resueltas, recepción de mercadería con escáner, tablero y alertas. Antes: ensayo con artículos reales, dos semanas de marcha blanca y decisión de sí o no el jueves 5/11."
+    },
+    {
+      "id": "fase-1b",
+      "short": "Fase 1b",
+      "name": "Afianzar el arranque",
+      "start": "2026-11-09",
+      "end": "2026-11-22",
+      "accent": "cyan",
+      "objective": "Acompañar al equipo día a día, corregir lo que aparezca, sumar la rentabilidad al tablero y, si la tienda ya está activa, sumar Tienda Nube al stock central. Nada nuevo grande antes del congelamiento de Black Friday."
+    },
+    {
+      "id": "fase-2",
+      "short": "Fase 2",
+      "name": "Facturación y adiós a Ecomm-App",
+      "start": "2026-11-23",
+      "end": "2027-01-29",
+      "accent": "rose",
+      "objective": "Guardia de temporada alta (del 23/11 al 10/1 solo correcciones) y, en paralelo, preparar lo que falta para apagar Ecomm-App: facturación con ARCA (ya con el CUIT de la SRL), devoluciones hasta la nota de crédito del proveedor, respuestas automáticas, precios y publicación automática en Tienda Nube. Se desarrolla sin tocar lo que funciona y se pone en marcha en enero."
+    },
+    {
+      "id": "fase-3",
+      "short": "Fase 3",
+      "name": "Mayorista",
+      "start": "2027-02-01",
+      "end": "2027-02-28",
+      "accent": "orange",
+      "objective": "Catálogo mayorista online con stock en vivo, lista por proveedor y marca, mínimos, descuentos por volumen y cuenta corriente, con los pedidos entrando directo al ERP. Chau pedidos por WhatsApp."
+    },
+    {
+      "id": "fase-4",
+      "short": "Fase 4",
+      "name": "WMS",
+      "start": "2027-03-01",
+      "end": "2027-04-30",
+      "accent": "emerald",
+      "objective": "Depósito ordenado por ubicaciones: picking, packing y despacho con escáner e inventario cíclico. Recién acá se puede reemplazar el doble control manual."
+    }
+  ],
+  "lanes": [
+    {
+      "id": "relevamiento",
+      "label": "Relevamiento y datos",
+      "accent": "sky"
+    },
+    {
+      "id": "plataforma",
+      "label": "Plataforma y accesos",
+      "accent": "indigo"
+    },
+    {
+      "id": "articulos",
+      "label": "Artículos y proveedores",
+      "accent": "violet"
+    },
+    {
+      "id": "ml",
+      "label": "Mercado Libre",
+      "accent": "yellow"
+    },
+    {
+      "id": "stock",
+      "label": "Stock y pedidos",
+      "accent": "cyan"
+    },
+    {
+      "id": "deposito",
+      "label": "Depósito",
+      "accent": "emerald"
+    },
+    {
+      "id": "tablero",
+      "label": "Tablero y alertas",
+      "accent": "pink"
+    },
+    {
+      "id": "tn",
+      "label": "Tienda Nube",
+      "accent": "blue"
+    },
+    {
+      "id": "equipo",
+      "label": "Puesta en marcha",
+      "accent": "amber"
+    },
+    {
+      "id": "facturacion",
+      "label": "Facturación ARCA",
+      "accent": "rose"
+    },
+    {
+      "id": "mayorista",
+      "label": "Mayorista",
+      "accent": "orange"
+    }
+  ],
+  "items": [
+    {
+      "id": "f0-relevamiento",
+      "title": "Relevamiento de la operación",
+      "detail": "Preguntas y respuestas en la pizarra: productos, depósito, envíos, facturación, devoluciones, reportes y mayorista. Valentin respondió las 28 preguntas y confirmó que ECOMAP es Ecomm-App.",
+      "phase": "fase-0",
+      "lane": "relevamiento",
+      "start": "2026-09-22",
+      "end": "2026-09-25",
+      "status": "hecho",
+      "owner": "ambos",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f0-pizarra",
+      "title": "Pizarra colaborativa online",
+      "detail": "Pizarra en tiempo real para relevar y diseñar juntos el nuevo ecosistema. Ya vive en el servidor de Azure, con respaldo diario: no depende de la oficina.",
+      "phase": "fase-0",
+      "lane": "plataforma",
+      "start": "2026-09-22",
+      "end": "2026-09-25",
+      "status": "hecho",
+      "owner": "sebigus",
+      "priority": "importante"
+    },
+    {
+      "id": "f0-plan",
+      "title": "Plan de implementación y timeline",
+      "detail": "Este plan: fases, fechas, prioridades, riesgos y lo que necesitamos de ustedes. Se actualiza a medida que avanzamos.",
+      "phase": "fase-0",
+      "lane": "relevamiento",
+      "start": "2026-09-26",
+      "end": "2026-09-26",
+      "status": "hecho",
+      "owner": "sebigus",
+      "priority": "importante"
+    },
+    {
+      "id": "f0-datos",
+      "title": "Exportar datos de Ecomm-App y la lista matriz",
+      "detail": "Artículos con SKU, EAN y variantes, stock, costos y precios desde Ecomm-App; la lista matriz de Excel; el Excel con el que hoy asignan proveedor a cada artículo; y un remito real con su Excel de control de recepción.",
+      "phase": "fase-0",
+      "lane": "relevamiento",
+      "start": "2026-09-28",
+      "end": "2026-10-04",
+      "status": "pendiente",
+      "owner": "walden",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f0-ecomm",
+      "title": "Confirmar convivencia con Ecomm-App",
+      "detail": "Verificar (con el soporte de Ecomm-App si hace falta) que se pueda apagar su sincronización de stock y seguir usando la facturación y las respuestas automáticas. Es clave: un solo sistema puede escribir el stock en Mercado Libre.",
+      "phase": "fase-0",
+      "lane": "relevamiento",
+      "start": "2026-09-28",
+      "end": "2026-10-02",
+      "status": "pendiente",
+      "owner": "walden",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f0-accesos-ml",
+      "title": "Cuenta de desarrollador de Mercado Libre",
+      "detail": "Crear la aplicación en developers.mercadolibre.com.ar con la cuenta vendedora de Walden (la de Brian), con permisos de publicaciones, pedidos y envíos, la dirección para recibir notificaciones y usuarios de prueba para testear sin tocar la cuenta real. Los usuarios de prueba sirven para publicaciones y stock, no para FLEX ni FULL.",
+      "phase": "fase-0",
+      "lane": "plataforma",
+      "start": "2026-09-28",
+      "end": "2026-10-02",
+      "status": "pendiente",
+      "owner": "ambos",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f0-dominio",
+      "title": "Dirección propia y segura para el ERP",
+      "detail": "Una dirección fija y segura (por ejemplo erp.sebigus.com.ar) en el servidor de Azure. Mercado Libre y Tienda Nube la necesitan para avisarnos cada venta y para autorizar la aplicación. De paso, la pizarra deja de usar el link temporal.",
+      "phase": "fase-0",
+      "lane": "plataforma",
+      "start": "2026-09-28",
+      "end": "2026-09-30",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f0-accesos-tn",
+      "title": "Acceso a Tienda Nube",
+      "detail": "Cuenta de socio para crear la aplicación, instalarla en la tienda de Walden (aunque todavía no esté activa) y una tienda de prueba para ensayar la sincronización.",
+      "phase": "fase-0",
+      "lane": "plataforma",
+      "start": "2026-09-28",
+      "end": "2026-10-02",
+      "status": "pendiente",
+      "owner": "ambos",
+      "priority": "importante"
+    },
+    {
+      "id": "f0-arquitectura",
+      "title": "Cómo se organiza el ERP y dónde probamos",
+      "detail": "Definir cómo se guardan artículos, variantes, SKU, códigos repetidos, proveedores, marcas, costos y packs, y armar un espacio de pruebas en el servidor de Azure que no toca lo real.",
+      "phase": "fase-0",
+      "lane": "plataforma",
+      "start": "2026-09-28",
+      "end": "2026-10-04",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f0-diseno-sync",
+      "title": "Diseño de la sincronización con Mercado Libre y Tienda Nube",
+      "detail": "Cómo el ERP lee publicaciones, ventas y cancelaciones, cómo manda el stock (separando el del depósito del de FULL) y cómo se recupera si Mercado Libre no avisa algo. Incluye armar las cuentas de prueba.",
+      "phase": "fase-0",
+      "lane": "ml",
+      "start": "2026-09-28",
+      "end": "2026-10-09",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f1-articulos",
+      "title": "Artículos, proveedores y marcas",
+      "detail": "Maestro de artículos con variantes, SKU, EAN (un mismo EAN puede ser de varias variantes), proveedor, marca, costo, packs por cantidad y unidades por bulto e inner. Importación desde Ecomm-App y la lista matriz, con cada artículo asignado a su proveedor. Dar de alta un artículo nuevo tiene que ser rápido (desde la recepción o a mano) y quedar listo para enlazarlo con su publicación.",
+      "phase": "fase-1",
+      "lane": "articulos",
+      "start": "2026-10-05",
+      "end": "2026-10-11",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "imprescindible",
+      "why": "“No tienen la función de asignarle un proveedor a los artículos, por lo que tenemos que hacerlo nosotros a través de fórmulas de Excel. Esto sería CLAVE mejorarlo.” — Valentin"
+    },
+    {
+      "id": "f1-ml-vincular",
+      "title": "Vincular publicaciones de Mercado Libre sin duplicar",
+      "detail": "Leer todas las publicaciones y variantes que ya existen y enlazarlas con los SKU del sistema. En esta fase el ERP nunca crea ni duplica publicaciones: las que no se puedan vincular salen en un reporte para revisarlas. El stock en FULL se muestra aparte (lo maneja Mercado Libre). Un mismo SKU puede tener varias publicaciones (clásica, premium, catálogo) y todas comparten el stock; las de packs descuentan la cantidad del pack. Las publicaciones nuevas que creen en Mercado Libre se detectan solas y piden vincularse con un clic.",
+      "phase": "fase-1",
+      "lane": "ml",
+      "start": "2026-10-05",
+      "end": "2026-10-23",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "imprescindible",
+      "why": "“Qué no puede fallar: que reconozca las publicaciones de Mercado Libre y Tienda Nube, que ya van a estar creadas y activas, y que no busque duplicar ninguna de ellas.” — Valentin"
+    },
+    {
+      "id": "f1-diagnostico",
+      "title": "Diagnóstico: cuántas publicaciones se vinculan solas",
+      "detail": "Apenas tengamos la app de Mercado Libre, leemos todas las publicaciones (sin tocar nada) y les mostramos cuántas se enlazan solas por SKU, cuáles no tienen SKU, cuáles lo tienen repetido y cuáles son packs.",
+      "phase": "fase-1",
+      "lane": "ml",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f1-usuarios",
+      "title": "Usuarios y permisos",
+      "detail": "Cada persona entra con su usuario. El depósito ve lo que necesita para recibir y preparar; la oficina ve también costos y rentabilidad.",
+      "phase": "fase-1",
+      "lane": "plataforma",
+      "start": "2026-10-12",
+      "end": "2026-10-16",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f1-costos-excel",
+      "title": "Costos y precios masivos por Excel",
+      "detail": "Subir un Excel para actualizar costos (y precios de referencia) de muchos artículos a la vez, con vista previa de los cambios antes de aplicarlos. Hoy se hace en Ecomm-App.",
+      "phase": "fase-1",
+      "lane": "articulos",
+      "start": "2026-10-12",
+      "end": "2026-10-16",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "importante"
+    },
+    {
+      "id": "f1-limpieza",
+      "title": "Ordenar SKU y códigos antes de vincular",
+      "detail": "Con el diagnóstico en mano, completamos juntos los SKU que faltan o están repetidos, en Mercado Libre y en la lista matriz. El sistema propone y ustedes aprueban.",
+      "phase": "fase-1",
+      "lane": "articulos",
+      "start": "2026-10-12",
+      "end": "2026-10-23",
+      "status": "pendiente",
+      "owner": "ambos",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f1-stock",
+      "title": "Stock central: una sola verdad",
+      "detail": "El stock vive en el ERP. Cada venta lo reserva al instante; los ajustes y movimientos quedan con historial (quién, cuándo y por qué). Lo disponible se calcula en un solo lugar y se manda a cada canal.",
+      "phase": "fase-1",
+      "lane": "stock",
+      "start": "2026-10-12",
+      "end": "2026-10-25",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "imprescindible",
+      "why": "“Se desincronizan stocks y precios… nos enteramos una vez que los chicos de armado de pedidos ven que no tienen el stock vendido.” — Valentin"
+    },
+    {
+      "id": "f1-pedidos-ml",
+      "title": "Pedidos de Mercado Libre en tiempo real",
+      "detail": "Ventas, cancelaciones y envíos llegan al instante por notificaciones, con controles periódicos para no perder ninguna si Mercado Libre falla en avisar. Listado de pedidos para preparar (Colecta y FLEX).",
+      "phase": "fase-1",
+      "lane": "stock",
+      "start": "2026-10-12",
+      "end": "2026-10-25",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f1-carga-real",
+      "title": "Carga del catálogo real",
+      "detail": "Importar el catálogo definitivo con costos y proveedores y revisar juntos las publicaciones vinculadas.",
+      "phase": "fase-1",
+      "lane": "relevamiento",
+      "start": "2026-10-19",
+      "end": "2026-10-23",
+      "status": "pendiente",
+      "owner": "ambos",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f1-flex",
+      "title": "Cancelaciones FLEX sin stock fantasma",
+      "detail": "Cuando se cancela una venta FLEX que ya salió, Mercado Libre repone el stock solo. El ERP lo detecta y en segundos vuelve a mandar el stock real; la unidad queda “en regreso” y se suma recién cuando el paquete vuelve y el depósito lo marca como recibido.",
+      "phase": "fase-1",
+      "lane": "ml",
+      "start": "2026-10-19",
+      "end": "2026-10-25",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "imprescindible",
+      "why": "“La solución sería que el sistema RECHACE el mensaje de Mercado Libre que indica subir el stock automáticamente luego de una cancelación de una venta FLEX que salió en camino.” — Valentin"
+    },
+    {
+      "id": "f1-sync-ml",
+      "title": "Stock hacia Mercado Libre en segundos",
+      "detail": "Cada cambio de stock llega a Mercado Libre en segundos. En los días pico (hasta 1.000 paquetes) los cambios esperan su turno sin perderse, y cada envío queda registrado.",
+      "phase": "fase-1",
+      "lane": "ml",
+      "start": "2026-10-19",
+      "end": "2026-10-25",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f1-full",
+      "title": "Envíos a FULL",
+      "detail": "Cuando se arma un envío a FULL, esas unidades salen del stock del depósito y pasan a FULL, con su registro. También las compras que van directo a FULL sin pasar por el depósito (por ejemplo, desde el depósito de Sebigus).",
+      "phase": "fase-1",
+      "lane": "stock",
+      "start": "2026-10-19",
+      "end": "2026-10-25",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f1-recepcion",
+      "title": "Recepción de mercadería con escáner",
+      "detail": "Se carga el remito, el depósito escanea lo que llegó y el sistema marca qué es reposición y qué es artículo nuevo, y muestra las diferencias contra el remito. La oficina hace el segundo control y aprueba con un clic: el stock se actualiza en todos los canales. Si un EAN es de varias variantes, se elige con foto (y se puede imprimir una etiqueta interna por SKU). Mientras el equipo se acostumbra, también se puede cargar el ingreso subiendo el Excel de control de siempre.",
+      "phase": "fase-1",
+      "lane": "deposito",
+      "start": "2026-10-19",
+      "end": "2026-10-30",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "imprescindible",
+      "why": "“Todo se hace en excels que nos compartimos por grupos de WhatsApp… ¿Cómo podríamos mejorarla? ¿Cómo integraríamos estas tareas al sistema?” — Valentin"
+    },
+    {
+      "id": "f1-guardia",
+      "title": "Respaldo cada hora y aviso si algo se cae",
+      "detail": "Antes del arranque, el ERP guarda una copia cada hora y avisa al instante si deja de funcionar o de hablar con Mercado Libre.",
+      "phase": "fase-1",
+      "lane": "plataforma",
+      "start": "2026-10-26",
+      "end": "2026-10-30",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f1-ensayo-ml",
+      "title": "Ensayo de envío de stock a Mercado Libre",
+      "detail": "Probamos que el ERP mande bien el stock: primero con publicaciones de prueba y después, si Ecomm-App lo permite, con 20 o 30 artículos reales elegidos juntos (sin FULL y sin promociones de Cyber) durante unos días antes del CyberMonday.",
+      "phase": "fase-1",
+      "lane": "ml",
+      "start": "2026-10-26",
+      "end": "2026-10-30",
+      "status": "pendiente",
+      "owner": "ambos",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f1-tablero",
+      "title": "Tablero de todas las mañanas",
+      "detail": "Venta del día descontando cancelaciones, stock valorizado total y por proveedor, y agotados.",
+      "phase": "fase-1",
+      "lane": "tablero",
+      "start": "2026-10-26",
+      "end": "2026-11-01",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "imprescindible",
+      "why": "“Venta del día descontando cancelaciones, stock valorizado y stocks agotados.” — Valentin, sobre qué miran primero cada mañana"
+    },
+    {
+      "id": "f1-alertas",
+      "title": "Alertas arriba de todas las pantallas",
+      "detail": "Si algo no sincronizó, un producto quedó sin stock o una publicación no está vinculada, aparece un aviso fijo arriba en todas las pantallas (como hace Mercado Libre) hasta que alguien lo resuelve. Los avisos graves (algo que no sincronizó) le llegan también al celular de Ezequiel.",
+      "phase": "fase-1",
+      "lane": "tablero",
+      "start": "2026-10-26",
+      "end": "2026-11-01",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "imprescindible",
+      "why": "“Sería clave avisarlo en todas las pestañas de funciones en un aviso en la parte superior, así como hace Mercado Libre.” — Valentin"
+    },
+    {
+      "id": "f1-marcha-blanca",
+      "title": "Marcha blanca en paralelo",
+      "detail": "El ERP funciona con los datos reales pero sin escribir en Mercado Libre. Todos los días comparamos su stock contra Ecomm-App y la realidad. Durante CyberMonday y la Cyber Week solo se mira: no se cambia nada. La única excepción son los artículos del ensayo, que el ERP ya maneja desde antes.",
+      "phase": "fase-1",
+      "lane": "equipo",
+      "start": "2026-10-26",
+      "end": "2026-11-08",
+      "status": "pendiente",
+      "owner": "ambos",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f1-capacitacion",
+      "title": "Capacitación del equipo",
+      "detail": "Oficina: artículos, costos, tablero y alertas (desde el 28/10). Depósito: recepción con escáner, devoluciones FLEX y envíos a FULL, en sesiones cortas el 29 y 30/10 y el 5 y 6/11, fuera de los días de CyberMonday. Y una guía rápida para tener a mano.",
+      "phase": "fase-1",
+      "lane": "equipo",
+      "start": "2026-10-28",
+      "end": "2026-11-06",
+      "status": "pendiente",
+      "owner": "ambos",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f1-corte",
+      "title": "Corte del domingo y plan de vuelta atrás",
+      "detail": "El domingo 8 a la noche se apaga el envío de stock de Ecomm-App, se toma el stock de arranque (el de Ecomm-App más un conteo rápido de los más vendidos y de los que dieron diferencias) y el ERP empieza a mandar el stock a Mercado Libre. Queda escrito paso a paso cómo volver a Ecomm-App en minutos si algo sale mal, y lo ensayamos antes.",
+      "phase": "fase-1",
+      "lane": "equipo",
+      "start": "2026-11-05",
+      "end": "2026-11-08",
+      "status": "pendiente",
+      "owner": "ambos",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f1b-rentabilidad",
+      "title": "Rentabilidad por artículo, proveedor y canal",
+      "detail": "Con las comisiones y los costos de envío de cada venta: qué deja cada artículo, proveedor y canal, con avisos de baja rentabilidad.",
+      "phase": "fase-1b",
+      "lane": "tablero",
+      "start": "2026-11-09",
+      "end": "2026-11-20",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "importante",
+      "why": "“Rentabilidad de cada artículo y de cada proveedor, dar avisos de proveedores y/o artículos con baja rentabilidad, esto es clave para tomar decisiones.” — Valentin"
+    },
+    {
+      "id": "f1b-tn-vincular",
+      "title": "Vincular Tienda Nube",
+      "detail": "Igual que con Mercado Libre: enlazar los productos y variantes que ya existan, sin duplicar, y sumar el stock y los pedidos de Tienda Nube al stock central. Solo si la tienda ya está activa; si no, se hace cuando se active.",
+      "phase": "fase-1b",
+      "lane": "tn",
+      "start": "2026-11-09",
+      "end": "2026-11-15",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "importante"
+    },
+    {
+      "id": "f1b-acompanamiento",
+      "title": "Acompañamiento del arranque",
+      "detail": "Soporte diario al equipo desde el arranque: dudas, ajustes y correcciones mientras se acostumbran.",
+      "phase": "fase-1b",
+      "lane": "equipo",
+      "start": "2026-11-09",
+      "end": "2026-11-22",
+      "status": "pendiente",
+      "owner": "ambos",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f2-guardia",
+      "title": "Guardia de temporada alta",
+      "detail": "Del 23/11 al 10/1 solo correcciones, con soporte diario. Ningún cambio grande en plena temporada.",
+      "phase": "fase-2",
+      "lane": "equipo",
+      "start": "2026-11-23",
+      "end": "2027-01-10",
+      "status": "pendiente",
+      "owner": "ambos",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f2-devoluciones",
+      "title": "Devoluciones con seguimiento de notas de crédito",
+      "detail": "Registro de devoluciones (Mercado Libre y FLEX) desde antes de que lleguen, control al recibir, vuelta al stock o al proveedor, y recordatorios a los proveedores que todavía no hicieron la nota de crédito.",
+      "phase": "fase-2",
+      "lane": "deposito",
+      "start": "2026-12-01",
+      "end": "2027-01-15",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "importante",
+      "why": "“Acá es donde hay que refinar: un sistema de seguimiento que incluya recordatorios a los proveedores de devoluciones entregadas a las que todavía no se les generó la nota de crédito.” — Valentin"
+    },
+    {
+      "id": "f2-facturacion",
+      "title": "Facturación electrónica con ARCA",
+      "detail": "Facturas A y B y notas de crédito desde el ERP, directo con ARCA, ya preparadas para el CUIT de la nueva SRL y su punto de venta, y con la factura subida a Mercado Libre. Se desarrolla en diciembre y se pone en marcha después del congelamiento.",
+      "phase": "fase-2",
+      "lane": "facturacion",
+      "start": "2026-12-01",
+      "end": "2027-01-22",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "imprescindible",
+      "why": "“Ecomm-App funciona como nuestro facturador. Comprobantes A y B… 1 solo punto de venta con 1 solo CUIT en ARCA, el de Brian; próximamente se armará la SRL.” — Valentin"
+    },
+    {
+      "id": "f2-respuestas",
+      "title": "Respuestas automáticas fuera de horario",
+      "detail": "Reemplazar las respuestas automáticas por rango horario que hoy da Ecomm-App, para poder apagarlo sin perder nada.",
+      "phase": "fase-2",
+      "lane": "ml",
+      "start": "2027-01-04",
+      "end": "2027-01-22",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "importante"
+    },
+    {
+      "id": "f2-precios",
+      "title": "Precios desde el ERP",
+      "detail": "Pasar la actualización de precios de Ecomm-App al ERP (por canal, con reglas sobre el costo), para que stock y precios salgan del mismo lugar.",
+      "phase": "fase-2",
+      "lane": "articulos",
+      "start": "2027-01-11",
+      "end": "2027-01-22",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "importante"
+    },
+    {
+      "id": "f2-propagar",
+      "title": "Publicaciones nuevas de ML → Tienda Nube, solas",
+      "detail": "Cada publicación nueva o modificada en Mercado Libre se crea o actualiza sola en Tienda Nube (y más adelante en el mayorista), sin pasos de migración ni aprobaciones, con reglas para lo que no se quiera publicar. Hasta entonces lo sigue haciendo Ecomm-App.",
+      "phase": "fase-2",
+      "lane": "tn",
+      "start": "2027-01-11",
+      "end": "2027-01-22",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "importante",
+      "why": "“Que todas las publicaciones creadas en Mercado Libre se migren automáticamente a Tienda Nube y a la tienda mayorista, sin necesidad de tener que pasar por una función de migración ni aprobar nada.” — Valentin"
+    },
+    {
+      "id": "f2-apagado",
+      "title": "Apagado de Ecomm-App",
+      "detail": "Con facturación, respuestas y precios funcionando en el ERP, se da de baja Ecomm-App antes de que venza el plan (enero 2027, fecha exacta a confirmar).",
+      "phase": "fase-2",
+      "lane": "equipo",
+      "start": "2027-01-25",
+      "end": "2027-01-29",
+      "status": "pendiente",
+      "owner": "ambos",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f3-catalogo",
+      "title": "Catálogo mayorista online",
+      "detail": "Web mayorista con stock en vivo y productos vinculados a Mercado Libre y Tienda Nube; ustedes eligen qué se muestra. Lista general desglosada por proveedor y marca, mínimo de compra y descuentos por volumen configurables, y cuenta corriente. Aprovechamos la experiencia del catálogo que ya tiene Sebigus.",
+      "phase": "fase-3",
+      "lane": "mayorista",
+      "start": "2027-02-01",
+      "end": "2027-02-21",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "importante",
+      "why": "“Lo ideal sería disponer de una web mayorista con stock y productos vinculados a Mercado Libre y la futura Tienda Nube, donde nosotros decidamos qué productos mostrar y qué no.” — Valentin"
+    },
+    {
+      "id": "f3-pedidos",
+      "title": "Pedidos mayoristas directo al ERP",
+      "detail": "Del carrito al ERP: el pedido reserva stock, entra a preparar y se factura, y el cliente ve en qué estado está. Se terminan los pedidos por WhatsApp y mail.",
+      "phase": "fase-3",
+      "lane": "mayorista",
+      "start": "2027-02-08",
+      "end": "2027-02-28",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "importante"
+    },
+    {
+      "id": "f4-ubicaciones",
+      "title": "Ubicaciones y picking con escáner",
+      "detail": "Cada producto con su ubicación en el depósito y cada pedido preparado escaneando, con el recorrido ordenado.",
+      "phase": "fase-4",
+      "lane": "deposito",
+      "start": "2027-03-01",
+      "end": "2027-03-31",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "deseable"
+    },
+    {
+      "id": "f4-inventario",
+      "title": "Packing, despacho e inventario cíclico",
+      "detail": "Control de packing y despacho con escáner, e inventario cíclico por ubicación para que el stock del sistema y el real no se separen nunca.",
+      "phase": "fase-4",
+      "lane": "deposito",
+      "start": "2027-04-01",
+      "end": "2027-04-30",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "deseable"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "m-relevamiento",
+      "title": "Relevamiento respondido",
+      "date": "2026-09-25",
+      "kind": "hito",
+      "status": "hecho",
+      "detail": "Valentin respondió las 28 preguntas de la pizarra."
+    },
+    {
+      "id": "m-plan",
+      "title": "Plan publicado",
+      "date": "2026-09-26",
+      "kind": "hito",
+      "status": "hecho"
+    },
+    {
+      "id": "m-accesos",
+      "title": "Accesos y datos listos",
+      "date": "2026-10-04",
+      "kind": "hito",
+      "status": "pendiente",
+      "detail": "App de Mercado Libre creada, acceso a Tienda Nube, exportación de Ecomm-App y lista matriz."
+    },
+    {
+      "id": "m-vinculacion",
+      "title": "Publicaciones de ML vinculadas",
+      "date": "2026-10-23",
+      "kind": "hito",
+      "status": "pendiente",
+      "detail": "Las publicaciones que venden, enlazadas con sus SKU sin crear ninguna; el resto, en un reporte para revisar."
+    },
+    {
+      "id": "m-demo",
+      "title": "Primera demo con datos reales",
+      "date": "2026-10-23",
+      "kind": "hito",
+      "status": "pendiente",
+      "detail": "Artículos, stock y pedidos de Mercado Libre funcionando con datos reales en el entorno de pruebas; primera mirada a la recepción."
+    },
+    {
+      "id": "m-cyber",
+      "title": "CyberMonday",
+      "date": "2026-11-02",
+      "kind": "evento",
+      "status": "pendiente",
+      "detail": "2, 3 y 4 de noviembre (Cyber Week hasta el 8). Marcha blanca: solo se mira, no se cambia nada."
+    },
+    {
+      "id": "m-sino",
+      "title": "Decisión de arranque: sí o no",
+      "date": "2026-11-05",
+      "kind": "hito",
+      "status": "pendiente",
+      "detail": "Nos juntamos y decidimos con criterios claros: marcha blanca sin diferencias sin explicar, publicaciones que venden todas vinculadas, recepción probada y equipo capacitado. Si no se cumple, el último arranque posible antes de Black Friday es el lunes 16/11; si tampoco, se arranca el 11 de enero y la temporada sigue con Ecomm-App."
+    },
+    {
+      "id": "m-arranque",
+      "title": "Arranque del ERP",
+      "date": "2026-11-09",
+      "kind": "arranque",
+      "status": "pendiente",
+      "detail": "El ERP pasa a manejar el stock de Mercado Libre. Ecomm-App sigue facturando."
+    },
+    {
+      "id": "m-congelamiento",
+      "title": "Congelamiento de cambios",
+      "date": "2026-11-23",
+      "kind": "congelamiento",
+      "status": "pendiente",
+      "detail": "Black Friday (27 al 29/11) y fiestas: del 23/11 al 10/1 solo correcciones."
+    },
+    {
+      "id": "m-blackfriday",
+      "title": "Black Friday",
+      "date": "2026-11-27",
+      "kind": "evento",
+      "status": "pendiente",
+      "detail": "27, 28 y 29 de noviembre."
+    },
+    {
+      "id": "m-descongelamiento",
+      "title": "Fin del congelamiento",
+      "date": "2027-01-11",
+      "kind": "congelamiento",
+      "status": "pendiente"
+    },
+    {
+      "id": "m-facturacion",
+      "title": "Facturación en el ERP",
+      "date": "2027-01-22",
+      "kind": "hito",
+      "status": "pendiente"
+    },
+    {
+      "id": "m-adios-ecomm",
+      "title": "Adiós a Ecomm-App",
+      "date": "2027-01-29",
+      "kind": "hito",
+      "status": "pendiente",
+      "detail": "Antes de que venza el plan (fecha exacta a confirmar)."
+    },
+    {
+      "id": "m-mayorista",
+      "title": "Mayorista online",
+      "date": "2027-02-26",
+      "kind": "hito",
+      "status": "pendiente"
+    },
+    {
+      "id": "m-wms",
+      "title": "WMS en el depósito",
+      "date": "2027-04-30",
+      "kind": "hito",
+      "status": "pendiente"
+    }
+  ],
+  "asks": [
+    {
+      "id": "a-ecomm",
+      "who": "valentin",
+      "due": "2026-10-02",
+      "status": "pendiente",
+      "title": "Preguntarle a Ecomm-App si se puede apagar solo el envío de stock",
+      "detail": "Tres preguntas: ¿se puede apagar solo el envío de stock a Mercado Libre (y a Tienda Nube) y seguir facturando y respondiendo automáticamente? ¿Se puede apagar por artículo, para hacer una prueba chica? ¿La facturación sigue funcionando igual? Si la respuesta es no, hay que replantear el arranque y lo vemos enseguida.",
+      "blocks": [
+        "f0-ecomm",
+        "f1-sync-ml",
+        "f1-ensayo-ml",
+        "f1-corte"
+      ]
+    },
+    {
+      "id": "a-export",
+      "who": "valentin",
+      "due": "2026-10-02",
+      "status": "pendiente",
+      "title": "Exportar artículos, stock y costos de Ecomm-App + la lista matriz",
+      "detail": "Todo lo que Ecomm-App deje exportar (SKU, EAN, variantes, stock, costos, precios) y la lista matriz de Excel tal como está hoy. Si Ecomm-App no exporta algo, lo sacamos de Mercado Libre.",
+      "blocks": [
+        "f0-datos",
+        "f1-articulos",
+        "f1-costos-excel"
+      ]
+    },
+    {
+      "id": "a-ml-app",
+      "who": "brian",
+      "due": "2026-10-02",
+      "status": "pendiente",
+      "title": "Crear la app de Mercado Libre con la cuenta de Walden",
+      "detail": "Hay que entrar a developers.mercadolibre.com.ar con la cuenta vendedora y crear la aplicación. Lo hacemos juntos en una videollamada de 20 minutos: vos entrás y nosotros te guiamos (nadie tiene que pasarnos contraseñas).",
+      "blocks": [
+        "f0-accesos-ml",
+        "f1-ml-vincular",
+        "f1-pedidos-ml",
+        "f1-flex",
+        "f1-sync-ml"
+      ]
+    },
+    {
+      "id": "a-proveedores",
+      "who": "valentin",
+      "due": "2026-10-02",
+      "status": "pendiente",
+      "title": "El Excel de proveedores y marcas",
+      "detail": "El archivo con las fórmulas con las que hoy asignan cada artículo a su proveedor (y marca). Es la base del stock valorizado y la rentabilidad por proveedor.",
+      "blocks": [
+        "f1-articulos",
+        "f1-tablero"
+      ]
+    },
+    {
+      "id": "a-tn",
+      "who": "ambos",
+      "due": "2026-10-02",
+      "status": "pendiente",
+      "title": "Acceso a Tienda Nube y fecha estimada de activación",
+      "detail": "Para crear la aplicación e instalarla en la tienda de Walden, y saber cuándo piensan activarla. Importante: si se activa entre el 23/10 y el 10/1, el ERP tiene que leer sus ventas desde el primer día para no vender dos veces lo mismo. Avísennos antes de activarla.",
+      "blocks": [
+        "f0-accesos-tn",
+        "f1b-tn-vincular",
+        "f2-propagar",
+        "f1-stock"
+      ]
+    },
+    {
+      "id": "a-escaner",
+      "who": "valentin",
+      "due": "2026-10-07",
+      "status": "pendiente",
+      "title": "Lectores de código de barras, equipos y wifi del depósito",
+      "detail": "Para asegurarnos de que todo funcione con la recepción: modelo de los lectores, con qué se trabaja en el depósito (PC, tablet o celular) y si llega bien el wifi. Si hace falta una impresora de etiquetas, decidirlo ahora para que llegue a tiempo.",
+      "blocks": [
+        "f1-recepcion"
+      ]
+    },
+    {
+      "id": "a-fechas",
+      "who": "brian",
+      "due": "2026-10-09",
+      "status": "pendiente",
+      "title": "Vencimiento de Ecomm-App y la SRL",
+      "detail": "Fecha exacta en que vence Ecomm-App y si se puede extender un mes; fecha estimada de la SRL; y si con la SRL la cuenta de Mercado Libre sigue siendo la misma o cambia de titular.",
+      "blocks": [
+        "f2-facturacion",
+        "f2-apagado",
+        "f2-precios"
+      ]
+    },
+    {
+      "id": "a-full",
+      "who": "valentin",
+      "due": "2026-10-09",
+      "status": "pendiente",
+      "title": "Cómo arman hoy los envíos a FULL",
+      "detail": "Un ejemplo real de un envío a FULL (qué se manda, desde qué depósito y cómo lo registran hoy), y si en noviembre piensan mandar mercadería desde el depósito de Sebigus.",
+      "blocks": [
+        "f1-full",
+        "f1-stock"
+      ]
+    },
+    {
+      "id": "a-remito",
+      "who": "valentin",
+      "due": "2026-10-09",
+      "status": "pendiente",
+      "title": "Un remito real y el Excel de control de recepción",
+      "detail": "Para diseñar la recepción con escáner sobre un caso real: cómo viene el remito del proveedor y cómo lo controlan hoy.",
+      "blocks": [
+        "f1-recepcion"
+      ]
+    },
+    {
+      "id": "a-conteo",
+      "who": "ambos",
+      "due": "2026-10-16",
+      "status": "pendiente",
+      "title": "Elegir cómo tomamos el stock de arranque",
+      "detail": "Proponemos usar el stock de Ecomm-App del domingo 8/11 y contar solo los más vendidos y los que den diferencias. Necesitamos saber si alguien puede contar ese domingo o el sábado a la tarde.",
+      "blocks": [
+        "f1-carga-real",
+        "f1-corte"
+      ]
+    },
+    {
+      "id": "a-usuarios",
+      "who": "valentin",
+      "due": "2026-10-16",
+      "status": "pendiente",
+      "title": "Quiénes van a usar el ERP y qué tiene que ver cada uno",
+      "detail": "Nombre, mail y rol de cada persona (depósito u oficina).",
+      "blocks": [
+        "f1-usuarios",
+        "f1-capacitacion"
+      ]
+    },
+    {
+      "id": "a-flex",
+      "who": "valentin",
+      "due": "2026-10-23",
+      "status": "pendiente",
+      "title": "Anotar las próximas cancelaciones FLEX en camino",
+      "detail": "Mercado Libre no deja probar FLEX con cuentas de prueba. Si nos pasan el número de venta de las próximas cancelaciones en camino, verificamos con casos reales que el ERP las resuelve bien.",
+      "blocks": [
+        "f1-flex"
+      ]
+    },
+    {
+      "id": "a-arca",
+      "who": "brian",
+      "due": "2026-12-04",
+      "status": "pendiente",
+      "title": "Certificado de ARCA y punto de venta para el ERP",
+      "detail": "Con tu clave fiscal (o la de la SRL) generamos juntos el certificado y un punto de venta nuevo para que el ERP facture sin mezclarse con Ecomm-App. Es una videollamada de 30 minutos: la clave la cargás vos.",
+      "blocks": [
+        "f2-facturacion"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "date": "2026-09-25",
+      "state": "tomada",
+      "title": "Orden: núcleo → mayorista → WMS",
+      "detail": "Primero el ERP con stock, publicaciones y reportes; después el mayorista; el WMS al final. Lo confirmó Valentin en la pizarra: “antes mayorista que WMS”."
+    },
+    {
+      "date": "2026-09-25",
+      "state": "tomada",
+      "title": "Ecomm-App convive hasta que lo nuevo funcione",
+      "detail": "El plan de Ecomm-App está pago hasta enero de 2027, así que no hay apuro por ese lado: se apaga recién cuando el ERP cubra todo lo que hace."
+    },
+    {
+      "date": "2026-09-25",
+      "state": "tomada",
+      "title": "Se mantiene el doble control en la recepción",
+      "detail": "Depósito escanea y oficina controla, como hoy, pero en el sistema y sin Excel. Hasta que llegue el WMS."
+    },
+    {
+      "date": "2026-09-26",
+      "state": "propuesta",
+      "title": "Arranque el lunes 9 de noviembre",
+      "detail": "Pedían empezar a inicios de noviembre, pero el CyberMonday es del 2 al 4 (y la Cyber Week hasta el 8): cambiar de sistema en plena Cyber es el peor momento. El 9 sigue siendo inicio de mes, deja tres semanas para agarrarle la mano antes de Black Friday y todo diciembre para la temporada alta."
+    },
+    {
+      "date": "2026-09-26",
+      "state": "propuesta",
+      "title": "Facturación, precios y migración a Tienda Nube siguen en Ecomm-App hasta enero",
+      "detail": "Como el plan está pago, la Fase 1 se concentra en stock, publicaciones, recepción y reportes, que es lo que más duele. Facturación, precios y publicación en Tienda Nube se pasan en enero (la facturación ya con el CUIT de la SRL): así no se toca nada de eso justo antes de Black Friday."
+    },
+    {
+      "date": "2026-09-26",
+      "state": "propuesta",
+      "title": "Un solo sistema escribe el stock en Mercado Libre",
+      "detail": "Desde el arranque, el ERP. Si Ecomm-App y el ERP mandaran stock a la vez, se pisarían. Ecomm-App deja de sincronizar stock (a confirmar que se pueda) y sigue facturando."
+    },
+    {
+      "date": "2026-09-26",
+      "state": "propuesta",
+      "title": "Congelamiento del 23 de noviembre al 10 de enero",
+      "detail": "Black Friday, Navidad y Reyes: en esas semanas solo se hacen correcciones. Lo nuevo (facturación, devoluciones) se desarrolla en paralelo y se pone en marcha en enero."
+    },
+    {
+      "date": "2026-09-26",
+      "state": "propuesta",
+      "title": "Cuándo se activa Tienda Nube",
+      "detail": "Antes del 23/10 (así entra en la marcha blanca) o después del 11/1. Si tiene que ser en el medio, el ERP lee sus ventas y le manda el stock desde el arranque, para que nunca haya dos stocks distintos."
+    },
+    {
+      "date": "2026-09-26",
+      "state": "propuesta",
+      "title": "Reunión de 30 minutos todos los viernes",
+      "detail": "Repasamos esta página: qué se hizo, qué sigue y qué necesitamos de ustedes. Así ningún pedido se atrasa más de una semana."
+    }
+  ],
+  "risks": [
+    {
+      "title": "Tiempo muy justo para noviembre",
+      "level": "alto",
+      "detail": "Son seis semanas para el núcleo del ERP.",
+      "mitigation": "Alcance mínimo marcado como imprescindible, marcha blanca y decisión de sí o no el jueves 5/11. Si algo imprescindible no llega, se arranca el 16/11 como máximo; si no, en enero. Siempre se puede volver a Ecomm-App en minutos."
+    },
+    {
+      "title": "Dos sistemas escribiendo el stock",
+      "level": "alto",
+      "detail": "Si Ecomm-App y el ERP mandan stock a Mercado Libre a la vez, se pisan y aparecen ventas sin stock.",
+      "mitigation": "Confirmarlo con Ecomm-App antes del 2/10. Si no se puede, el ERP no manda stock en noviembre: solo muestra y avisa, y el plan se ajusta."
+    },
+    {
+      "title": "Duplicar publicaciones",
+      "level": "alto",
+      "detail": "Lo que Valentin marcó como lo que no puede fallar.",
+      "mitigation": "En la Fase 1 el ERP no crea publicaciones: solo vincula las que existen, y las dudosas van a un reporte para revisar a mano."
+    },
+    {
+      "title": "Que el sistema se caiga en plena temporada",
+      "level": "alto",
+      "detail": "Si el ERP se detiene, el stock de Mercado Libre deja de actualizarse y se puede vender lo que no hay.",
+      "mitigation": "Respaldo cada hora, aviso inmediato al celular de Ezequiel si algo se cae o deja de sincronizar, y la vuelta a Ecomm-App lista para usar en minutos."
+    },
+    {
+      "title": "Variantes con el mismo EAN",
+      "level": "medio",
+      "detail": "Al escanear, un mismo código puede ser de varias variantes con distinto SKU.",
+      "mitigation": "El sistema pide elegir la variante con foto y permite imprimir una etiqueta interna por SKU en la recepción."
+    },
+    {
+      "title": "Picos de hasta 1.000 paquetes por día",
+      "level": "bajo",
+      "detail": "En los días pico hay que mandar muchos cambios de stock a Mercado Libre, y Mercado Libre pone un tope a cuántos se pueden mandar.",
+      "mitigation": "Los cambios esperan su turno sin perderse, primero lo que se está vendiendo, y un control periódico corrige cualquier diferencia."
+    },
+    {
+      "title": "Demoras en accesos o datos",
+      "level": "medio",
+      "detail": "Sin la app de Mercado Libre y la exportación de Ecomm-App no se puede trabajar con datos reales.",
+      "mitigation": "Pedidos con fecha en esta página y ensayos con usuarios de prueba mientras tanto. Y el repaso de todos los viernes."
+    },
+    {
+      "title": "Cambio de CUIT por la SRL",
+      "level": "medio",
+      "detail": "La facturación cambia de titular y puede cambiar también la cuenta de Mercado Libre.",
+      "mitigation": "La facturación se pasa en la Fase 2, directamente con el CUIT y el punto de venta de la SRL."
+    },
+    {
+      "title": "Tienda Nube sin fecha de activación",
+      "level": "medio",
+      "detail": "Si se activa en plena temporada con Ecomm-App manejando su stock, las ventas de Tienda Nube no descuentan del stock central y se puede vender dos veces lo mismo.",
+      "mitigation": "Activarla antes del 23/10 (entra en la marcha blanca) o después del 11/1. Si tiene que ser antes de Black Friday, el ERP lee sus ventas desde el arranque y le manda el stock."
+    },
+    {
+      "title": "Que Ecomm-App venza antes de lo previsto",
+      "level": "medio",
+      "detail": "Si vence a principios de enero, cae en pleno congelamiento y no llegamos a pasar la facturación.",
+      "mitigation": "Saber la fecha exacta en octubre y, si hace falta, pedir un mes extra a Ecomm-App."
+    },
+    {
+      "title": "Las cancelaciones FLEX solo se pueden probar con ventas reales",
+      "level": "medio",
+      "detail": "Mercado Libre no permite simular FLEX con cuentas de prueba.",
+      "mitigation": "Las seguimos en la marcha blanca con los casos reales que nos anoten."
+    },
+    {
+      "title": "Publicaciones nuevas sin vincular",
+      "level": "medio",
+      "detail": "Van a sumar más de 1.000 SKU antes de diciembre. Después del arranque, una publicación que no está vinculada no recibe stock de nadie.",
+      "mitigation": "El ERP detecta cada publicación nueva, la muestra en el aviso de arriba y se vincula con un clic."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Productos",
+      "value": "~2.500 SKUs activos contando variantes; 3.500–4.000 para noviembre-diciembre"
+    },
+    {
+      "label": "Códigos de barras",
+      "value": "Todos tienen, pero las variantes de un mismo producto comparten el EAN"
+    },
+    {
+      "label": "Combos y packs",
+      "value": "Sin combos ni kits; packs por cantidad de algunos artículos"
+    },
+    {
+      "label": "Depósito",
+      "value": "1 depósito propio + stock en FULL (15.000 unidades la temporada pasada, enviadas también desde el depósito de Sebigus)"
+    },
+    {
+      "label": "Equipo de depósito",
+      "value": "3 personas, 4 en temporada alta"
+    },
+    {
+      "label": "Volumen",
+      "value": "80–100 paquetes por día en temporada baja; hasta 1.000 en los picos"
+    },
+    {
+      "label": "Envíos",
+      "value": "Mercado Libre Colecta y FLEX de lunes a sábado, más envíos a FULL. Tienda Nube y mayorista, sin activar"
+    },
+    {
+      "label": "Facturación",
+      "value": "En Ecomm-App: A y B, responsable inscripto, 1 punto de venta con el CUIT de Brian (SRL en camino)"
+    },
+    {
+      "label": "Ecomm-App (ECOMAP)",
+      "value": "Facturación masiva, respuestas automáticas, inventario, migración a Tienda Nube y precios/costos por Excel. Plan pago hasta enero 2027"
+    },
+    {
+      "label": "Mayorista hoy",
+      "value": "Pedidos por WhatsApp y mail; catálogo en Excel. Quieren lista por proveedor y marca, mínimos, descuentos por volumen y cuenta corriente"
+    },
+    {
+      "label": "Lo que miran cada mañana",
+      "value": "Venta del día sin cancelaciones, stock valorizado (total y por proveedor), agotados y rentabilidad"
+    }
+  ],
+  "pains": [
+    {
+      "title": "El stock no coincide entre canales",
+      "detail": "Se enteran cuando el que arma el pedido no encuentra el producto, y hay que escribirle al cliente a mano.",
+      "source": "Valentin · Ecosistema Walden",
+      "solvedBy": [
+        "f1-stock",
+        "f1-pedidos-ml",
+        "f1-sync-ml",
+        "f1-alertas",
+        "f1-full"
+      ]
+    },
+    {
+      "title": "Cancelaciones FLEX que reponen stock que no está",
+      "detail": "Mercado Libre repone solo el stock de una venta FLEX cancelada en camino, pero el paquete todavía no volvió.",
+      "source": "Valentin · Ideas y preguntas",
+      "solvedBy": [
+        "f1-flex"
+      ]
+    },
+    {
+      "title": "Recepción de mercadería con Excel y WhatsApp",
+      "detail": "Control contra remito, doble chequeo y carga código por código: varias horas casi todos los días.",
+      "source": "Valentin · Ecosistema Walden e Ideas y preguntas",
+      "solvedBy": [
+        "f1-recepcion",
+        "f1-articulos"
+      ]
+    },
+    {
+      "title": "Sin stock valorizado ni rentabilidad por proveedor",
+      "detail": "Ecomm-App no permite asignar proveedor a los artículos, así que se calcula con fórmulas de Excel.",
+      "source": "Valentin · Ecosistema Walden",
+      "solvedBy": [
+        "f1-articulos",
+        "f1-tablero",
+        "f1b-rentabilidad"
+      ]
+    },
+    {
+      "title": "Publicaciones que hay que migrar a Tienda Nube",
+      "detail": "Hoy pasa por una función de migración de Ecomm-App; quieren que sea automático.",
+      "source": "Valentin · Ideas y preguntas",
+      "solvedBy": [
+        "f1b-tn-vincular",
+        "f2-propagar"
+      ]
+    },
+    {
+      "title": "Devoluciones sin seguimiento de notas de crédito",
+      "detail": "Se controlan en una planilla compartida y no hay recordatorios a los proveedores.",
+      "source": "Valentin · Ecosistema Walden",
+      "solvedBy": [
+        "f2-devoluciones"
+      ]
+    },
+    {
+      "title": "Mayorista sin catálogo ni sistema",
+      "detail": "Se vende por WhatsApp o mail a quien escribe, con un Excel como catálogo.",
+      "source": "Valentin · Ideas y preguntas",
+      "solvedBy": [
+        "f3-catalogo",
+        "f3-pedidos"
+      ]
+    }
+  ],
+  "log": [
+    {
+      "date": "2026-09-22",
+      "kind": "hito",
+      "title": "Arrancó el proyecto",
+      "body": "Pusimos online la pizarra colaborativa para diseñar juntos el nuevo ecosistema de Walden."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "avance",
+      "title": "Brian recorrió las pizarras",
+      "body": "Desde la PC y el celular, y sumó conexiones en el Roadmap."
+    },
+    {
+      "date": "2026-09-25",
+      "kind": "hito",
+      "title": "La pizarra pasó al servidor de Azure",
+      "body": "Ya no depende de la oficina: queda online aunque se corte la luz, con respaldo diario."
+    },
+    {
+      "date": "2026-09-25",
+      "kind": "avance",
+      "title": "Valentin respondió todo el relevamiento",
+      "body": "28 respuestas sobre productos, depósito, envíos, facturación, devoluciones, reportes y mayorista. Confirmó que ECOMAP es Ecomm-App y definió el orden: núcleo, mayorista y WMS al final."
+    },
+    {
+      "date": "2026-09-26",
+      "kind": "hito",
+      "title": "Plan de implementación publicado",
+      "body": "Arranque propuesto: lunes 9 de noviembre, después de CyberMonday. Próximo paso: la app de Mercado Libre, el acceso a Tienda Nube y la exportación de datos de Ecomm-App."
+    }
+  ]
+}

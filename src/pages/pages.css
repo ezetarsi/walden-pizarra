@@ -1,0 +1,582 @@
+/*
+ * Estilos del shell: splash, login (ilustración del ecosistema), dashboard,
+ * 404 y toasts. Todo usa los tokens de src/styles.css (funciona en claro y oscuro).
+ * Prefijos: .wp-* (shell general) y .eco-* (ilustración del login).
+ */
+
+/* ───────────────────────────── Keyframes ───────────────────────────── */
+
+@keyframes wp-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes wp-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes wp-ring {
+  0% { opacity: 0.7; transform: scale(0.9); }
+  100% { opacity: 0; transform: scale(1.45); }
+}
+@keyframes wp-draw {
+  0% { stroke-dashoffset: 100; }
+  45%, 70% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -100; }
+}
+@keyframes wp-dot {
+  0%, 100% { transform: scale(0.6); opacity: 0.6; }
+  35%, 70% { transform: scale(1); opacity: 1; }
+}
+@keyframes wp-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes wp-ping {
+  0% { transform: scale(1); opacity: 0.75; }
+  80%, 100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes wp-wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+@keyframes wp-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes eco-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.45em); }
+}
+@keyframes eco-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes eco-pulse {
+  0%, 100% { opacity: 0.7; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+@keyframes eco-march {
+  to { stroke-dashoffset: -40; }
+}
+@keyframes eco-cursor-a {
+  0%, 100% { transform: translate(32cqw, 62.5cqw); }
+  22% { transform: translate(45.3cqw, 65.3cqw); }
+  45% { transform: translate(40.9cqw, 60.2cqw); }
+  70% { transform: translate(30.6cqw, 64.4cqw); }
+}
+@keyframes eco-cursor-b {
+  0%, 100% { transform: translate(70.6cqw, 14.4cqw); }
+  25% { transform: translate(73.1cqw, 37.5cqw); }
+  55% { transform: translate(67.2cqw, 20cqw); }
+  80% { transform: translate(76.9cqw, 10cqw); }
+}
+
+/* ───────────────────────────── Logo animado / splash ───────────────────────────── */
+
+.wp-alm-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: wp-draw 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.wp-alm-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wp-dot 2.6s ease-in-out infinite;
+}
+
+.wp-splash {
+  animation: wp-fade-in 420ms ease-out 160ms both;
+}
+.wp-splash-halo {
+  position: absolute;
+  inset: -34px;
+  border-radius: 999px;
+  background: radial-gradient(circle, color-mix(in oklab, var(--brand) 42%, transparent), transparent 68%);
+  filter: blur(8px);
+  animation: wp-breathe 2.6s ease-in-out infinite;
+}
+.wp-splash-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 26px;
+  border: 1.5px solid color-mix(in oklab, var(--brand) 55%, transparent);
+  animation: wp-ring 2.6s ease-out infinite;
+}
+
+/* ───────────────────────────── Utilidades del shell ───────────────────────────── */
+
+.wp-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 0%,
+    color-mix(in oklab, var(--surface-3) 85%, var(--fg) 4%) 50%,
+    var(--surface-2) 100%
+  );
+  background-size: 200% 100%;
+  animation: wp-shimmer 1.6s ease-in-out infinite;
+}
+
+.wp-live-dot {
+  position: relative;
+  display: inline-flex;
+  height: 8px;
+  width: 8px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--success);
+  box-shadow: 0 0 10px color-mix(in oklab, var(--success) 70%, transparent);
+}
+.wp-live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--success);
+  animation: wp-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Puntito de "en línea" sobre un avatar. */
+.wp-online-badge {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  height: 9px;
+  width: 9px;
+  border-radius: 999px;
+  background: var(--success);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+.wp-wave {
+  display: inline-block;
+  transform-origin: 70% 75%;
+  animation: wp-wave 2.4s ease-in-out 0.6s 1 both;
+}
+
+.wp-bob {
+  animation: wp-bob 5s ease-in-out infinite;
+}
+
+/* Header del dashboard: se vuelve "vidrio" al scrollear. */
+.wp-header {
+  background: color-mix(in oklab, var(--bg) 55%, transparent);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+.wp-header[data-scrolled='true'] {
+  background: color-mix(in oklab, var(--bg) 78%, transparent);
+  border-bottom-color: var(--line);
+}
+
+/* ───────────────────────────── Tarjetas de pizarra ───────────────────────────── */
+
+.wp-card {
+  --card-accent: var(--brand);
+  background: color-mix(in oklab, var(--surface-solid) 94%, transparent);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 0 0 color-mix(in oklab, white 4%, transparent) inset, var(--node-shadow);
+  transition: border-color 200ms ease, box-shadow 250ms ease;
+}
+.wp-card:hover,
+.wp-card:focus-within {
+  border-color: color-mix(in oklab, var(--card-accent) 42%, var(--line));
+  box-shadow:
+    0 1px 0 0 color-mix(in oklab, white 6%, transparent) inset,
+    0 22px 50px -26px color-mix(in oklab, var(--card-accent) 75%, transparent),
+    var(--node-shadow);
+}
+.wp-card:has(.wp-card-link:focus-visible) {
+  outline: 2px solid color-mix(in oklab, var(--brand) 70%, transparent);
+  outline-offset: 3px;
+}
+.wp-card-link:focus-visible {
+  outline: none;
+}
+.wp-card-preview {
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in oklab, var(--card-accent) 13%, transparent), transparent 70%),
+    radial-gradient(var(--grid-dot) 1px, transparent 1px) 0 0 / 16px 16px,
+    color-mix(in oklab, var(--bg) 55%, var(--surface-solid));
+}
+.wp-card-preview svg {
+  transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wp-card:hover .wp-card-preview svg {
+  transform: scale(1.035);
+}
+.wp-card-emoji {
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--surface-solid) 94%, transparent), var(--node-shadow);
+}
+.wp-card-menu {
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+.wp-card:hover .wp-card-menu,
+.wp-card:focus-within .wp-card-menu,
+.wp-card-menu:has([data-state='open']) {
+  opacity: 1;
+}
+@media (hover: none) {
+  .wp-card-menu {
+    opacity: 1;
+  }
+}
+
+/* Tarjeta "Nueva pizarra". */
+.wp-new-card {
+  border: 1.5px dashed var(--line-strong);
+  background:
+    radial-gradient(80% 60% at 50% 40%, color-mix(in oklab, var(--brand) 8%, transparent), transparent 70%),
+    color-mix(in oklab, var(--surface-solid) 55%, transparent);
+  transition: border-color 200ms ease, background-color 200ms ease, box-shadow 250ms ease, transform 250ms ease;
+}
+.wp-new-card:hover {
+  border-color: color-mix(in oklab, var(--brand) 60%, transparent);
+  box-shadow: 0 22px 50px -28px color-mix(in oklab, var(--brand) 80%, transparent);
+}
+.wp-new-card:hover .wp-new-card-icon {
+  transform: rotate(90deg) scale(1.06);
+}
+.wp-new-card-icon {
+  transition: transform 350ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  box-shadow: 0 10px 30px -10px color-mix(in oklab, var(--brand) 80%, transparent);
+}
+
+/* Chips del ecosistema (hero). */
+.wp-eco-chip {
+  --c: var(--brand);
+  border: 1px solid color-mix(in oklab, var(--c) 32%, var(--line));
+  background: color-mix(in oklab, var(--c) 9%, var(--surface));
+  color: var(--fg);
+}
+.wp-eco-chip[data-dashed='true'] {
+  border-style: dashed;
+}
+.wp-eco-chip-dot {
+  background: var(--c);
+  box-shadow: 0 0 8px color-mix(in oklab, var(--c) 70%, transparent);
+}
+
+/* ───────────────────────────── Login: ilustración del ecosistema ───────────────────────────── */
+
+.eco-stage {
+  position: relative;
+  aspect-ratio: 640 / 520;
+  container-type: inline-size;
+}
+.eco-layer {
+  position: absolute;
+  inset: 0;
+  font-size: 2.15cqw;
+}
+.eco-svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  overflow: visible;
+}
+.eco-flow {
+  animation: eco-march 1.6s linear infinite;
+}
+
+.eco-node {
+  --c: var(--brand);
+  position: absolute;
+  width: 20cqw;
+  transform: translate(-50%, -50%);
+}
+.eco-node-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.95em 0.6em 0.8em;
+  border-radius: 1.25em;
+  background: var(--surface);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid color-mix(in oklab, var(--c) 42%, var(--line));
+  box-shadow:
+    0 0.9em 2.4em -1.1em color-mix(in oklab, var(--c) 60%, transparent),
+    var(--panel-shadow);
+  animation: eco-float var(--dur, 7s) ease-in-out var(--delay, 0s) infinite;
+}
+.eco-node[data-dashed='true'] .eco-node-inner {
+  border-style: dashed;
+  border-width: 1.5px;
+}
+.eco-node[data-muted='true'] .eco-node-inner {
+  filter: saturate(0.75);
+}
+.eco-node-icon {
+  display: grid;
+  place-items: center;
+  height: 2.5em;
+  width: 2.5em;
+  border-radius: 999px;
+  color: white;
+  background: linear-gradient(
+    140deg,
+    color-mix(in oklab, var(--c) 78%, white) 0%,
+    var(--c) 55%,
+    color-mix(in oklab, var(--c) 72%, black) 100%
+  );
+  box-shadow:
+    0 0 0 0.3em color-mix(in oklab, var(--c) 16%, transparent),
+    0 0 1.6em -0.2em var(--c);
+}
+.eco-node-title {
+  font-size: 1em;
+  font-weight: 650;
+  line-height: 1.15;
+  text-align: center;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+.eco-node-status {
+  font-size: 0.66em;
+  font-weight: 600;
+  padding: 0.22em 0.65em;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: color-mix(in oklab, var(--c) 16%, transparent);
+  color: color-mix(in oklab, var(--c) 72%, var(--fg));
+}
+
+.eco-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 27cqw;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.eco-core-halo {
+  position: absolute;
+  inset: -34%;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, #8b5cf6 38%, transparent) 0%,
+    color-mix(in oklab, #06b6d4 12%, transparent) 45%,
+    transparent 70%
+  );
+  filter: blur(6px);
+  animation: eco-pulse 4.5s ease-in-out infinite;
+}
+.eco-core-orbit {
+  position: absolute;
+  inset: -13%;
+  border-radius: 999px;
+  border: 1px dashed color-mix(in oklab, var(--brand) 32%, transparent);
+  animation: eco-spin 36s linear infinite;
+}
+.eco-core-orbit::before,
+.eco-core-orbit::after {
+  content: '';
+  position: absolute;
+  height: 0.55em;
+  width: 0.55em;
+  border-radius: 999px;
+}
+.eco-core-orbit::before {
+  left: 50%;
+  top: -0.28em;
+  background: #22d3ee;
+  box-shadow: 0 0 0.8em #22d3ee;
+}
+.eco-core-orbit::after {
+  left: 12%;
+  bottom: 12%;
+  background: #a78bfa;
+  box-shadow: 0 0 0.8em #a78bfa;
+}
+.eco-core-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  padding: 0.16em;
+  background: conic-gradient(from 0deg, #a78bfa, #22d3ee, #6366f1, #d946ef, #a78bfa);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: eco-spin 9s linear infinite;
+}
+.eco-core-body {
+  position: absolute;
+  inset: 0.16em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 30% 22%, color-mix(in oklab, #8b5cf6 26%, var(--surface-solid)), var(--surface-solid) 72%);
+  box-shadow:
+    inset 0 0 2.2em -0.6em color-mix(in oklab, #8b5cf6 65%, transparent),
+    0 1.4em 3.8em -1.2em rgba(139, 92, 246, 0.6);
+}
+.eco-core-icon {
+  display: grid;
+  place-items: center;
+  height: 2.9em;
+  width: 2.9em;
+  border-radius: 0.95em;
+  color: white;
+  box-shadow: 0 0.6em 1.6em -0.5em rgba(99, 102, 241, 0.85);
+}
+.eco-core-title {
+  font-size: 1.32em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+.eco-core-sub {
+  font-size: 0.66em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--fg-subtle);
+}
+
+.eco-label {
+  --c: var(--brand);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 0.6em;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  padding: 0.28em 0.7em;
+  border-radius: 999px;
+  background: var(--surface-solid);
+  border: 1px solid color-mix(in oklab, var(--c) 40%, var(--line));
+  color: color-mix(in oklab, var(--c) 70%, var(--fg));
+  box-shadow: 0 0.35em 1em -0.45em color-mix(in oklab, var(--c) 55%, transparent);
+}
+
+.eco-note {
+  --c: #eab308;
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+}
+.eco-note-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  max-width: 34cqw;
+  font-size: 0.72em;
+  font-weight: 550;
+  line-height: 1.3;
+  padding: 0.6em 0.85em;
+  border-radius: 0.8em;
+  color: var(--fg);
+  background: color-mix(in oklab, var(--c) 17%, var(--surface-solid));
+  border: 1px solid color-mix(in oklab, var(--c) 38%, transparent);
+  box-shadow: 0 0.7em 1.8em -1em color-mix(in oklab, var(--c) 65%, transparent), var(--node-shadow);
+  animation: eco-float var(--dur, 8s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.eco-cursor {
+  --c: #f59e0b;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(var(--x0), var(--y0));
+  animation: var(--anim) 16s ease-in-out infinite;
+  pointer-events: none;
+}
+.eco-cursor-label {
+  display: inline-block;
+  margin-left: 0.9em;
+  margin-top: -0.1em;
+  font-size: 0.62em;
+  font-weight: 650;
+  padding: 0.22em 0.6em;
+  border-radius: 0.55em;
+  color: white;
+  background: var(--c);
+  box-shadow: 0 0.4em 1em -0.4em var(--c);
+  white-space: nowrap;
+}
+
+/* Brillo de fondo del panel izquierdo del login. */
+.eco-backglow {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(60px);
+  opacity: 0.55;
+}
+
+/* Separador luminoso entre paneles del login. */
+.wp-login-divider {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklab, var(--brand) 45%, transparent) 30%,
+    color-mix(in oklab, var(--brand-2) 40%, transparent) 70%,
+    transparent
+  );
+}
+
+/* ───────────────────────────── Toasts (sonner) ───────────────────────────── */
+
+[data-sonner-toaster][data-sonner-theme] [data-sonner-toast].wp-toast {
+  font-size: 13.5px;
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+}
+[data-sonner-toaster][data-sonner-theme] [data-sonner-toast].wp-toast [data-description] {
+  color: var(--fg-muted);
+}
+[data-sonner-toaster][data-sonner-theme] [data-sonner-toast].wp-toast [data-button] {
+  background: var(--brand);
+  color: var(--brand-fg);
+  border-radius: 8px;
+  font-weight: 600;
+}
+[data-sonner-toaster][data-sonner-theme] [data-sonner-toast].wp-toast[data-type='success'] [data-icon] {
+  color: var(--success);
+}
+[data-sonner-toaster][data-sonner-theme] [data-sonner-toast].wp-toast[data-type='error'] [data-icon] {
+  color: var(--danger);
+}
+[data-sonner-toaster][data-sonner-theme] [data-sonner-toast].wp-toast[data-type='info'] [data-icon] {
+  color: var(--info);
+}
+
+/* ───────────────────────────── Movimiento reducido ───────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-alm-path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .wp-alm-dot,
+  .wp-splash-halo,
+  .wp-splash-ring,
+  .wp-skeleton,
+  .wp-live-dot::after,
+  .wp-wave,
+  .wp-bob,
+  .eco-flow,
+  .eco-node-inner,
+  .eco-note-inner,
+  .eco-core-halo,
+  .eco-core-orbit,
+  .eco-core-ring,
+  .eco-cursor {
+    animation: none !important;
+  }
+  .wp-card-preview svg,
+  .wp-new-card-icon {
+    transition: none;
+  }
+}
