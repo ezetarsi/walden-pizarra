@@ -175,6 +175,24 @@ const MIGRATIONS: Migration[] = [
       );
     `,
   },
+  {
+    version: 4,
+    description: 'Timeline de desarrollo (/plan, pestaña Desarrollo): el vigente y sus últimas versiones',
+    sql: `
+      CREATE TABLE IF NOT EXISTS dev_plan (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        json TEXT NOT NULL,
+        updated_at INTEGER NOT NULL,
+        updated_by TEXT
+      );
+      CREATE TABLE IF NOT EXISTS dev_plan_history (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        json TEXT NOT NULL,
+        updated_at INTEGER NOT NULL,
+        updated_by TEXT
+      );
+    `,
+  },
 ]
 
 export const SCHEMA_VERSION = MIGRATIONS[MIGRATIONS.length - 1].version

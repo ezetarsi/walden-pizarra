@@ -65,6 +65,8 @@ import { CLOSE_BOARD_DELETED, CLOSE_SESSION_ENDED } from './realtime'
 import { originCheck, requireJsonBody, securityHeaders } from './security'
 import { getPlan } from './plan'
 import type { PlanResponse } from '../shared/plan'
+import { getDev } from './dev'
+import type { DevResponse } from '../shared/dev'
 import { registerStatic } from './static'
 
 export const MSG_BAD_LOGIN = 'Usuario o contraseña incorrectos'
@@ -315,6 +317,8 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
 
   // ── Plan de implementación (solo lectura: se carga por consola con `plan import`) ──
   api.get('/plan', auth, (c) => c.json(getPlan(db, log) satisfies PlanResponse))
+  // Timeline de desarrollo (también solo lectura: `plan dev import`).
+  api.get('/plan/desarrollo', auth, (c) => c.json(getDev(db, log) satisfies DevResponse))
 
   // ── Pizarras ──
   api.get('/boards', auth, (c) => c.json({ boards: listBoards(db).map(summary) } satisfies BoardsResponse))

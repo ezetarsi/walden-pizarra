@@ -1,32 +1,39 @@
 import * as D from '@radix-ui/react-dialog'
-import { CalendarDays, Hand, Layers, Quote, Star, Target, Users, X, type LucideIcon } from 'lucide-react'
+import { CalendarDays, Hammer, Hand, Layers, Quote, Star, Target, Users, X, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { featureDone, type DevDoc } from '@shared/dev'
 import { daysBetween, type PlanAsk, type PlanDoc, type PlanItem } from '@shared/plan'
 import type { PublicUser } from '@shared/types'
 import { ACCENT_HEX } from '@/lib/accents'
-import { OWNER_LABEL, PRIORITY_LABEL, rangeLabel, relDays } from './model'
+import { featuresForImpl } from './devModel'
+import { fmtDay, OWNER_LABEL, PRIORITY_LABEL, rangeLabel, relDays } from './model'
 import { LaneDot, ProgressBar, StatusChip, WhoAvatars, whoName } from './parts'
 
 /** Detalle de una tarea: hoja lateral (escritorio) o inferior (celular). */
 export function ItemSheet({
   plan,
+  dev = null,
   item,
   today,
   users,
   onClose,
+  onOpenFeature,
 }: {
   plan: PlanDoc
+  /** Timeline de desarrollo: para listar las features que alimentan esta tarea. */
+  dev?: DevDoc | null
   item: PlanItem | null
   today: string
   users: PublicUser[]
   onClose: () => void
+  onOpenFeature?: (id: string) => void
 }) {
   return (
     <D.Root open={item !== null} onOpenChange={(o) => !o && onClose()}>
       <D.Portal>
         <D.Overlay className="fixed inset-0 z-[900] animate-fade-in bg-black/40 backdrop-blur-[2px]" />
         <D.Content className="pl-sheet focus:outline-none" aria-describedby={undefined}>
-          {item ? <SheetBody plan={plan} item={item} today={today} users={users} /> : null}
+          {item ? <SheetBody plan={plan} dev={dev} item={item} today={today} users={users} onOpenFeature={onOpenFeature} /> : null}
           <D.Close
             className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-xl text-subtle transition-colors hover:bg-surface-2 hover:text-fg"
             aria-label="Cerrar"
@@ -39,13 +46,28 @@ export function ItemSheet({
   )
 }
 
-function SheetBody({ plan, item, today, users }: { plan: PlanDoc; item: PlanItem; today: string; users: PublicUser[] }) {
+function SheetBody({
+  plan,
+  dev,
+  item,
+  today,
+  users,
+  onOpenFeature,
+}: {
+  plan: PlanDoc
+  dev: DevDoc | null
+  item: PlanItem
+  today: string
+  users: PublicUser[]
+  onOpenFeature?: (id: string) => void
+}) {
   const lane = plan.lanes.find((l) => l.id === item.lane)
   const phase = plan.phases.find((p) => p.id === item.phase)
   const color = lane ? ACCENT_HEX[lane.accent] : 'var(--brand)'
   const refYear = today.slice(0, 4)
   const asks: PlanAsk[] = plan.asks.filter((a) => a.status === 'pendiente' && a.blocks.includes(item.id))
   const pains = plan.pains.filter((p) => p.solvedBy.includes(item.id))
+  const devFeatures = dev ? featuresForImpl(dev, item.id) : []
   const startsIn = daysBetween(today, item.start)
   const endsIn = daysBetween(today, item.end)
   const when =
@@ -160,6 +182,41 @@ function SheetBody({ plan, item, today, users }: { plan: PlanDoc; item: PlanItem
                 {p.title}
               </li>
             ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {dev && devFeatures.length ? (
+        <section className="mt-6" aria-labelledby="sheet-dev">
+          <h3 id="sheet-dev" className="mb-1 flex items-center gap-2 text-sm font-semibold text-fg">
+            <Hammer size={15} className="text-brand" aria-hidden="true" />
+            En desarrollo
+          </h3>
+          <p className="mb-2.5 text-xs text-subtle">Lo que estamos construyendo para que esto funcione.</p>
+          <ul className="space-y-1.5">
+            {devFeatures.map((f) => {
+              const mod = dev.modules.find((m) => m.id === f.module)
+              const pct = Math.round(featureDone(f) * 100)
+              return (
+                <li key={f.id}>
+                  <button
+                    type="button"
+                    onClick={() => onOpenFeature?.(f.id)}
+                    disabled={!onOpenFeature}
+                    className="group flex w-full items-center gap-3 rounded-xl bg-surface-2/70 px-3 py-2.5 text-left transition-colors hover:bg-surface-2"
+                  >
+                    <LaneDot color={mod ? ACCENT_HEX[mod.accent] : 'var(--brand)'} className="h-2 w-2" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-medium text-fg group-hover:underline group-hover:underline-offset-4">{f.title}</span>
+                      <span className="block text-xs text-subtle">
+                        {f.status === 'hecho' ? (f.doneOn ? `Lista el ${fmtDay(f.doneOn, { refYear })}` : 'Lista') : `${fmtDay(f.start, { refYear })} → ${fmtDay(f.end, { refYear })} · ${pct}%`}
+                      </span>
+                    </span>
+                    <StatusChip status={f.status} progress={pct} size="xs" className="shrink-0" />
+                  </button>
+                </li>
+              )
+            })}
           </ul>
         </section>
       ) : null}

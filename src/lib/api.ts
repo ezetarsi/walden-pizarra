@@ -16,6 +16,7 @@ import type {
   UsersResponse,
 } from '@shared/types'
 import type { PlanResponse } from '@shared/plan'
+import type { DevResponse } from '@shared/dev'
 
 export class ApiError extends Error {
   readonly status: number
@@ -116,6 +117,8 @@ export const api = {
 
   // Plan de implementación (solo lectura; se sube con scripts/plan-push.sh)
   plan: () => request<PlanResponse>('GET', '/plan'),
+  /** Timeline de desarrollo (solo lectura; plan/desarrollo.json subido con el mismo script). */
+  dev: () => request<DevResponse>('GET', '/plan/desarrollo'),
 }
 
 /** URL base del WebSocket de Yjs. El room es el id de la pizarra: `${wsBaseUrl()}/${boardId}`. */

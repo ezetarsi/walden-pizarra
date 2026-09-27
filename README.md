@@ -110,25 +110,62 @@ Con Docker: `docker exec -it pizarra node dist-server/cli/users.js list`.
 Cambiar la contraseña o deshabilitar un usuario cierra sus sesiones y corta sus pizarras abiertas
 (WebSocket) en 30 segundos como mucho (en el próximo heartbeat).
 
-## Plan de implementación (/plan)
+## Plan (/plan): implementación y desarrollo
 
-La sección **Plan** (`/plan`) muestra a Brian y Valentin el avance de la implementación: cuenta regresiva al
-arranque, lo que necesitamos de ellos, timeline por semana, fases, decisiones, riesgos y bitácora. La web
-**solo lee**: el contenido vive en `plan/plan.json` (versionado en git, formato en `shared/plan.ts`) y se carga
-por consola.
+La sección **Plan** (`/plan`) tiene dos timelines:
+
+- **Implementación** — la puesta en marcha en Walden (arranque el lunes 9/11/2026): cuenta regresiva, lo que
+  necesitamos de Brian y Valentin, timeline por semana, fases, decisiones, riesgos y bitácora.
+  Contenido: `plan/plan.json` (formato en `shared/plan.ts`). API: `GET /api/plan`.
+- **Desarrollo** — lo que construimos nosotros (Ezequiel + Claude), día a día, semana a semana y feature a
+  feature: semanas (sprints), módulos, features con sus tareas, partes diarios y decisiones técnicas. Cada
+  feature dice qué tareas del plan de implementación hace posibles (`impl`).
+  Contenido: `plan/desarrollo.json` (formato en `shared/dev.ts`). API: `GET /api/plan/desarrollo`.
+
+Cada uno es una pestaña con su propia URL: `/plan/desarrollo` (también `/plan`) y `/plan/implementacion`. El
+detalle abierto va en el link (`/plan/desarrollo?f=d-stock`, `/plan/implementacion?item=f1-stock`), así se puede
+compartir; desde una feature se salta a las tareas de implementación que hace posibles y desde una tarea de
+implementación, a las features que la construyen. El dashboard resume los dos.
+
+La web **solo lee** los dos: viven versionados en git y se cargan por consola. Cada carga queda en un historial
+(se guardan las últimas 100 versiones de cada uno).
 
 ```bash
+# Plan de implementación
 npm run plan -- validate plan/plan.json                  # revisa formato, fechas, ids y referencias (no toca la base)
 npm run plan -- import plan/plan.json --por ezequiel     # lo carga en la base local (DATA_DIR)
-npm run plan -- history                                  # últimas versiones cargadas (se guardan 100)
+npm run plan -- history                                  # últimas versiones cargadas
 npm run plan -- export 3 > viejo.json                    # la versión #3, para volver atrás (import viejo.json)
-bash scripts/plan-push.sh --validar                      # solo revisa plan/plan.json
-bash scripts/plan-push.sh                                # lo valida y lo carga en el servidor de Azure
+
+# Timeline de desarrollo (npm run desarrollo -- <comando> es lo mismo que npm run plan -- dev <comando>)
+npm run desarrollo -- validate plan/desarrollo.json      # formato, dependencias, y que cada "impl" exista en plan/plan.json
+npm run desarrollo -- validate plan/desarrollo.json --plan otro-plan.json
+npm run desarrollo -- import plan/desarrollo.json --por ezequiel   # se revisa contra el plan que ya está en la base
+npm run desarrollo -- history                            # últimas versiones cargadas
+npm run desarrollo -- export 3 > viejo.json              # la versión #3 (dev import viejo.json para volver atrás)
+
+# Al servidor de Azure
+bash scripts/plan-push.sh --validar                      # solo revisa los dos archivos, no sube nada
+bash scripts/plan-push.sh                                # valida y sube los dos: primero el plan, después el timeline
+bash scripts/plan-push.sh --solo-dev                     # solo el timeline (lo del día a día)
+bash scripts/plan-push.sh --solo-plan                    # solo el plan de implementación
 ```
 
-Al actualizar el plan, cambiá también `updatedAt` (es el "Actualizado hace…" de la página) y sumá una entrada a
-`log` (la bitácora). La página se refresca sola (cada minuto y al volver a la pestaña); no hace falta reiniciar
-nada. La primera vez, el servidor tiene que tener una versión con el plan: primero `bash scripts/deploy-azure.sh`.
+`validate` e `import` del timeline muestran un resumen: features hechas / en curso / pendientes, avance (ponderado
+por la estimación en días), día N del desarrollo, semana actual con su objetivo, tareas de hoy y el último parte
+diario; y avisan olvidos típicos (features vencidas sin marcar, tareas con fecha pasada sin tildar, features con todo
+tildado que no están como hechas, `updatedAt` sin cambiar).
+
+**Rutina diaria del timeline**: tildá las tareas (`done: true` + `doneOn`), sumá el parte del día en `days`
+(qué se hizo, qué sigue, qué traba), cambiá `updatedAt` y corré `bash scripts/plan-push.sh --solo-dev`. Si una
+feature nueva apunta a una tarea nueva del plan de implementación, subí los dos (`bash scripts/plan-push.sh`):
+el plan se carga primero justamente para eso. Si al cargar un plan desaparece una tarea a la que apunta el
+timeline, el CLI carga el plan igual y avisa.
+
+Al actualizar el plan de implementación, cambiá también `updatedAt` (es el "Actualizado hace…" de la página) y
+sumá una entrada a `log` (la bitácora). La página se refresca sola (cada minuto y al volver a la pestaña); no
+hace falta reiniciar nada. La primera vez, el servidor tiene que tener una versión que conozca los dos timelines:
+primero `bash scripts/deploy-azure.sh` (si no, `plan-push.sh` avisa antes de cargar nada).
 
 ## Variables de entorno
 
@@ -315,7 +352,8 @@ pizarra/
 │  ├─ defaults.ts       Ids, tamaños, colores, makeNode/makeEdge
 │  ├─ yboard.ts         Lectura/escritura del Y.Doc de una pizarra
 │  ├─ templates.ts      Plantillas (Ecosistema, Roadmap, Ideas y preguntas)
-│  └─ plan.ts           Formato del plan de implementación (zod), validación cruzada y cálculos
+│  ├─ plan.ts           Formato del plan de implementación (zod), validación cruzada y cálculos
+│  └─ dev.ts            Formato del timeline de desarrollo (zod), validación cruzada, avance y burn-up
 ├─ server/              Node + Hono + ws + y-protocols + node:sqlite
 │  ├─ index.ts          Arranque (lee .env, apagado prolijo)
 │  ├─ app.ts            Rutas /api
@@ -324,10 +362,12 @@ pizarra/
 │  ├─ boards.ts, snapshots.ts, seed.ts  Pizarras, versiones, datos de ejemplo
 │  ├─ security.ts, static.ts            Headers/CSRF y archivos estáticos
 │  ├─ plan.ts           Plan de implementación: guardado, historial, GET /api/plan
-│  └─ cli/users.ts, cli/plan.ts   Usuarios y plan por consola
+│  ├─ dev.ts            Timeline de desarrollo: guardado, historial, GET /api/plan/desarrollo
+│  ├─ docstore.ts       Guardado "fila vigente + historial" que comparten los dos
+│  └─ cli/users.ts, cli/plan.ts   Usuarios, plan y timeline (plan dev …) por consola
 ├─ src/                 React 19 + Vite + Tailwind 4
-│  ├─ App.tsx, main.tsx Rutas (/login, /, /plan, /b/:id) y proveedores
-│  ├─ pages/            Login, tablero de pizarras y plan de implementación (pages/plan/)
+│  ├─ App.tsx, main.tsx Rutas (/login, /, /plan/:tab?, /b/:id) y proveedores
+│  ├─ pages/            Login, tablero de pizarras y los dos timelines (pages/plan/, pages/plan/dev/)
 │  ├─ components/       Tarjetas, diálogos, menú de usuario, ilustración del login…
 │  ├─ board/            La pizarra: lienzo React Flow, binding Yjs, barra, dock, paleta, presentación…
 │  │  ├─ nodes/, edges/ Nodos (sistema, nota, módulo, persona, zona, texto) y conexiones
@@ -336,6 +376,7 @@ pizarra/
 │  ├─ lib/              API tipada, auth, tema, formatos, colores de acento
 │  └─ ui/               Kit de componentes (botones, diálogos, menús, tooltips…)
 ├─ plan/plan.json      Contenido del plan de implementación (fuente de verdad)
+├─ plan/desarrollo.json  Contenido del timeline de desarrollo (fuente de verdad)
 ├─ scripts/            deploy-azure.sh, plan-push.sh, publicar
 ├─ Dockerfile, .dockerignore
 └─ SPEC.md              Especificación técnica completa

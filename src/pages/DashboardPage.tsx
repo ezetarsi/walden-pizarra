@@ -302,8 +302,8 @@ export function DashboardPage() {
           </motion.div>
         </motion.section>
 
-        {/* Plan de implementación */}
-        <section aria-label="Plan de implementación" className="mt-10">
+        {/* Plan del proyecto: desarrollo + implementación */}
+        <section aria-label="Plan del proyecto: desarrollo e implementación" className="mt-10">
           <Suspense fallback={<div className="wp-skeleton h-[112px] rounded-3xl" aria-hidden="true" />}>
             <PlanSummaryCard />
           </Suspense>

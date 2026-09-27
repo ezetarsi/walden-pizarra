@@ -190,7 +190,7 @@ export function Gantt({ plan, range, fit, today, onOpenItem }: Props) {
 }
 
 /** Mide textos con la tipografía real (canvas). Se renueva cuando terminan de cargar las fuentes. */
-function useMeasureText(): MeasureText {
+export function useMeasureText(): MeasureText {
   const [fontsTick, setFontsTick] = useState(0)
   useEffect(() => {
     let alive = true

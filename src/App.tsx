@@ -46,7 +46,7 @@ function AppRoutes() {
             <DashboardPage />
           </RequireAuth>
         </Route>
-        <Route path="/plan">
+        <Route path="/plan/:tab?">
           <RequireAuth>
             <Suspense fallback={<SplashScreen />}>
               <PlanPage />

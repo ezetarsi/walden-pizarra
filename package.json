@@ -18,7 +18,8 @@
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.server.json --noEmit",
     "test": "vitest run",
     "users": "tsx server/cli/users.ts",
-    "plan": "tsx server/cli/plan.ts"
+    "plan": "tsx server/cli/plan.ts",
+    "desarrollo": "tsx server/cli/plan.ts dev"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.1",

@@ -145,7 +145,8 @@ pizarra/
 Archivos sugeridos: `server/index.ts` (arranque), `server/app.ts` (`createApp(deps)` → Hono app, testeable
 con `app.request()`), `server/config.ts`, `server/db.ts`, `server/auth.ts`, `server/users.ts`, `server/boards.ts`,
 `server/snapshots.ts`, `server/realtime.ts` (Yjs WS), `server/seed.ts`, `server/security.ts`, `server/static.ts`,
-`server/plan.ts` (plan de implementación), `server/cli/users.ts`, `server/cli/plan.ts`, tests `server/*.test.ts` (vitest, con DATA_DIR temporal). También `Dockerfile` y
+`server/plan.ts` (plan de implementación), `server/dev.ts` (timeline de desarrollo), `server/docstore.ts` (guardado
+"fila vigente + historial" que comparten los dos), `server/cli/users.ts`, `server/cli/plan.ts`, tests `server/*.test.ts` (vitest, con DATA_DIR temporal). También `Dockerfile` y
 `.dockerignore` en la raíz del proyecto.
 
 ### 4.1 Config (env)
@@ -172,8 +173,20 @@ meta(key TEXT PK, value TEXT NOT NULL)   -- schema_version, seed_version
 -- v3: plan de implementación (/plan). Una sola fila vigente + historial (últimas 100 cargas).
 plan(id INTEGER PK CHECK (id = 1), json TEXT NOT NULL, updated_at INTEGER NOT NULL, updated_by TEXT)
 plan_history(id INTEGER PK AUTOINCREMENT, json TEXT NOT NULL, updated_at INTEGER NOT NULL, updated_by TEXT)
+-- v4: timeline de desarrollo (/plan, pestaña Desarrollo). Mismo esquema: vigente + últimas 100 cargas.
+dev_plan(id INTEGER PK CHECK (id = 1), json TEXT NOT NULL, updated_at INTEGER NOT NULL, updated_by TEXT)
+dev_plan_history(id INTEGER PK AUTOINCREMENT, json TEXT NOT NULL, updated_at INTEGER NOT NULL, updated_by TEXT)
 ```
-Migraciones idempotentes al arrancar (versionadas con `meta.schema_version`).
+Migraciones idempotentes al arrancar (versionadas con `meta.schema_version`). Un servidor se niega a arrancar con
+una base de un esquema más nuevo que el suyo (volver a una versión vieja de la app después de migrar requiere
+restaurar el respaldo).
+
+`plan` y `dev_plan` se manejan con `DocStore` (`server/docstore.ts`): escribir = transacción que no hace nada si el
+JSON es idéntico al vigente; si no, pisa la fila `id = 1`, agrega al historial y borra lo que pase de 100.
+`savePlan` valida `planDoc` + `planProblems`; `saveDev` valida `devDoc` + `devProblems(doc, planVigente)` (las `impl`
+de cada feature tienen que existir en el plan cargado; si no hay plan cargado, no se revisan) y se niega si hay
+problemas. `savePlan` **no** se niega si deja `impl` del timeline sin su tarea (el CLI avisa): el orden normal es
+cargar el plan y después el timeline.
 
 ### 4.3 Usuarios y auth
 - Usuarios semilla (se crean si no existen; nunca se pisa la contraseña de uno existente):
@@ -214,6 +227,7 @@ Migraciones idempotentes al arrancar (versionadas con `meta.schema_version`).
 | GET | `/api/users` | – | `UsersResponse` (solo no deshabilitados) |
 | GET | `/api/templates` | – | `TemplatesResponse` |
 | GET | `/api/plan` | – | `PlanResponse` (`shared/plan.ts`; `plan: null` si no se cargó ninguno o si lo guardado no pasa `planDoc`). Solo lectura: no hay endpoint de escritura, se carga con el CLI |
+| GET | `/api/plan/desarrollo` | – | `DevResponse` (`shared/dev.ts`; `dev: null` si no se cargó ninguno o si lo guardado no pasa `devDoc`, con aviso en el log una vez por versión). Solo lectura, se carga con `plan dev import`. Las `impl` pueden apuntar a tareas que un plan cargado después ya no tiene: el cliente las tiene que tolerar |
 | GET | `/api/boards` | – | `BoardsResponse` (no borradas, orden `updated_at` desc) |
 | POST | `/api/boards` | `CreateBoardRequest` (name 1–80, emoji ≤ 16, description ≤ 280, template opcional → default 'blank') | 201 `BoardResponse` |
 | GET | `/api/boards/:id` | – | `BoardResponse` / 404 |
@@ -272,8 +286,21 @@ a todos y se puede deshacer).
 - CLI `npm run plan -- <cmd>` (build: `node dist-server/cli/plan.js`): `validate <archivo>` (sin base; `planDoc` +
   `planProblems` + avisos de tareas atrasadas), `import <archivo> [--por <usuario>]` (valida antes de abrir la base;
   contenido idéntico → "Sin cambios"), `export [n]` (JSON a stdout, la ruta de la base a stderr), `history [cantidad]`.
-  Misma resolución de `DATA_DIR` y mismo `--init` que el de usuarios. `scripts/plan-push.sh [--validar] [archivo]` lo
-  valida localmente y lo carga en Azure.
+  Misma resolución de `DATA_DIR` y mismo `--init` que el de usuarios.
+  Grupo `dev` para el timeline de desarrollo (alias `npm run desarrollo -- <cmd>`): `dev validate <archivo> [--plan <plan.json>]`
+  (sin base; `devDoc` + `devProblems` contra el plan de `--plan` o, por defecto, `plan/plan.json` de la carpeta actual o
+  del proyecto; si no encuentra ninguno, valida sin las `impl` y avisa), `dev import <archivo> [--por <usuario>]` (valida
+  el archivo antes de abrir la base y después `saveDev` lo revisa contra el plan cargado; sin plan cargado, carga y
+  avisa), `dev export [n]`, `dev history [cantidad]`. `validate`/`import` del timeline imprimen un resumen (features
+  hechas/en curso/pendientes/trabadas, avance ponderado, día N, semana actual y su objetivo, tareas de hoy, último
+  parte) y avisos (features vencidas, pendientes que ya tendrían que haber arrancado, tareas con fecha pasada sin
+  tildar, todo tildado pero no hecha, hechas sin `doneOn`, `updatedAt` en el futuro o sin cambiar). `import` del plan
+  avisa si el timeline cargado queda con `impl` rotas. `--plan` solo va con `dev validate`; `--por` solo con los `import`.
+  `scripts/plan-push.sh [--validar] [--solo-plan | --solo-dev] [archivo]`: por defecto valida localmente los dos
+  archivos (el timeline contra el plan que se sube), sube los dos a `/tmp` del servidor y, en `/opt/pizarra/app` con
+  `sudo -n -u pizarra`, carga primero el plan y después el timeline; antes de cargar nada revisa que el CLI del
+  servidor conozca `dev`. Un archivo explícito exige `--solo-plan` o `--solo-dev`. Las copias temporales se borran
+  siempre (también si falla la subida).
 - `Dockerfile` multi-stage (node:24-alpine): build con `npm ci` + `npm run build`; runtime con `npm ci --omit=dev`,
   `dist/`, `dist-server/`, `ENV NODE_ENV=production DATA_DIR=/data`, `VOLUME /data`, `EXPOSE 8787`,
   `CMD ["node","dist-server/index.js"]`. `.dockerignore` con node_modules, dist, dist-server, data, .env.
@@ -287,8 +314,13 @@ a todos y se puede deshacer).
   bottom-center, estilo acorde) + router **wouter**:
   - `/login` → `LoginPage` (si ya hay sesión, redirige a `/`).
   - `/` → `DashboardPage` (protegida).
-  - `/plan` → `PlanPage` (protegida, lazy: zod y el timeline no viajan con login/dashboard). Plan de implementación
-    de solo lectura (GET `/api/plan`); el dashboard muestra un resumen (`PlanSummaryCard`, mismo chunk).
+  - `/plan/:tab?` → `PlanPage` (protegida, lazy: zod y los timelines no viajan con login/dashboard). Dos pestañas
+    de solo lectura con la URL: `/plan` y `/plan/desarrollo` → Desarrollo (GET `/api/plan/desarrollo`, `DevView`);
+    `/plan/implementacion` → Implementación (GET `/api/plan`, `ImplView`); cualquier otra pestaña redirige a
+    `/plan`. El detalle abierto va en la query (`?f=<feature>` en desarrollo, `?item=<tarea>` en implementación):
+    abrir/cerrar dentro de una pestaña reemplaza la entrada del historial, saltar de un timeline al otro (chips
+    "Para la implementación" ↔ bloque "En desarrollo") agrega una. El dashboard muestra un resumen de los dos
+    (`PlanSummaryCard`, mismo chunk; cada mitad lleva a su pestaña).
   - `/b/:boardId` → `<BoardPage boardId=… />` importado de `@/board/BoardPage` (protegida). Cargar con
     `React.lazy` + Suspense (fallback bonito) para que el login/dashboard no carguen React Flow.
   - Cualquier otra → 404 amigable.

@@ -1,0 +1,1784 @@
+{
+  "version": 1,
+  "updatedAt": "2026-09-26T21:43:09-03:00",
+  "title": "Timeline de desarrollo",
+  "subtitle": "Lo que construimos nosotros, feature por feature y día por día, para que el ERP esté listo para el arranque del 9 de noviembre.",
+  "start": "2026-09-22",
+  "target": {
+    "label": "Arranque del ERP",
+    "date": "2026-11-09"
+  },
+  "focus": {
+    "start": "2026-09-21",
+    "end": "2026-10-11"
+  },
+  "modules": [
+    {
+      "id": "pizarra",
+      "label": "Pizarra y plan",
+      "accent": "sky"
+    },
+    {
+      "id": "plataforma",
+      "label": "Plataforma",
+      "accent": "indigo"
+    },
+    {
+      "id": "ml",
+      "label": "Mercado Libre",
+      "accent": "yellow"
+    },
+    {
+      "id": "articulos",
+      "label": "Artículos",
+      "accent": "violet"
+    },
+    {
+      "id": "stock",
+      "label": "Stock",
+      "accent": "cyan"
+    },
+    {
+      "id": "deposito",
+      "label": "Depósito",
+      "accent": "emerald"
+    },
+    {
+      "id": "tablero",
+      "label": "Tablero y alertas",
+      "accent": "pink"
+    },
+    {
+      "id": "tn",
+      "label": "Tienda Nube",
+      "accent": "blue"
+    },
+    {
+      "id": "facturacion",
+      "label": "Facturación",
+      "accent": "rose"
+    },
+    {
+      "id": "puesta",
+      "label": "Puesta en marcha",
+      "accent": "amber"
+    }
+  ],
+  "sprints": [
+    {
+      "id": "s0",
+      "n": 0,
+      "title": "Pizarra, relevamiento y plan",
+      "start": "2026-09-21",
+      "end": "2026-09-27",
+      "goal": "Tener dónde pensar juntos (la pizarra), entender la operación de Walden y dejar el plan escrito.",
+      "demo": "Pizarra en vivo con Brian y Valentin, relevamiento respondido y los dos timelines publicados."
+    },
+    {
+      "id": "s1",
+      "n": 1,
+      "title": "Cimientos y Mercado Libre conectado",
+      "start": "2026-09-28",
+      "end": "2026-10-04",
+      "goal": "Dirección fija con HTTPS, stack del ERP decidido y la cuenta de Mercado Libre de Walden conectada, con el diseño de la sincronización escrito.",
+      "demo": "Viernes 2/10: la cuenta de Mercado Libre conectada al ERP y la primera lectura de todas las publicaciones."
+    },
+    {
+      "id": "s2",
+      "n": 2,
+      "title": "Artículos y diagnóstico",
+      "start": "2026-10-05",
+      "end": "2026-10-11",
+      "goal": "El catálogo de Walden importado con proveedores y marcas, y el diagnóstico de cuántas publicaciones se vinculan solas. Y una venta de prueba que recorra todo el sistema.",
+      "demo": "Viernes 9/10: catálogo real cargado y el reporte de diagnóstico de publicaciones para revisar con Valentin."
+    },
+    {
+      "id": "s3",
+      "n": 3,
+      "title": "Vinculación y stock central",
+      "start": "2026-10-12",
+      "end": "2026-10-18",
+      "goal": "Publicaciones enlazadas con sus SKU sin crear ninguna, stock central con historial y usuarios con permisos.",
+      "demo": "Viernes 16/10: cada publicación de Mercado Libre enlazada a su artículo y el stock central funcionando."
+    },
+    {
+      "id": "s4",
+      "n": 4,
+      "title": "Pedidos y stock hacia Mercado Libre",
+      "start": "2026-10-19",
+      "end": "2026-10-25",
+      "goal": "Las ventas entran solas, el stock sale solo hacia Mercado Libre (en pruebas), cancelaciones FLEX resueltas y envíos a FULL registrados.",
+      "demo": "Viernes 23/10: primera demo con datos reales (hito del plan)."
+    },
+    {
+      "id": "s5",
+      "n": 5,
+      "title": "Depósito, tablero y ensayo",
+      "start": "2026-10-26",
+      "end": "2026-11-01",
+      "goal": "Recepción con escáner, tablero de la mañana, alertas, respaldo cada hora y el ensayo con 20 a 30 artículos reales.",
+      "demo": "Viernes 30/10: recepción de un remito real con escáner y el tablero con números reales."
+    },
+    {
+      "id": "s6",
+      "n": 6,
+      "title": "Marcha blanca y corte",
+      "start": "2026-11-02",
+      "end": "2026-11-08",
+      "goal": "Comparar todos los días contra Ecomm-App, capacitar al equipo y dejar el corte y la vuelta atrás ensayados. Semana de CyberMonday: nada que ponga en riesgo la operación.",
+      "demo": "Jueves 5/11: decisión de arranque, sí o no."
+    },
+    {
+      "id": "s7",
+      "n": 7,
+      "title": "Afianzar el arranque",
+      "start": "2026-11-09",
+      "end": "2026-11-22",
+      "goal": "Acompañar el arranque, corregir rápido y sumar la rentabilidad al tablero. Tienda Nube si ya está activa.",
+      "demo": "Viernes 20/11: rentabilidad por artículo, proveedor y canal."
+    },
+    {
+      "id": "s8",
+      "n": 9,
+      "title": "Temporada alta: guardia y desarrollo en paralelo",
+      "start": "2026-11-23",
+      "end": "2027-01-10",
+      "goal": "En producción solo correcciones. En paralelo, en el entorno de pruebas: facturación con ARCA, devoluciones, respuestas automáticas, precios y publicación en Tienda Nube.",
+      "demo": "Una factura de prueba autorizada por ARCA (homologación)."
+    },
+    {
+      "id": "s9",
+      "n": 16,
+      "title": "Adiós a Ecomm-App",
+      "start": "2027-01-11",
+      "end": "2027-01-31",
+      "goal": "Poner en marcha facturación, precios, respuestas y publicación en Tienda Nube, y apagar Ecomm-App antes de que venza.",
+      "demo": "La primera factura real emitida desde el ERP."
+    }
+  ],
+  "features": [
+    {
+      "id": "d-pizarra",
+      "title": "Pizarra colaborativa en tiempo real",
+      "summary": "La pizarra donde pensamos juntos el ecosistema: sistemas, ideas, preguntas y conexiones, con los tres editando en vivo.",
+      "tech": "React 19 + React Flow + Yjs en el cliente; Node 24 + Hono + ws + y-protocols + node:sqlite en el servidor. Construida con 7 agentes en paralelo y revisada con una pasada adversarial (71 hallazgos, 68 corregidos).",
+      "module": "pizarra",
+      "sprint": "s0",
+      "start": "2026-09-22",
+      "end": "2026-09-23",
+      "status": "hecho",
+      "doneOn": "2026-09-23",
+      "estimateDays": 2,
+      "impl": [
+        "f0-pizarra"
+      ],
+      "tasks": [
+        {
+          "title": "Diseño, contratos y sistema visual",
+          "date": "2026-09-22",
+          "done": true,
+          "doneOn": "2026-09-22"
+        },
+        {
+          "title": "Servidor: login, pizarras, versiones y tiempo real",
+          "date": "2026-09-22",
+          "done": true,
+          "doneOn": "2026-09-22"
+        },
+        {
+          "title": "Lienzo, nodos, conexiones e inspector",
+          "date": "2026-09-22",
+          "done": true,
+          "doneOn": "2026-09-22"
+        },
+        {
+          "title": "Plantillas del ecosistema Walden",
+          "date": "2026-09-22",
+          "done": true,
+          "doneOn": "2026-09-22"
+        },
+        {
+          "title": "Revisión de seguridad, tiempo real y UX",
+          "date": "2026-09-23",
+          "done": true,
+          "doneOn": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "id": "d-relevamiento",
+      "title": "Relevamiento en la pizarra",
+      "summary": "Preguntas sobre productos, depósito, envíos, facturación, devoluciones, reportes y mayorista, respondidas por Valentin, e investigación de Ecomm-App y de las APIs de Mercado Libre, Tienda Nube y ARCA.",
+      "module": "pizarra",
+      "sprint": "s0",
+      "start": "2026-09-22",
+      "end": "2026-09-26",
+      "status": "hecho",
+      "doneOn": "2026-09-26",
+      "estimateDays": 1,
+      "impl": [
+        "f0-relevamiento"
+      ],
+      "tasks": [
+        {
+          "title": "Investigar ECOMAP y las APIs",
+          "date": "2026-09-22",
+          "done": true,
+          "doneOn": "2026-09-22"
+        },
+        {
+          "title": "Leer e interpretar las 28 respuestas",
+          "date": "2026-09-26",
+          "done": true,
+          "doneOn": "2026-09-26"
+        }
+      ]
+    },
+    {
+      "id": "d-azure",
+      "title": "Pizarra en el servidor de Azure",
+      "summary": "La pizarra dejó de depender de la PC de la oficina: vive en el servidor de Azure de Sebigus, con respaldo diario.",
+      "tech": "Usuario de sistema pizarra, Node 24 portable en /opt/pizarra (el Node 18 del sistema no se toca), servicio systemd solo en loopback, túnel temporal de Cloudflare, respaldo diario 03:30 UTC (30 días), scripts deploy-azure.sh y plan-push.sh.",
+      "module": "plataforma",
+      "sprint": "s0",
+      "start": "2026-09-25",
+      "end": "2026-09-25",
+      "status": "hecho",
+      "doneOn": "2026-09-25",
+      "estimateDays": 1,
+      "impl": [
+        "f0-pizarra"
+      ],
+      "tasks": [
+        {
+          "title": "Servicio aislado y Node 24",
+          "date": "2026-09-25",
+          "done": true,
+          "doneOn": "2026-09-25"
+        },
+        {
+          "title": "Migrar los datos sin perder nada",
+          "date": "2026-09-25",
+          "done": true,
+          "doneOn": "2026-09-25"
+        },
+        {
+          "title": "Respaldo diario y script de deploy",
+          "date": "2026-09-25",
+          "done": true,
+          "doneOn": "2026-09-25"
+        }
+      ]
+    },
+    {
+      "id": "d-planes",
+      "title": "Plan de implementación y timeline de desarrollo",
+      "summary": "Esta sección: el plan de puesta en marcha para Walden y este timeline de desarrollo, que se actualizan a medida que avanzamos.",
+      "module": "pizarra",
+      "sprint": "s0",
+      "start": "2026-09-26",
+      "end": "2026-09-26",
+      "status": "hecho",
+      "doneOn": "2026-09-26",
+      "estimateDays": 1,
+      "impl": [
+        "f0-plan"
+      ],
+      "tasks": [
+        {
+          "title": "Plan de implementación revisado por un crítico",
+          "date": "2026-09-26",
+          "done": true,
+          "doneOn": "2026-09-26"
+        },
+        {
+          "title": "Timeline de desarrollo",
+          "date": "2026-09-26",
+          "done": true,
+          "doneOn": "2026-09-26"
+        },
+        {
+          "title": "Primer commit del repositorio",
+          "date": "2026-09-26",
+          "done": true,
+          "doneOn": "2026-09-26"
+        }
+      ]
+    },
+    {
+      "id": "d-dominio",
+      "title": "Dirección fija con HTTPS",
+      "summary": "Direcciones propias y seguras (por ejemplo erp.sebigus.com.ar y pizarra.sebigus.com.ar) en el servidor de Azure. Mercado Libre y Tienda Nube las necesitan para avisarnos cada venta, y la pizarra deja de usar el link temporal.",
+      "tech": "Registros A en GoDNS → 191.239.245.105. Bloques nuevos en nginx (sites-available/walden, sin tocar apps ni odoo), certbot --webroot como el resto, nginx -t + reload. WebSocket con proxy_http_version 1.1 + Upgrade. Después, apagar pizarra-tunel.",
+      "module": "plataforma",
+      "sprint": "s1",
+      "start": "2026-09-28",
+      "end": "2026-09-28",
+      "status": "pendiente",
+      "estimateDays": 0.5,
+      "needs": [
+        "Registros DNS en GoDNS (Ezequiel)"
+      ],
+      "impl": [
+        "f0-dominio"
+      ],
+      "tasks": [
+        {
+          "title": "Crear los registros DNS",
+          "date": "2026-09-28",
+          "done": false
+        },
+        {
+          "title": "nginx + certificado para cada dirección",
+          "date": "2026-09-28",
+          "done": false
+        },
+        {
+          "title": "Pasar la pizarra a su dirección y apagar el túnel",
+          "date": "2026-09-28",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-stack",
+      "title": "Decisión de stack y modelo de datos",
+      "summary": "Decidir sobre qué se construye el ERP y cómo se guardan los datos, y dejar armado el entorno de pruebas para trabajar desde el día uno.",
+      "tech": "Decisión: ERP propio (TypeScript, mismo stack que la pizarra, con PostgreSQL) vs. módulos sobre Odoo 19 (ya corre en el servidor de Sebigus). Modelo inicial: artículo → variantes → SKU, EAN 1→N, proveedor, marca, costo, packs, ubicaciones de stock (depósito, FULL). Repo, entorno de pruebas aislado en Azure, deploy con vuelta atrás y respaldos.",
+      "module": "plataforma",
+      "sprint": "s1",
+      "start": "2026-09-28",
+      "end": "2026-09-28",
+      "status": "pendiente",
+      "estimateDays": 1,
+      "impl": [
+        "f0-arquitectura"
+      ],
+      "tasks": [
+        {
+          "title": "Decidir: ERP propio o sobre Odoo (Ezequiel)",
+          "date": "2026-09-28",
+          "done": false
+        },
+        {
+          "title": "Modelo de datos: artículo → variante → SKU, EAN compartido, producto de ML, ubicaciones (depósito, FULL, en regreso), movimientos y reservas",
+          "date": "2026-09-28",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-ml-app",
+      "title": "Conexión con Mercado Libre",
+      "summary": "La aplicación de Walden en Mercado Libre y la autorización para que el ERP lea publicaciones y ventas. Brian entra con su cuenta y nosotros lo guiamos: nadie pasa contraseñas.",
+      "tech": "App en developers.mercadolibre.com.ar (scopes read/write/offline_access), redirect URI y URL de notificaciones en el dominio nuevo, OAuth code flow, refresh token de un solo uso (rotación segura, guardado cifrado), usuarios de prueba (sirven para publicaciones y stock; no para FLEX ni FULL). El refresh token es de un solo uso: la renovación se hace con bloqueo en la base para que dos procesos no lo quemen a la vez; el token de acceso dura 6 h. La app de Walden después solo cambia credenciales y URL de avisos.",
+      "module": "ml",
+      "sprint": "s1",
+      "start": "2026-09-28",
+      "end": "2026-10-01",
+      "status": "pendiente",
+      "estimateDays": 1.5,
+      "dependsOn": [
+        "d-dominio",
+        "d-stack"
+      ],
+      "needs": [
+        "Videollamada de 20 minutos con Brian para crear la app",
+        "Cuenta de desarrollador de Mercado Libre de Sebigus (Ezequiel)"
+      ],
+      "impl": [
+        "f0-accesos-ml"
+      ],
+      "tasks": [
+        {
+          "title": "App de desarrollo propia de Sebigus y usuarios de prueba (sin esperar a Brian)",
+          "date": "2026-09-28",
+          "done": false
+        },
+        {
+          "title": "Crear la app con Brian",
+          "date": "2026-09-30",
+          "done": false
+        },
+        {
+          "title": "Autorización y tokens que se renuevan solos",
+          "date": "2026-09-30",
+          "done": false
+        },
+        {
+          "title": "Usuarios de prueba",
+          "date": "2026-10-01",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-base",
+      "title": "Base técnica del ERP",
+      "summary": "Lo que no se ve pero sostiene todo: la base de datos, las tareas que corren solas, el registro de lo que pasa y un entorno de pruebas separado, con subida de versiones que vuelve atrás sola si algo falla.",
+      "tech": "PostgreSQL con base y rol propios, sin superusuario y separado del de Odoo; migraciones versionadas (expand/contract) para poder volver el código atrás sin tocar la base; cola de trabajos en Postgres (pg-boss o graphile-worker) con reintentos y trabajos fallidos visibles; logs estructurados con id de correlación por aviso o pedido; secretos con permisos 600 y tokens de Mercado Libre cifrados con una clave fuera de la base; dos instancias (pruebas y producción) con systemd y MemoryMax para no competir con Odoo; deploy al estilo deploy-azure.sh con pg_dump antes y healthcheck; tests de contrato con respuestas reales de Mercado Libre guardadas como fixtures.",
+      "module": "plataforma",
+      "sprint": "s1",
+      "start": "2026-09-29",
+      "end": "2026-10-01",
+      "status": "pendiente",
+      "estimateDays": 2.5,
+      "dependsOn": [
+        "d-stack"
+      ],
+      "impl": [
+        "f0-arquitectura"
+      ],
+      "tasks": [
+        {
+          "title": "PostgreSQL y migraciones",
+          "date": "2026-09-29",
+          "done": false
+        },
+        {
+          "title": "Cola de trabajos y logs",
+          "date": "2026-09-30",
+          "done": false
+        },
+        {
+          "title": "Entorno de pruebas y deploy con vuelta atrás",
+          "date": "2026-10-01",
+          "done": false
+        },
+        {
+          "title": "Respaldo fuera del servidor y restauración probada",
+          "date": "2026-10-01",
+          "done": false
+        }
+      ],
+      "needs": []
+    },
+    {
+      "id": "d-sync-diseno",
+      "title": "Diseño de la sincronización",
+      "summary": "Por escrito y antes de programar: de dónde sale cada dato, cómo se entera el ERP de cada venta y cómo se corrige solo si Mercado Libre no avisa algo.",
+      "tech": "Regla central: la unidad que se escribe es el producto de Mercado Libre (user_product_id) + ubicación (selling_address), no la publicación; las publicaciones clásica, premium y de catálogo del mismo producto comparten stock; un pack por cantidad es otro producto, con stock = piso(disponible / factor); FULL (meli_facility) es solo lectura. Fuente de verdad del stock en el ERP; disponible por ubicación (depósito vs. meli_facility de FULL, no editable). Notificaciones (orders_v2, items, shipments, stock-location) con ack < 500 ms + cola + missed_feeds (2 días) + reconciliación periódica. Reglas: packs por cantidad, varias publicaciones por SKU, User Products, FLEX cancelado en camino (re-push inmediato), x-version/409, límites por endpoint y backoff.",
+      "module": "ml",
+      "sprint": "s1",
+      "start": "2026-09-29",
+      "end": "2026-10-06",
+      "status": "pendiente",
+      "estimateDays": 2.5,
+      "impl": [
+        "f0-diseno-sync"
+      ],
+      "tasks": [
+        {
+          "title": "Fuentes de verdad y flujo de eventos",
+          "date": "2026-09-29",
+          "done": false
+        },
+        {
+          "title": "Stock por ubicación: depósito y FULL",
+          "date": "2026-09-30",
+          "done": false
+        },
+        {
+          "title": "Reglas: packs, varias publicaciones por SKU, FLEX",
+          "date": "2026-10-01",
+          "done": false
+        },
+        {
+          "title": "Límites, reintentos y reconciliación",
+          "date": "2026-10-02",
+          "done": false
+        },
+        {
+          "title": "Revisar el diseño con los datos reales del diagnóstico",
+          "date": "2026-10-06",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-shell",
+      "title": "Pantalla base del ERP",
+      "summary": "El ERP con su entrada, su menú y las listas con búsqueda y filtros que usan todas las pantallas, con el lugar reservado para los avisos de arriba y un campo que toma el lector de códigos.",
+      "tech": "Login y sesiones tomados de la pizarra (scrypt, cookie httpOnly, límite de intentos); layout con navegación lateral y slot para el banner de alertas; tabla genérica con búsqueda, filtros, paginado y exportar; campo de escaneo que toma el lector como teclado.",
+      "module": "plataforma",
+      "sprint": "s1",
+      "start": "2026-10-01",
+      "end": "2026-10-02",
+      "status": "pendiente",
+      "estimateDays": 1.5,
+      "dependsOn": [
+        "d-base"
+      ],
+      "impl": [
+        "f0-arquitectura",
+        "f1-usuarios"
+      ],
+      "tasks": [
+        {
+          "title": "Login y sesiones reusados de la pizarra",
+          "date": "2026-10-01",
+          "done": false
+        },
+        {
+          "title": "Menú, layout y lugar para los avisos",
+          "date": "2026-10-02",
+          "done": false
+        },
+        {
+          "title": "Tabla con búsqueda y filtros; campo de escaneo",
+          "date": "2026-10-02",
+          "done": false
+        }
+      ],
+      "needs": []
+    },
+    {
+      "id": "d-ml-avisos",
+      "title": "Receptor de avisos de Mercado Libre",
+      "summary": "El ERP se entera al instante de cada venta, cancelación o cambio, y si algún aviso se pierde lo recupera solo.",
+      "tech": "Endpoint público que responde 200 en < 500 ms y encola; worker que hace el GET del recurso; recuperación con /missed_feeds; registro de cada aviso; idempotencia por recurso+versión. Los avisos de Mercado Libre no vienen firmados: se toman solo como pista, se valida user_id y application_id y siempre se pide el recurso con nuestro token; límite de pedidos por IP en nginx.",
+      "module": "ml",
+      "sprint": "s1",
+      "start": "2026-10-01",
+      "end": "2026-10-02",
+      "status": "pendiente",
+      "estimateDays": 1.5,
+      "dependsOn": [
+        "d-dominio",
+        "d-base"
+      ],
+      "impl": [
+        "f1-pedidos-ml"
+      ],
+      "tasks": [
+        {
+          "title": "Endpoint que responde rápido y encola",
+          "date": "2026-10-01",
+          "done": false
+        },
+        {
+          "title": "Procesar avisos y recuperar los perdidos",
+          "date": "2026-10-02",
+          "done": false
+        },
+        {
+          "title": "Registro visible de avisos",
+          "date": "2026-10-02",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-ml-lector",
+      "title": "Lector de publicaciones y diagnóstico",
+      "summary": "Leemos todas las publicaciones y variantes de Walden, sin tocar nada, y armamos el diagnóstico: cuántas se enlazan solas por SKU, cuáles no tienen SKU, cuáles lo tienen repetido y cuáles son packs.",
+      "tech": "Scan paginado de /users/{id}/items/search + multiget de items, variaciones y SELLER_SKU; detección de catálogo, User Products, packs por cantidad y stock en FULL; cruce contra la lista matriz; exportable para Walden. search_type=scan para más de 1000 resultados; multiget de a 20; stock por /user-products/{id}/stock.",
+      "module": "ml",
+      "sprint": "s1",
+      "start": "2026-10-01",
+      "end": "2026-10-06",
+      "status": "pendiente",
+      "estimateDays": 3,
+      "dependsOn": [
+        "d-ml-app"
+      ],
+      "impl": [
+        "f1-diagnostico"
+      ],
+      "tasks": [
+        {
+          "title": "Leer todas las publicaciones y variantes",
+          "date": "2026-10-01",
+          "done": false
+        },
+        {
+          "title": "Medir productos de ML, catálogo, packs y stock en FULL de la cuenta real",
+          "date": "2026-10-05",
+          "done": false
+        },
+        {
+          "title": "Guardar respuestas reales (anonimizadas) como datos de prueba",
+          "date": "2026-10-05",
+          "done": false
+        },
+        {
+          "title": "Detectar SKU faltantes o repetidos, packs y FULL",
+          "date": "2026-10-05",
+          "done": false
+        },
+        {
+          "title": "Reporte de diagnóstico para Walden",
+          "date": "2026-10-06",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-datos",
+      "title": "Análisis de los datos de Ecomm-App",
+      "summary": "Revisamos lo que exporte Ecomm-App y la lista matriz: qué columnas hay, qué está incompleto y cómo se pasa al modelo nuevo.",
+      "module": "articulos",
+      "sprint": "s2",
+      "start": "2026-10-05",
+      "end": "2026-10-06",
+      "status": "pendiente",
+      "estimateDays": 1,
+      "needs": [
+        "Exportación de Ecomm-App, lista matriz y Excel de proveedores (Valentin)"
+      ],
+      "impl": [
+        "f0-datos"
+      ],
+      "tasks": [
+        {
+          "title": "Revisar columnas y calidad de los datos",
+          "date": "2026-10-05",
+          "done": false
+        },
+        {
+          "title": "Detectar SKU y EAN problemáticos",
+          "date": "2026-10-06",
+          "done": false
+        },
+        {
+          "title": "Mapeo al modelo nuevo",
+          "date": "2026-10-06",
+          "done": false
+        },
+        {
+          "title": "Plan B: armar el catálogo desde el diagnóstico de Mercado Libre (SKU, GTIN, variantes)",
+          "date": "2026-10-06",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-articulos",
+      "title": "Artículos, variantes, proveedores y marcas",
+      "summary": "El maestro de artículos: cada artículo con sus variantes y SKU, los códigos de barras (uno puede ser de varias variantes), proveedor, marca, costo, packs y unidades por bulto e inner. Dar de alta uno nuevo es rápido.",
+      "module": "articulos",
+      "sprint": "s2",
+      "start": "2026-10-05",
+      "end": "2026-10-07",
+      "status": "pendiente",
+      "estimateDays": 3,
+      "dependsOn": [
+        "d-shell"
+      ],
+      "impl": [
+        "f1-articulos"
+      ],
+      "tasks": [
+        {
+          "title": "Artículo → variantes → SKU, EAN compartido",
+          "date": "2026-10-05",
+          "done": false
+        },
+        {
+          "title": "Proveedores y marcas",
+          "date": "2026-10-06",
+          "done": false
+        },
+        {
+          "title": "Alta y búsqueda rápidas",
+          "date": "2026-10-06",
+          "done": false
+        },
+        {
+          "title": "Packs y unidades por bulto e inner",
+          "date": "2026-10-07",
+          "done": false
+        },
+        {
+          "title": "Probar el lector de códigos real del depósito con la búsqueda por EAN",
+          "date": "2026-10-07",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-esqueleto",
+      "title": "Recorrido completo con cuentas de prueba",
+      "summary": "Una venta de prueba recorre todo el camino: Mercado Libre avisa, el ERP registra el pedido, descuenta el stock y lo vuelve a mandar. Si algo de la base falla, lo vemos ahora y no en la demo del 23/10.",
+      "module": "ml",
+      "sprint": "s2",
+      "start": "2026-10-07",
+      "end": "2026-10-09",
+      "status": "pendiente",
+      "estimateDays": 2,
+      "dependsOn": [
+        "d-ml-avisos",
+        "d-base"
+      ],
+      "impl": [
+        "f0-diseno-sync",
+        "f1-sync-ml"
+      ],
+      "tasks": [
+        {
+          "title": "Venta de prueba → aviso → pedido",
+          "date": "2026-10-07",
+          "done": false
+        },
+        {
+          "title": "Movimiento de stock → envío a Mercado Libre con control de versión",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "Registro y demo interna",
+          "date": "2026-10-09",
+          "done": false
+        }
+      ],
+      "needs": []
+    },
+    {
+      "id": "d-importador",
+      "title": "Importador del catálogo",
+      "summary": "Cargamos el catálogo real desde Ecomm-App, la lista matriz y el Excel de proveedores, con vista previa de lo que cambia. Se puede volver a importar sin duplicar.",
+      "module": "articulos",
+      "sprint": "s2",
+      "start": "2026-10-07",
+      "end": "2026-10-09",
+      "status": "pendiente",
+      "estimateDays": 3,
+      "dependsOn": [
+        "d-articulos",
+        "d-datos"
+      ],
+      "impl": [
+        "f1-articulos",
+        "f1-carga-real"
+      ],
+      "tasks": [
+        {
+          "title": "Importar desde Ecomm-App",
+          "date": "2026-10-07",
+          "done": false
+        },
+        {
+          "title": "Importar lista matriz y proveedores",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "Vista previa con las diferencias",
+          "date": "2026-10-09",
+          "done": false
+        },
+        {
+          "title": "Reimportar sin duplicar",
+          "date": "2026-10-09",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-usuarios",
+      "title": "Usuarios y permisos",
+      "summary": "Cada persona entra con su usuario. El depósito ve lo que necesita para recibir y preparar; la oficina ve también costos y rentabilidad. Todo queda registrado con quién lo hizo.",
+      "module": "plataforma",
+      "sprint": "s2",
+      "start": "2026-10-08",
+      "end": "2026-10-09",
+      "status": "pendiente",
+      "estimateDays": 1,
+      "dependsOn": [
+        "d-shell"
+      ],
+      "needs": [
+        "Lista de personas y roles (Valentin)"
+      ],
+      "impl": [
+        "f1-usuarios"
+      ],
+      "tasks": [
+        {
+          "title": "Roles depósito y oficina",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "Alta de usuarios",
+          "date": "2026-10-09",
+          "done": false
+        },
+        {
+          "title": "Registro de quién hizo qué",
+          "date": "2026-10-09",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-vinculacion",
+      "title": "Vinculación de publicaciones",
+      "summary": "Cada publicación de Mercado Libre queda enlazada con su artículo, sin crear ninguna: las que coinciden por SKU se enlazan solas y las dudosas se resuelven con un clic. Las publicaciones nuevas avisan que falta enlazarlas.",
+      "tech": "Match exacto por SELLER_SKU, sugerencias por EAN/título, varias publicaciones por SKU (clásica, premium, catálogo) compartiendo stock, packs con factor de unidades, cola de 'sin vincular' alimentada por el aviso de items nuevos.",
+      "module": "ml",
+      "sprint": "s3",
+      "start": "2026-10-12",
+      "end": "2026-10-15",
+      "status": "pendiente",
+      "estimateDays": 3,
+      "dependsOn": [
+        "d-ml-lector",
+        "d-importador"
+      ],
+      "impl": [
+        "f1-ml-vincular",
+        "f1-limpieza"
+      ],
+      "tasks": [
+        {
+          "title": "Vinculación automática por SKU",
+          "date": "2026-10-12",
+          "done": false
+        },
+        {
+          "title": "Sugerencias y vinculación con un clic",
+          "date": "2026-10-13",
+          "done": false
+        },
+        {
+          "title": "Varias publicaciones por SKU y packs",
+          "date": "2026-10-14",
+          "done": false
+        },
+        {
+          "title": "Aviso de publicaciones nuevas sin vincular",
+          "date": "2026-10-15",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-stock",
+      "title": "Stock central",
+      "summary": "El stock vive en el ERP: cada movimiento queda con historial (quién, cuándo y por qué), cada venta reserva al instante y el disponible se calcula en un solo lugar para todos los canales. El stock del depósito y el de FULL van separados.",
+      "tech": "Libro de movimientos inmutable por SKU y ubicación, reservas por pedido, disponible = físico − reservado por canal, ajustes con motivo, cálculo incremental y chequeo de consistencia.",
+      "module": "stock",
+      "sprint": "s3",
+      "start": "2026-10-13",
+      "end": "2026-10-16",
+      "status": "pendiente",
+      "estimateDays": 3,
+      "dependsOn": [
+        "d-articulos"
+      ],
+      "impl": [
+        "f1-stock"
+      ],
+      "tasks": [
+        {
+          "title": "Movimientos con historial",
+          "date": "2026-10-13",
+          "done": false
+        },
+        {
+          "title": "Reservas por venta",
+          "date": "2026-10-14",
+          "done": false
+        },
+        {
+          "title": "Ubicaciones: depósito y FULL",
+          "date": "2026-10-15",
+          "done": false
+        },
+        {
+          "title": "Disponible por canal y ajustes",
+          "date": "2026-10-16",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-guardia",
+      "title": "Respaldo cada hora y monitoreo",
+      "summary": "Antes de manejar el stock real, el ERP guarda una copia cada hora y avisa al instante si se cae o deja de hablar con Mercado Libre.",
+      "module": "plataforma",
+      "sprint": "s3",
+      "start": "2026-10-14",
+      "end": "2026-10-14",
+      "status": "pendiente",
+      "estimateDays": 1,
+      "dependsOn": [
+        "d-base"
+      ],
+      "impl": [
+        "f1-guardia"
+      ],
+      "tasks": [
+        {
+          "title": "Respaldo horario copiado fuera del servidor",
+          "date": "2026-10-14",
+          "done": false
+        },
+        {
+          "title": "Restaurar un respaldo en el entorno de pruebas",
+          "date": "2026-10-14",
+          "done": false
+        },
+        {
+          "title": "Chequeo de salud y aviso al celular (el mismo canal que usan las alertas)",
+          "date": "2026-10-14",
+          "done": false
+        }
+      ],
+      "tech": "pg_dump cada hora con copia fuera de la VM (Azure Blob u otra máquina), 30 días de retención, restauración ensayada; healthcheck del proceso, de la cola, de la antigüedad del último aviso de Mercado Libre y de la última escritura correcta; aviso por Telegram o ntfy."
+    },
+    {
+      "id": "d-recepcion",
+      "title": "Recepción con escáner",
+      "summary": "Se carga el remito, el depósito escanea lo que llegó y el sistema marca qué es reposición y qué es nuevo y muestra las diferencias. La oficina controla y aprueba con un clic. Si un código es de varias variantes, se elige con foto. Como plan B, se puede subir el Excel de control de siempre.",
+      "module": "deposito",
+      "sprint": "s3",
+      "start": "2026-10-14",
+      "end": "2026-10-23",
+      "status": "pendiente",
+      "estimateDays": 5,
+      "dependsOn": [
+        "d-articulos"
+      ],
+      "needs": [
+        "Un remito real y el Excel de control (Valentin)",
+        "Lectores, equipos y wifi del depósito"
+      ],
+      "impl": [
+        "f1-recepcion"
+      ],
+      "tasks": [
+        {
+          "title": "Cargar el remito",
+          "date": "2026-10-14",
+          "done": false
+        },
+        {
+          "title": "Escaneo y código de varias variantes (con foto)",
+          "date": "2026-10-15",
+          "done": false
+        },
+        {
+          "title": "Diferencias contra el remito",
+          "date": "2026-10-16",
+          "done": false
+        },
+        {
+          "title": "Doble control y aprobación",
+          "date": "2026-10-19",
+          "done": false
+        },
+        {
+          "title": "Plan B: subir el Excel de control",
+          "date": "2026-10-20",
+          "done": false
+        },
+        {
+          "title": "Etiqueta interna por SKU",
+          "date": "2026-10-21",
+          "done": false
+        }
+      ],
+      "tech": "La carga del remito y el escaneo solo necesitan los artículos; la aprobación impacta en el stock central (d-stock, listo el 16/10). El lector funciona como teclado: el mismo campo de escaneo de la pantalla base."
+    },
+    {
+      "id": "d-pedidos",
+      "title": "Pedidos de Mercado Libre",
+      "summary": "Las ventas, cancelaciones y envíos entran solos, con un control periódico para no perder ninguna, y el depósito ve el listado para preparar (Colecta y FLEX).",
+      "tech": "orders_v2 + packs de carrito (pack_id), shipments (logistic_type), cancelaciones y reclamos; reserva al entrar y descuento al despachar; reconciliación cada N minutos contra /orders/search. Colecta (cross_docking) y FLEX (self_service) descuentan depósito; FULL (fulfillment) descuenta FULL y nunca dispara envío de stock; un pack_id = un envío con varias órdenes; se guardan comisión (sale_fee) y costo de envío para la rentabilidad; fechas a día de Argentina; las etiquetas se siguen imprimiendo desde Mercado Libre.",
+      "module": "ml",
+      "sprint": "s4",
+      "start": "2026-10-19",
+      "end": "2026-10-22",
+      "status": "pendiente",
+      "estimateDays": 4,
+      "dependsOn": [
+        "d-ml-avisos",
+        "d-stock",
+        "d-vinculacion"
+      ],
+      "impl": [
+        "f1-pedidos-ml"
+      ],
+      "tasks": [
+        {
+          "title": "Confirmar con Valentin que las etiquetas siguen saliendo de Mercado Libre",
+          "date": "2026-10-19",
+          "done": false
+        },
+        {
+          "title": "Ventas y packs de carrito",
+          "date": "2026-10-19",
+          "done": false
+        },
+        {
+          "title": "Cancelaciones y envíos",
+          "date": "2026-10-20",
+          "done": false
+        },
+        {
+          "title": "Control periódico para no perder ventas",
+          "date": "2026-10-20",
+          "done": false
+        },
+        {
+          "title": "Listado para preparar",
+          "date": "2026-10-22",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-stock-inicial",
+      "title": "Stock de arranque y re-sincronización",
+      "summary": "El ERP toma como punto de partida el stock que hoy está en Mercado Libre (el que mantiene Ecomm-App), separando depósito y FULL, y permite corregir artículos puntuales después de contarlos.",
+      "module": "stock",
+      "sprint": "s4",
+      "start": "2026-10-19",
+      "end": "2026-10-20",
+      "status": "pendiente",
+      "estimateDays": 1.5,
+      "dependsOn": [
+        "d-stock",
+        "d-vinculacion",
+        "d-ml-lector"
+      ],
+      "impl": [
+        "f1-stock",
+        "f1-marcha-blanca",
+        "f1-corte"
+      ],
+      "tasks": [
+        {
+          "title": "Saldo inicial desde Mercado Libre: depósito y FULL",
+          "date": "2026-10-19",
+          "done": false
+        },
+        {
+          "title": "Re-base diario en la marcha blanca",
+          "date": "2026-10-20",
+          "done": false
+        },
+        {
+          "title": "Corregir SKU puntuales después de un conteo",
+          "date": "2026-10-20",
+          "done": false
+        }
+      ],
+      "needs": []
+    },
+    {
+      "id": "d-envio-stock",
+      "title": "Stock hacia Mercado Libre",
+      "summary": "Cada cambio de stock llega a Mercado Libre en segundos; en los días pico los cambios esperan su turno sin perderse y cada envío queda registrado. Tiene un modo solo lectura para la marcha blanca.",
+      "tech": "Cola con prioridad por ventas recientes, PUT /user-products/{id}/stock/type/selling_address con x-version (una escritura por producto, no por publicación), packs = piso(disponible / factor), nunca escribir FULL, manejo de 409, límites por endpoint con backoff + jitter, registro por envío, flag por artículo (para el ensayo) y global (solo lectura).",
+      "module": "ml",
+      "sprint": "s4",
+      "start": "2026-10-20",
+      "end": "2026-10-23",
+      "status": "pendiente",
+      "estimateDays": 4,
+      "dependsOn": [
+        "d-stock",
+        "d-vinculacion"
+      ],
+      "impl": [
+        "f1-sync-ml"
+      ],
+      "tasks": [
+        {
+          "title": "Cola con prioridades",
+          "date": "2026-10-20",
+          "done": false
+        },
+        {
+          "title": "Una escritura por producto: clásica, premium, catálogo y packs",
+          "date": "2026-10-21",
+          "done": false
+        },
+        {
+          "title": "Control de versiones y reintentos",
+          "date": "2026-10-22",
+          "done": false
+        },
+        {
+          "title": "Límites de la API y registro",
+          "date": "2026-10-22",
+          "done": false
+        },
+        {
+          "title": "Modo solo lectura y por artículo",
+          "date": "2026-10-23",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-full",
+      "title": "Envíos a FULL",
+      "summary": "Armar un envío a FULL descuenta esas unidades del depósito y las pasa a FULL, con registro. También las compras que van directo a FULL, por ejemplo desde el depósito de Sebigus.",
+      "module": "stock",
+      "sprint": "s4",
+      "start": "2026-10-21",
+      "end": "2026-10-22",
+      "status": "pendiente",
+      "estimateDays": 2,
+      "dependsOn": [
+        "d-stock"
+      ],
+      "needs": [
+        "Un ejemplo real de envío a FULL (Valentin)"
+      ],
+      "impl": [
+        "f1-full"
+      ],
+      "tasks": [
+        {
+          "title": "Armado del envío a FULL",
+          "date": "2026-10-21",
+          "done": false
+        },
+        {
+          "title": "Salida del depósito y entrada a FULL",
+          "date": "2026-10-22",
+          "done": false
+        },
+        {
+          "title": "Entradas directas a FULL",
+          "date": "2026-10-22",
+          "done": false
+        }
+      ],
+      "tech": "Lectura del stock FULL por inventory_id para conciliar lo enviado contra lo que recibió Mercado Libre."
+    },
+    {
+      "id": "d-comparador",
+      "title": "Comparador de marcha blanca",
+      "summary": "Durante la marcha blanca comparamos todos los días el stock del ERP contra Ecomm-App y la realidad, y explicamos cada diferencia. Es la base de la decisión del 5/11.",
+      "module": "stock",
+      "sprint": "s4",
+      "start": "2026-10-22",
+      "end": "2026-11-05",
+      "status": "pendiente",
+      "estimateDays": 2,
+      "dependsOn": [
+        "d-pedidos",
+        "d-stock-inicial"
+      ],
+      "impl": [
+        "f1-marcha-blanca"
+      ],
+      "tasks": [
+        {
+          "title": "Comparación diaria automática",
+          "date": "2026-10-22",
+          "done": false
+        },
+        {
+          "title": "Explicar cada diferencia",
+          "date": "2026-11-02",
+          "done": false
+        },
+        {
+          "title": "Informe para la decisión de arranque",
+          "date": "2026-11-05",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-flex",
+      "title": "Cancelaciones FLEX en camino",
+      "summary": "Cuando se cancela una venta FLEX que ya salió, el ERP corrige en segundos el stock que Mercado Libre repone solo, deja la unidad \"en regreso\" y la suma recién cuando el paquete vuelve y el depósito lo marca.",
+      "module": "ml",
+      "sprint": "s4",
+      "start": "2026-10-23",
+      "end": "2026-10-26",
+      "status": "pendiente",
+      "estimateDays": 1.5,
+      "dependsOn": [
+        "d-pedidos",
+        "d-envio-stock"
+      ],
+      "needs": [
+        "Números de venta de cancelaciones FLEX reales (Valentin)"
+      ],
+      "impl": [
+        "f1-flex"
+      ],
+      "tasks": [
+        {
+          "title": "Detectar la cancelación en camino",
+          "date": "2026-10-23",
+          "done": false
+        },
+        {
+          "title": "Volver a mandar el stock real",
+          "date": "2026-10-26",
+          "done": false
+        },
+        {
+          "title": "Estado 'en regreso' y recepción del paquete",
+          "date": "2026-10-26",
+          "done": false
+        }
+      ],
+      "tech": "Pedido cancelado con envío shipped o returning_to_sender: se re-envía el stock real de inmediato y la unidad pasa a \"en regreso\". Se prueba con datos de casos reales (a-flex)."
+    },
+    {
+      "id": "d-corte",
+      "title": "Corte y vuelta atrás",
+      "summary": "El procedimiento del domingo 8 a la noche, escrito y ensayado, y el camino para volver a Ecomm-App en minutos si algo sale mal.",
+      "module": "puesta",
+      "sprint": "s4",
+      "start": "2026-10-23",
+      "end": "2026-11-08",
+      "status": "pendiente",
+      "estimateDays": 1.5,
+      "dependsOn": [
+        "d-envio-stock",
+        "d-stock-inicial"
+      ],
+      "impl": [
+        "f1-corte"
+      ],
+      "tasks": [
+        {
+          "title": "Vuelta atrás a Ecomm-App",
+          "date": "2026-10-23",
+          "done": false
+        },
+        {
+          "title": "Paso a paso del corte",
+          "date": "2026-10-28",
+          "done": false
+        },
+        {
+          "title": "Ensayo del corte",
+          "date": "2026-10-30",
+          "done": false
+        },
+        {
+          "title": "Corte real (domingo 8 a la noche)",
+          "date": "2026-11-08",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-alertas",
+      "title": "Alertas",
+      "summary": "Aviso fijo arriba de todas las pantallas cuando algo no sincronizó, falta stock o hay una publicación sin vincular, hasta que alguien lo resuelve. Los graves llegan también al celular de Ezequiel.",
+      "module": "tablero",
+      "sprint": "s5",
+      "start": "2026-10-26",
+      "end": "2026-10-27",
+      "status": "pendiente",
+      "estimateDays": 1.5,
+      "dependsOn": [
+        "d-envio-stock",
+        "d-guardia"
+      ],
+      "impl": [
+        "f1-alertas"
+      ],
+      "tasks": [
+        {
+          "title": "Banner en todas las pantallas",
+          "date": "2026-10-26",
+          "done": false
+        },
+        {
+          "title": "Aviso al celular",
+          "date": "2026-10-26",
+          "done": false
+        },
+        {
+          "title": "Resolver y cerrar avisos",
+          "date": "2026-10-27",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-ensayo",
+      "title": "Ensayo con artículos reales",
+      "summary": "Probamos que el ERP mande bien el stock: primero con publicaciones de prueba y después con 20 a 30 artículos reales elegidos con Walden, antes del CyberMonday.",
+      "module": "ml",
+      "sprint": "s5",
+      "start": "2026-10-27",
+      "end": "2026-10-30",
+      "status": "pendiente",
+      "estimateDays": 1.5,
+      "dependsOn": [
+        "d-envio-stock",
+        "d-guardia"
+      ],
+      "needs": [
+        "Confirmación de Ecomm-App: apagar el stock por artículo"
+      ],
+      "impl": [
+        "f1-ensayo-ml"
+      ],
+      "tasks": [
+        {
+          "title": "Publicaciones de prueba",
+          "date": "2026-10-27",
+          "done": false
+        },
+        {
+          "title": "Elegir los artículos con Walden",
+          "date": "2026-10-27",
+          "done": false
+        },
+        {
+          "title": "Seguimiento diario del ensayo",
+          "date": "2026-10-30",
+          "done": false
+        }
+      ],
+      "tech": "No se toca la cuenta real sin la vuelta atrás lista (tarea del 23/10 de d-corte) ni el monitoreo (d-guardia)."
+    },
+    {
+      "id": "d-guia",
+      "title": "Guía rápida y capacitación",
+      "summary": "Guías cortas para depósito y oficina, y las sesiones de capacitación fuera de los días de CyberMonday.",
+      "module": "puesta",
+      "sprint": "s5",
+      "start": "2026-10-28",
+      "end": "2026-11-06",
+      "status": "pendiente",
+      "estimateDays": 2,
+      "impl": [
+        "f1-capacitacion"
+      ],
+      "tasks": [
+        {
+          "title": "Guía de oficina",
+          "date": "2026-10-28",
+          "done": false
+        },
+        {
+          "title": "Guía de depósito",
+          "date": "2026-10-29",
+          "done": false
+        },
+        {
+          "title": "Sesiones de capacitación",
+          "date": "2026-11-06",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-tablero",
+      "title": "Tablero de la mañana",
+      "summary": "Venta del día descontando cancelaciones, stock valorizado total y por proveedor, y agotados.",
+      "module": "tablero",
+      "sprint": "s5",
+      "start": "2026-10-29",
+      "end": "2026-10-30",
+      "status": "pendiente",
+      "estimateDays": 2,
+      "dependsOn": [
+        "d-pedidos",
+        "d-stock"
+      ],
+      "impl": [
+        "f1-tablero"
+      ],
+      "tasks": [
+        {
+          "title": "Venta del día sin cancelaciones",
+          "date": "2026-10-29",
+          "done": false
+        },
+        {
+          "title": "Stock valorizado total y por proveedor",
+          "date": "2026-10-30",
+          "done": false
+        },
+        {
+          "title": "Agotados",
+          "date": "2026-10-30",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-ajustes",
+      "title": "Ajustes del arranque",
+      "summary": "Acompañamiento diario después del arranque: dudas, correcciones y mejoras chicas.",
+      "module": "puesta",
+      "sprint": "s7",
+      "start": "2026-11-09",
+      "end": "2026-11-20",
+      "status": "pendiente",
+      "estimateDays": 4,
+      "impl": [
+        "f1b-acompanamiento"
+      ],
+      "tasks": []
+    },
+    {
+      "id": "d-costos",
+      "title": "Costos y precios por Excel",
+      "summary": "Subir un Excel para actualizar costos (y precios de referencia) de muchos artículos a la vez, con vista previa antes de aplicar.",
+      "module": "articulos",
+      "sprint": "s7",
+      "start": "2026-11-10",
+      "end": "2026-11-11",
+      "status": "pendiente",
+      "estimateDays": 1.5,
+      "dependsOn": [
+        "d-articulos"
+      ],
+      "impl": [
+        "f1-costos-excel"
+      ],
+      "tasks": [
+        {
+          "title": "Subir y leer el Excel",
+          "date": "2026-11-10",
+          "done": false
+        },
+        {
+          "title": "Vista previa y aplicar con historial",
+          "date": "2026-11-11",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-rentabilidad",
+      "title": "Rentabilidad por artículo, proveedor y canal",
+      "summary": "Con las comisiones y los costos de envío de cada venta: qué deja cada artículo, proveedor y canal, con avisos de baja rentabilidad.",
+      "module": "tablero",
+      "sprint": "s7",
+      "start": "2026-11-10",
+      "end": "2026-11-20",
+      "status": "pendiente",
+      "estimateDays": 3,
+      "dependsOn": [
+        "d-pedidos",
+        "d-tablero"
+      ],
+      "impl": [
+        "f1b-rentabilidad"
+      ],
+      "tasks": [
+        {
+          "title": "Comisiones y costos de envío por venta",
+          "date": "2026-11-11",
+          "done": false
+        },
+        {
+          "title": "Rentabilidad por artículo, proveedor y canal",
+          "date": "2026-11-16",
+          "done": false
+        },
+        {
+          "title": "Avisos de baja rentabilidad",
+          "date": "2026-11-19",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-tn",
+      "title": "Tienda Nube",
+      "summary": "Si la tienda ya está activa: enlazar sus productos sin duplicar y sumar su stock y sus pedidos al stock central.",
+      "module": "tn",
+      "sprint": "s7",
+      "start": "2026-11-12",
+      "end": "2026-11-20",
+      "status": "pendiente",
+      "estimateDays": 4,
+      "dependsOn": [
+        "d-stock",
+        "d-vinculacion"
+      ],
+      "needs": [
+        "Tienda activa y la app instalada",
+        "Fecha de activación de Tienda Nube (si es antes del 23/10, esta feature pasa a antes del arranque)"
+      ],
+      "impl": [
+        "f1b-tn-vincular"
+      ],
+      "tasks": [
+        {
+          "title": "App de socio y webhooks firmados",
+          "date": "2026-11-12",
+          "done": false
+        },
+        {
+          "title": "Vincular productos y variantes",
+          "date": "2026-11-16",
+          "done": false
+        },
+        {
+          "title": "Stock y pedidos al stock central",
+          "date": "2026-11-19",
+          "done": false
+        }
+      ],
+      "tech": "App de socio creada desde el portal de socios e instalada en la tienda de Walden; webhooks verificados con HMAC-SHA256 (x-linkedstore-hmac-sha256); mismo libro de stock y reservas que Mercado Libre."
+    },
+    {
+      "id": "d-devoluciones",
+      "title": "Devoluciones y notas de crédito de proveedores",
+      "summary": "Seguimiento de devoluciones desde antes de que lleguen, control al recibir, vuelta al stock o al proveedor, y recordatorios a los proveedores que no hicieron la nota de crédito.",
+      "module": "deposito",
+      "sprint": "s8",
+      "start": "2026-11-30",
+      "end": "2026-12-11",
+      "status": "pendiente",
+      "estimateDays": 5,
+      "dependsOn": [
+        "d-stock",
+        "d-pedidos"
+      ],
+      "impl": [
+        "f2-devoluciones"
+      ],
+      "tasks": []
+    },
+    {
+      "id": "d-arca",
+      "title": "Facturación con ARCA",
+      "summary": "Facturas A y B y notas de crédito desde el ERP, directo con ARCA, con el CUIT de la SRL y un punto de venta propio. Se prueba en el entorno de homologación de ARCA sin tocar lo que funciona.",
+      "tech": "WSAA (certificado por CUIT+servicio, ticket de 12 h reutilizado), WSFEv1 FECAESolicitar con CondicionIVAReceptorId (RG 5616), FECompUltimoAutorizado antes de reintentar para no duplicar, notas de crédito asociadas, PDF con QR, subida a /packs/{id}/fiscal_documents.",
+      "module": "facturacion",
+      "sprint": "s8",
+      "start": "2026-11-30",
+      "end": "2026-12-18",
+      "status": "pendiente",
+      "estimateDays": 8,
+      "needs": [
+        "Certificado y punto de venta en ARCA (Brian)",
+        "Fecha y datos de la SRL",
+        "Confirmar si el Odoo 19 de Sebigus es Enterprise"
+      ],
+      "impl": [
+        "f2-facturacion"
+      ],
+      "tasks": [
+        {
+          "title": "Certificado y autenticación con ARCA",
+          "date": "2026-12-01",
+          "done": false
+        },
+        {
+          "title": "Facturas A y B con CAE",
+          "date": "2026-12-07",
+          "done": false
+        },
+        {
+          "title": "Notas de crédito",
+          "date": "2026-12-10",
+          "done": false
+        },
+        {
+          "title": "PDF con QR y subida a Mercado Libre",
+          "date": "2026-12-15",
+          "done": false
+        },
+        {
+          "title": "Pruebas en homologación",
+          "date": "2026-12-18",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-respuestas",
+      "title": "Respuestas automáticas",
+      "summary": "Las respuestas automáticas por rango horario que hoy da Ecomm-App, para poder apagarlo.",
+      "module": "ml",
+      "sprint": "s8",
+      "start": "2026-12-14",
+      "end": "2026-12-18",
+      "status": "pendiente",
+      "estimateDays": 3,
+      "dependsOn": [
+        "d-ml-avisos"
+      ],
+      "impl": [
+        "f2-respuestas"
+      ],
+      "tasks": []
+    },
+    {
+      "id": "d-precios",
+      "title": "Precios por canal desde el ERP",
+      "summary": "Los precios salen del ERP (por canal, con reglas sobre el costo), igual que el stock.",
+      "module": "articulos",
+      "sprint": "s8",
+      "start": "2026-12-14",
+      "end": "2026-12-23",
+      "status": "pendiente",
+      "estimateDays": 4,
+      "dependsOn": [
+        "d-costos",
+        "d-envio-stock"
+      ],
+      "impl": [
+        "f2-precios"
+      ],
+      "tasks": []
+    },
+    {
+      "id": "d-propagar",
+      "title": "Publicaciones de Mercado Libre → Tienda Nube",
+      "summary": "Cada publicación nueva o modificada en Mercado Libre se crea o actualiza sola en Tienda Nube, sin pasos de migración ni aprobaciones.",
+      "module": "tn",
+      "sprint": "s8",
+      "start": "2026-12-28",
+      "end": "2027-01-08",
+      "status": "pendiente",
+      "estimateDays": 5,
+      "dependsOn": [
+        "d-tn",
+        "d-vinculacion"
+      ],
+      "impl": [
+        "f2-propagar"
+      ],
+      "tasks": []
+    },
+    {
+      "id": "d-salida-ecomm",
+      "title": "Puesta en marcha y apagado de Ecomm-App",
+      "summary": "Encender facturación, precios, respuestas y publicación en Tienda Nube en producción, y dar de baja Ecomm-App antes de que venza.",
+      "module": "puesta",
+      "sprint": "s9",
+      "start": "2027-01-11",
+      "end": "2027-01-29",
+      "status": "pendiente",
+      "estimateDays": 5,
+      "dependsOn": [
+        "d-arca",
+        "d-precios",
+        "d-respuestas",
+        "d-propagar"
+      ],
+      "impl": [
+        "f2-facturacion",
+        "f2-precios",
+        "f2-propagar",
+        "f2-respuestas",
+        "f2-apagado"
+      ],
+      "tasks": []
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-09-22",
+      "done": [
+        "Pizarra construida en un día: servidor en tiempo real, lienzo, nodos, conexiones, inspector y plantillas del ecosistema Walden.",
+        "Investigación: ECOMAP es muy probablemente Ecomm-App; APIs de Mercado Libre, Tienda Nube y ARCA relevadas."
+      ],
+      "next": [
+        "Revisión a fondo y publicar la pizarra para Brian y Valentin."
+      ]
+    },
+    {
+      "date": "2026-09-23",
+      "done": [
+        "Revisión adversarial en 6 frentes (seguridad, tiempo real, UX, performance, diseño): 71 hallazgos, 68 corregidos.",
+        "Pizarra publicada; Brian la recorrió desde la PC y el celular."
+      ],
+      "next": [
+        "Esperar las respuestas del relevamiento."
+      ]
+    },
+    {
+      "date": "2026-09-24",
+      "done": [
+        "Link relanzado después de que se apagara la PC de la oficina."
+      ],
+      "blockers": [
+        "El hosting en la PC de la oficina se cae con cada corte."
+      ]
+    },
+    {
+      "date": "2026-09-25",
+      "done": [
+        "Pizarra migrada al servidor de Azure, aislada del resto (usuario propio, Node 24, solo loopback) y con respaldo diario.",
+        "Script para subir versiones nuevas sin cambiar el link."
+      ],
+      "next": [
+        "Leer las respuestas de Valentin."
+      ]
+    },
+    {
+      "date": "2026-09-26",
+      "done": [
+        "Leídas e interpretadas las 28 respuestas de Valentin.",
+        "Plan de implementación publicado (arranque lunes 9/11) y revisado por un crítico: 19 mejoras incorporadas.",
+        "Timeline de desarrollo publicado y primer commit del repositorio."
+      ],
+      "next": [
+        "Lunes 28: dirección fija con HTTPS, decidir el stack del ERP y arrancar el diseño de la sincronización.",
+        "Agendar la videollamada con Brian para crear la app de Mercado Libre (miércoles 30)."
+      ],
+      "blockers": [
+        "Registros DNS del subdominio (Ezequiel).",
+        "Decisión: ERP propio o sobre Odoo.",
+        "Respuesta de Ecomm-App (2/10): define si el ERP puede escribir el stock."
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "date": "2026-09-22",
+      "state": "tomada",
+      "title": "Pizarra: React + React Flow + Yjs, servidor Node + SQLite",
+      "detail": "Colaboración en vivo real (CRDT), un solo proceso fácil de hostear y sin base de datos aparte."
+    },
+    {
+      "date": "2026-09-25",
+      "state": "tomada",
+      "title": "Hosting en el servidor de Azure de Sebigus, aislado",
+      "detail": "Usuario de sistema propio, Node 24 portable (el Node 18 del sistema no se toca), servicio solo en loopback, respaldo diario. Mismo esquema que catalogo y tickets, sin tocar Odoo."
+    },
+    {
+      "date": "2026-09-26",
+      "state": "propuesta",
+      "title": "ERP propio o sobre Odoo: se decide el lunes 28",
+      "detail": "Propuesta: ERP propio en TypeScript (mismo stack que la pizarra) con PostgreSQL. El 80 % de lo que hay que tener el 9/11 es integración a medida (vincular sin duplicar, stock por producto de Mercado Libre, FLEX, FULL solo lectura, packs, reconciliación) y hay que programarlo igual en cualquier opción; los conectores de Mercado Libre para Odoo son de terceros, con soporte incierto para la versión 19, y suelen asumir que Odoo es dueño de las publicaciones (justo el riesgo de duplicar). Meter a Walden en el Odoo de producción de Sebigus mezcla datos de clientes y ata sus caídas a las de Sebigus. Lo que pidió Valentin (aviso fijo arriba, recepción con escáner y foto, tablero) es interfaz a medida, más rápida de iterar en React. A favor de Odoo 19: ya corre en el servidor, trae compras, inventario y localización argentina, y el equipo lo conoce. Odoo queda como opción concreta para la facturación de la fase 2."
+    },
+    {
+      "date": "2026-09-26",
+      "state": "propuesta",
+      "title": "Un entorno de pruebas separado desde el día uno",
+      "detail": "Todo se prueba primero en un entorno aparte en el servidor de Azure, con usuarios de prueba de Mercado Libre. Nada toca la cuenta real de Walden hasta el ensayo del 26/10."
+    },
+    {
+      "date": "2026-09-28",
+      "state": "propuesta",
+      "title": "El stock se escribe por producto de Mercado Libre, no por publicación",
+      "detail": "Las publicaciones clásica, premium y de catálogo de un mismo producto comparten stock en Mercado Libre: el ERP escribe una sola vez por producto y ubicación. Los packs por cantidad son otro producto. FULL solo se lee."
+    },
+    {
+      "date": "2026-09-28",
+      "state": "propuesta",
+      "title": "Si Ecomm-App no deja apagar el stock: el ERP arranca en solo lectura",
+      "detail": "El 9/11 el ERP maneja artículos, recepción, pedidos, tablero y alertas de diferencias, pero no escribe stock en Mercado Libre; la escritura pasa al 11/1 junto con el apagado de Ecomm-App. El envío de stock se construye igual, con el modo solo lectura encendido."
+    },
+    {
+      "date": "2026-11-23",
+      "state": "propuesta",
+      "title": "Facturación: ARCA directo desde el ERP o a través de Odoo 19",
+      "detail": "Se decide al empezar la temporada según la licencia del Odoo de Sebigus (Enterprise con facturación electrónica argentina o módulos de ADHOC para la versión 19): Odoo recibiría las ventas del ERP, facturaría y llevaría la contabilidad."
+    },
+    {
+      "date": "2026-09-26",
+      "state": "tomada",
+      "title": "Cómo leer las estimaciones",
+      "detail": "Cada feature dice cuántos días de trabajo lleva, no cuántos días de calendario. Trabajamos con agentes en paralelo (la pizarra salió en un día y medio), así que en una misma semana avanzan varias features a la vez. Lo que marca el ritmo de verdad son las dependencias externas: accesos, datos de Walden y respuestas de terceros."
+    }
+  ]
+}

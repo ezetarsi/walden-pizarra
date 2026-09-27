@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-09-26T20:10:11-03:00",
+  "updatedAt": "2026-09-26T21:43:09-03:00",
   "title": "Plan de implementación",
   "subtitle": "Del relevamiento a un ERP funcionando antes de la temporada alta. Acá vamos marcando lo que se hizo, lo que sigue y lo que necesitamos de ustedes.",
   "goal": {
@@ -297,18 +297,6 @@
       "priority": "imprescindible"
     },
     {
-      "id": "f1-costos-excel",
-      "title": "Costos y precios masivos por Excel",
-      "detail": "Subir un Excel para actualizar costos (y precios de referencia) de muchos artículos a la vez, con vista previa de los cambios antes de aplicarlos. Hoy se hace en Ecomm-App.",
-      "phase": "fase-1",
-      "lane": "articulos",
-      "start": "2026-10-12",
-      "end": "2026-10-16",
-      "status": "pendiente",
-      "owner": "sebigus",
-      "priority": "importante"
-    },
-    {
       "id": "f1-limpieza",
       "title": "Ordenar SKU y códigos antes de vincular",
       "detail": "Con el diagnóstico en mano, completamos juntos los SKU que faltan o están repetidos, en Mercado Libre y en la lista matriz. El sistema propone y ustedes aprueban.",
@@ -529,6 +517,18 @@
       "status": "pendiente",
       "owner": "ambos",
       "priority": "imprescindible"
+    },
+    {
+      "id": "f1-costos-excel",
+      "title": "Costos y precios masivos por Excel",
+      "detail": "Subir un Excel para actualizar costos (y precios de referencia) de muchos artículos a la vez, con vista previa de los cambios antes de aplicarlos. Hoy se hace en Ecomm-App. Pasa después del arranque: los costos iniciales ya entran con el importador del catálogo.",
+      "phase": "fase-1b",
+      "lane": "articulos",
+      "start": "2026-11-10",
+      "end": "2026-11-11",
+      "status": "pendiente",
+      "owner": "sebigus",
+      "priority": "importante"
     },
     {
       "id": "f2-guardia",
