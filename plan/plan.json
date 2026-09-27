@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-09-26T21:43:09-03:00",
+  "updatedAt": "2026-09-27T18:51:09-03:00",
   "title": "Plan de implementación",
   "subtitle": "Del relevamiento a un ERP funcionando antes de la temporada alta. Acá vamos marcando lo que se hizo, lo que sigue y lo que necesitamos de ustedes.",
   "goal": {
@@ -163,6 +163,18 @@
       "priority": "importante"
     },
     {
+      "id": "f0-diseno",
+      "title": "Diseño del ERP para revisar juntos",
+      "detail": "El ERP navegable con datos de ejemplo: la entrada, el menú, el tablero, artículos, stock, publicaciones, pedidos y recepción. Lo recorremos con ustedes y ajustamos antes de conectarlo a Mercado Libre y a los datos reales.",
+      "phase": "fase-0",
+      "lane": "relevamiento",
+      "start": "2026-09-27",
+      "end": "2026-09-30",
+      "status": "en_curso",
+      "owner": "ambos",
+      "priority": "importante"
+    },
+    {
       "id": "f0-datos",
       "title": "Exportar datos de Ecomm-App y la lista matriz",
       "detail": "Artículos con SKU, EAN y variantes, stock, costos y precios desde Ecomm-App; la lista matriz de Excel; el Excel con el que hoy asignan proveedor a cada artículo; y un remito real con su Excel de control de recepción.",
@@ -201,12 +213,12 @@
     {
       "id": "f0-dominio",
       "title": "Dirección propia y segura para el ERP",
-      "detail": "Una dirección fija y segura (por ejemplo erp.sebigus.com.ar) en el servidor de Azure. Mercado Libre y Tienda Nube la necesitan para avisarnos cada venta y para autorizar la aplicación. De paso, la pizarra deja de usar el link temporal.",
+      "detail": "Direcciones propias de Walden: erp.waldentoys.com.ar y pizarra.waldentoys.com.ar, en el servidor de Azure y con certificado. Mercado Libre y Tienda Nube las necesitan para avisarnos cada venta y para autorizar la aplicación. De paso, la pizarra deja de usar el link temporal.",
       "phase": "fase-0",
       "lane": "plataforma",
       "start": "2026-09-28",
       "end": "2026-09-30",
-      "status": "pendiente",
+      "status": "hecho",
       "owner": "sebigus",
       "priority": "imprescindible"
     },
@@ -233,6 +245,18 @@
       "status": "pendiente",
       "owner": "sebigus",
       "priority": "imprescindible"
+    },
+    {
+      "id": "f0-servidor",
+      "title": "Servidor propio de Walden",
+      "detail": "Pasar la pizarra y el ERP del servidor temporal de Azure a un servidor propio de Walden. Todo se instala con scripts, así la mudanza es rápida y sin perder datos.",
+      "phase": "fase-0",
+      "lane": "plataforma",
+      "start": "2026-09-28",
+      "end": "2026-10-04",
+      "status": "pendiente",
+      "owner": "ambos",
+      "priority": "importante"
     },
     {
       "id": "f0-diseno-sync",
@@ -1220,6 +1244,12 @@
       "kind": "hito",
       "title": "Plan de implementación publicado",
       "body": "Arranque propuesto: lunes 9 de noviembre, después de CyberMonday. Próximo paso: la app de Mercado Libre, el acceso a Tienda Nube y la exportación de datos de Ecomm-App."
+    },
+    {
+      "date": "2026-09-27",
+      "kind": "hito",
+      "title": "Direcciones propias de Walden",
+      "body": "La pizarra ya está en https://pizarra.waldentoys.com.ar y el ERP va a vivir en https://erp.waldentoys.com.ar. Hay que volver a iniciar sesión con la misma clave. También arrancamos el diseño del ERP."
     }
   ]
 }

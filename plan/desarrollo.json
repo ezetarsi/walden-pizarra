@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-09-26T21:43:09-03:00",
+  "updatedAt": "2026-09-27T18:51:09-03:00",
   "title": "Timeline de desarrollo",
   "subtitle": "Lo que construimos nosotros, feature por feature y día por día, para que el ERP esté listo para el arranque del 9 de noviembre.",
   "start": "2026-09-22",
@@ -308,34 +308,84 @@
     {
       "id": "d-dominio",
       "title": "Dirección fija con HTTPS",
-      "summary": "Direcciones propias y seguras (por ejemplo erp.sebigus.com.ar y pizarra.sebigus.com.ar) en el servidor de Azure. Mercado Libre y Tienda Nube las necesitan para avisarnos cada venta, y la pizarra deja de usar el link temporal.",
-      "tech": "Registros A en GoDNS → 191.239.245.105. Bloques nuevos en nginx (sites-available/walden, sin tocar apps ni odoo), certbot --webroot como el resto, nginx -t + reload. WebSocket con proxy_http_version 1.1 + Upgrade. Después, apagar pizarra-tunel.",
+      "summary": "Direcciones propias y seguras de Walden: erp.waldentoys.com.ar y pizarra.waldentoys.com.ar, en el servidor de Azure. Mercado Libre y Tienda Nube las necesitan para avisarnos cada venta, y la pizarra deja de usar el link temporal. Cuando el sistema se mude, solo cambian los registros DNS.",
+      "tech": "Registros A en DonWeb (zona waldentoys.com.ar, nameservers hostmar) → 191.239.245.105. nginx: sites-available/walden aparte (sin tocar apps ni odoo); certificados con certbot --webroot y recarga de nginx al renovar; WebSocket con el map $connection_upgrade existente. ERP: página \"en construcción\" hasta que exista. Después, apagar pizarra-tunel. El túnel temporal queda unos días como respaldo y después se apaga.",
       "module": "plataforma",
-      "sprint": "s1",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "status": "pendiente",
+      "sprint": "s0",
+      "start": "2026-09-27",
+      "end": "2026-09-27",
+      "status": "hecho",
       "estimateDays": 0.5,
       "needs": [
-        "Registros DNS en GoDNS (Ezequiel)"
+        "Registros DNS en DonWeb: erp y pizarra → 191.239.245.105 (Ezequiel)"
       ],
       "impl": [
         "f0-dominio"
       ],
       "tasks": [
         {
-          "title": "Crear los registros DNS",
+          "title": "Preparar nginx en el servidor",
+          "date": "2026-09-27",
+          "done": true,
+          "doneOn": "2026-09-27"
+        },
+        {
+          "title": "Crear los registros DNS en DonWeb",
+          "date": "2026-09-27",
+          "done": true,
+          "doneOn": "2026-09-27"
+        },
+        {
+          "title": "Certificados y nginx con https para cada dirección",
+          "date": "2026-09-27",
+          "done": true,
+          "doneOn": "2026-09-27"
+        },
+        {
+          "title": "Pizarra en su dirección, con tiempo real probado",
+          "date": "2026-09-27",
+          "done": true,
+          "doneOn": "2026-09-27"
+        }
+      ],
+      "doneOn": "2026-09-27"
+    },
+    {
+      "id": "d-diseno-erp",
+      "title": "Diseño del ERP: estética, entrada y prototipo navegable",
+      "summary": "El ERP con la misma estética que la pizarra: la entrada con el ecosistema flotando, el menú, el buscador, los avisos y las pantallas principales (tablero, artículos, stock, publicaciones, pedidos, recepción) navegables con datos de ejemplo, para validarlas con Brian y Valentin antes de conectarlas a los datos reales.",
+      "tech": "App nueva en C:\\walden\\erp con el mismo stack y sistema de diseño que la pizarra. Capa de datos con interfaz tipada y una implementación de ejemplo en memoria, que después se reemplaza por la API real sin tocar las pantallas.",
+      "module": "plataforma",
+      "sprint": "s0",
+      "start": "2026-09-27",
+      "end": "2026-09-30",
+      "status": "en_curso",
+      "estimateDays": 3,
+      "dependsOn": [],
+      "needs": [],
+      "impl": [
+        "f0-diseno",
+        "f0-arquitectura"
+      ],
+      "tasks": [
+        {
+          "title": "Sistema visual y entrada con el ecosistema flotando",
+          "date": "2026-09-27",
+          "done": false
+        },
+        {
+          "title": "Menú, buscador, avisos y tema",
           "date": "2026-09-28",
           "done": false
         },
         {
-          "title": "nginx + certificado para cada dirección",
-          "date": "2026-09-28",
+          "title": "Pantallas principales con datos de ejemplo",
+          "date": "2026-09-29",
           "done": false
         },
         {
-          "title": "Pasar la pizarra a su dirección y apagar el túnel",
-          "date": "2026-09-28",
+          "title": "Revisión con Brian y Valentin",
+          "date": "2026-09-30",
           "done": false
         }
       ]
@@ -344,7 +394,7 @@
       "id": "d-stack",
       "title": "Decisión de stack y modelo de datos",
       "summary": "Decidir sobre qué se construye el ERP y cómo se guardan los datos, y dejar armado el entorno de pruebas para trabajar desde el día uno.",
-      "tech": "Decisión: ERP propio (TypeScript, mismo stack que la pizarra, con PostgreSQL) vs. módulos sobre Odoo 19 (ya corre en el servidor de Sebigus). Modelo inicial: artículo → variantes → SKU, EAN 1→N, proveedor, marca, costo, packs, ubicaciones de stock (depósito, FULL). Repo, entorno de pruebas aislado en Azure, deploy con vuelta atrás y respaldos.",
+      "tech": "Frontend: React 19 + Vite + Tailwind 4, reusando el sistema de diseño y los componentes de la pizarra. Backend: Node 24 + Hono, login y sesiones de la pizarra. Datos: PostgreSQL en un cluster propio (pg_createcluster, puerto aparte, rol sin superusuario), separado del de Odoo. Decisión: ERP propio (TypeScript, mismo stack que la pizarra, con PostgreSQL) vs. módulos sobre Odoo 19 (ya corre en el servidor de Sebigus). Modelo inicial: artículo → variantes → SKU, EAN 1→N, proveedor, marca, costo, packs, ubicaciones de stock (depósito, FULL). Repo, entorno de pruebas aislado en Azure, deploy con vuelta atrás y respaldos.",
       "module": "plataforma",
       "sprint": "s1",
       "start": "2026-09-28",
@@ -356,9 +406,10 @@
       ],
       "tasks": [
         {
-          "title": "Decidir: ERP propio o sobre Odoo (Ezequiel)",
+          "title": "Decidir el stack: el mismo de la pizarra, con PostgreSQL",
           "date": "2026-09-28",
-          "done": false
+          "done": true,
+          "doneOn": "2026-09-27"
         },
         {
           "title": "Modelo de datos: artículo → variante → SKU, EAN compartido, producto de ML, ubicaciones (depósito, FULL, en regreso), movimientos y reservas",
@@ -368,10 +419,46 @@
       ]
     },
     {
+      "id": "d-correo",
+      "title": "Correos del sistema",
+      "summary": "El ERP manda correos desde una casilla de Walden (avisos graves, recordatorios a proveedores, restablecer contraseña), usando el correo profesional que ya tienen en DonWeb.",
+      "tech": "SMTP de DonWeb por 587 (STARTTLS) o 465 con el host *.ferozo.com que indica el panel (el certificado es de ferozo.com). SPF (include:comp.hostmar.com) y DKIM ya publicados. nodemailer con plantillas HTML con el look Walden; la contraseña va en el .env del servidor, nunca en el repo.",
+      "module": "plataforma",
+      "sprint": "s1",
+      "start": "2026-09-28",
+      "end": "2026-09-29",
+      "status": "pendiente",
+      "estimateDays": 1,
+      "dependsOn": [],
+      "needs": [
+        "Casilla en DonWeb, por ejemplo sistema@waldentoys.com.ar (Ezequiel)"
+      ],
+      "impl": [
+        "f1-alertas"
+      ],
+      "tasks": [
+        {
+          "title": "Crear la casilla del sistema en DonWeb",
+          "date": "2026-09-28",
+          "done": false
+        },
+        {
+          "title": "Envío desde el ERP con plantilla Walden",
+          "date": "2026-09-28",
+          "done": false
+        },
+        {
+          "title": "Prueba de entrega (Gmail y Outlook)",
+          "date": "2026-09-29",
+          "done": false
+        }
+      ]
+    },
+    {
       "id": "d-ml-app",
       "title": "Conexión con Mercado Libre",
       "summary": "La aplicación de Walden en Mercado Libre y la autorización para que el ERP lea publicaciones y ventas. Brian entra con su cuenta y nosotros lo guiamos: nadie pasa contraseñas.",
-      "tech": "App en developers.mercadolibre.com.ar (scopes read/write/offline_access), redirect URI y URL de notificaciones en el dominio nuevo, OAuth code flow, refresh token de un solo uso (rotación segura, guardado cifrado), usuarios de prueba (sirven para publicaciones y stock; no para FLEX ni FULL). El refresh token es de un solo uso: la renovación se hace con bloqueo en la base para que dos procesos no lo quemen a la vez; el token de acceso dura 6 h. La app de Walden después solo cambia credenciales y URL de avisos.",
+      "tech": "App en developers.mercadolibre.com.ar (scopes read/write/offline_access), redirect URI y URL de notificaciones en https://erp.waldentoys.com.ar, OAuth code flow, refresh token de un solo uso (rotación segura, guardado cifrado), usuarios de prueba (sirven para publicaciones y stock; no para FLEX ni FULL). El refresh token es de un solo uso: la renovación se hace con bloqueo en la base para que dos procesos no lo quemen a la vez; el token de acceso dura 6 h. La app de Walden después solo cambia credenciales y URL de avisos.",
       "module": "ml",
       "sprint": "s1",
       "start": "2026-09-28",
@@ -498,7 +585,7 @@
     {
       "id": "d-shell",
       "title": "Pantalla base del ERP",
-      "summary": "El ERP con su entrada, su menú y las listas con búsqueda y filtros que usan todas las pantallas, con el lugar reservado para los avisos de arriba y un campo que toma el lector de códigos.",
+      "summary": "El ERP con su entrada, su menú y las listas con búsqueda y filtros que usan todas las pantallas, con el mismo look de la pizarra, el lugar reservado para los avisos de arriba y un campo que toma el lector de códigos.",
       "tech": "Login y sesiones tomados de la pizarra (scrypt, cookie httpOnly, límite de intentos); layout con navegación lateral y slot para el banner de alertas; tabla genérica con búsqueda, filtros, paginado y exportar; campo de escaneo que toma el lector como teclado.",
       "module": "plataforma",
       "sprint": "s1",
@@ -531,6 +618,42 @@
         }
       ],
       "needs": []
+    },
+    {
+      "id": "d-mudanza",
+      "title": "Mudanza al servidor definitivo",
+      "summary": "Pasar la pizarra y el ERP del servidor de Azure (temporal) al servidor nuevo, sin perder datos y cambiando solo los registros DNS.",
+      "tech": "Script de instalación para un servidor limpio: Node 24, nginx, certbot, PostgreSQL, servicios systemd, respaldos. Copiar datos, bajar el TTL antes, cambiar los A de erp y pizarra, verificar y apagar lo de Azure.",
+      "module": "plataforma",
+      "sprint": "s1",
+      "start": "2026-10-01",
+      "end": "2026-10-02",
+      "status": "pendiente",
+      "estimateDays": 1.5,
+      "dependsOn": [],
+      "needs": [
+        "Servidor nuevo contratado (Ezequiel)"
+      ],
+      "impl": [
+        "f0-servidor"
+      ],
+      "tasks": [
+        {
+          "title": "Script de instalación del servidor",
+          "date": "2026-10-01",
+          "done": false
+        },
+        {
+          "title": "Mover datos y servicios",
+          "date": "2026-10-02",
+          "done": false
+        },
+        {
+          "title": "Cambiar DNS, verificar y apagar Azure",
+          "date": "2026-10-02",
+          "done": false
+        }
+      ]
     },
     {
       "id": "d-ml-avisos",
@@ -1729,6 +1852,25 @@
         "Decisión: ERP propio o sobre Odoo.",
         "Respuesta de Ecomm-App (2/10): define si el ERP puede escribir el stock."
       ]
+    },
+    {
+      "date": "2026-09-27",
+      "done": [
+        "Decidido el stack del ERP: el mismo de la pizarra (React + Node), con PostgreSQL para los datos.",
+        "Dominios de Walden elegidos: erp.waldentoys.com.ar y pizarra.waldentoys.com.ar. El servidor ya está preparado (nginx) esperando los registros DNS en DonWeb.",
+        "pizarra.waldentoys.com.ar y erp.waldentoys.com.ar en línea con HTTPS (certificados que se renuevan solos); la pizarra ya funciona en su dirección con tiempo real.",
+        "Verificado el correo: el servidor llega al SMTP de DonWeb (587 y 465) y el SPF de Walden ya lo autoriza.",
+        "Arrancamos el diseño del ERP."
+      ],
+      "next": [
+        "Diseño del ERP: estética, entrada, menú y pantallas con datos de ejemplo.",
+        "Lunes 28: modelo de datos, base técnica y correo."
+      ],
+      "blockers": [
+        "Casilla de correo del sistema en DonWeb (Ezequiel).",
+        "Cuenta de desarrollador de Mercado Libre (Ezequiel / Walden).",
+        "Servidor definitivo (la semana que viene)."
+      ]
     }
   ],
   "decisions": [
@@ -1745,10 +1887,10 @@
       "detail": "Usuario de sistema propio, Node 24 portable (el Node 18 del sistema no se toca), servicio solo en loopback, respaldo diario. Mismo esquema que catalogo y tickets, sin tocar Odoo."
     },
     {
-      "date": "2026-09-26",
-      "state": "propuesta",
-      "title": "ERP propio o sobre Odoo: se decide el lunes 28",
-      "detail": "Propuesta: ERP propio en TypeScript (mismo stack que la pizarra) con PostgreSQL. El 80 % de lo que hay que tener el 9/11 es integración a medida (vincular sin duplicar, stock por producto de Mercado Libre, FLEX, FULL solo lectura, packs, reconciliación) y hay que programarlo igual en cualquier opción; los conectores de Mercado Libre para Odoo son de terceros, con soporte incierto para la versión 19, y suelen asumir que Odoo es dueño de las publicaciones (justo el riesgo de duplicar). Meter a Walden en el Odoo de producción de Sebigus mezcla datos de clientes y ata sus caídas a las de Sebigus. Lo que pidió Valentin (aviso fijo arriba, recepción con escáner y foto, tablero) es interfaz a medida, más rápida de iterar en React. A favor de Odoo 19: ya corre en el servidor, trae compras, inventario y localización argentina, y el equipo lo conoce. Odoo queda como opción concreta para la facturación de la fase 2."
+      "date": "2026-09-27",
+      "state": "tomada",
+      "title": "ERP propio con el mismo stack que la pizarra (y PostgreSQL)",
+      "detail": "Lo decidió Ezequiel: el ERP se construye con el mismo stack que la pizarra (React + Tailwind con el mismo sistema de diseño, servidor Node + Hono), porque le encanta cómo se ve e interactúa. Los datos del ERP van en PostgreSQL (varios procesos escribiendo a la vez, cola de trabajos y respaldos), en un cluster propio separado del de Odoo. Las razones técnicas: el 80 % de lo que hay que tener el 9/11 es integración a medida con Mercado Libre, y meter a Walden en el Odoo de producción de Sebigus mezclaría clientes. Odoo 19 queda como opción para la facturación de la fase 2."
     },
     {
       "date": "2026-09-26",
@@ -1779,6 +1921,18 @@
       "state": "tomada",
       "title": "Cómo leer las estimaciones",
       "detail": "Cada feature dice cuántos días de trabajo lleva, no cuántos días de calendario. Trabajamos con agentes en paralelo (la pizarra salió en un día y medio), así que en una misma semana avanzan varias features a la vez. Lo que marca el ritmo de verdad son las dependencias externas: accesos, datos de Walden y respuestas de terceros."
+    },
+    {
+      "date": "2026-09-27",
+      "state": "tomada",
+      "title": "Azure es temporal: todo se instala con scripts",
+      "detail": "La semana que viene Walden contrata su propio servidor. Todo lo que se instala (pizarra, ERP, nginx, certificados, base de datos, respaldos) queda en scripts, para que la mudanza sea correr el instalador, copiar los datos y cambiar los registros DNS de DonWeb."
+    },
+    {
+      "date": "2026-09-27",
+      "state": "tomada",
+      "title": "Primero el diseño, con datos de ejemplo",
+      "detail": "Mientras llegan la cuenta de Mercado Libre y los datos de Ecomm-App, diseñamos el ERP completo y navegable con datos de ejemplo. Las pantallas leen de una capa de datos con dos implementaciones (ejemplo y real), así lo que se valida es lo mismo que después se conecta."
     }
   ]
 }
