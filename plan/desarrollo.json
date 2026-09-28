@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-09-27T18:51:09-03:00",
+  "updatedAt": "2026-09-27T23:17:25-03:00",
   "title": "Timeline de desarrollo",
   "subtitle": "Lo que construimos nosotros, feature por feature y día por día, para que el ERP esté listo para el arranque del 9 de noviembre.",
   "start": "2026-09-22",
@@ -353,7 +353,7 @@
     {
       "id": "d-diseno-erp",
       "title": "Diseño del ERP: estética, entrada y prototipo navegable",
-      "summary": "El ERP con la misma estética que la pizarra: la entrada con el ecosistema flotando, el menú, el buscador, los avisos y las pantallas principales (tablero, artículos, stock, publicaciones, pedidos, recepción) navegables con datos de ejemplo, para validarlas con Brian y Valentin antes de conectarlas a los datos reales.",
+      "summary": "El ERP con la misma estética que la pizarra: la entrada con el ecosistema flotando, el menú, el buscador, los avisos y las pantallas principales (tablero, artículos, stock, publicaciones, pedidos, recepción) navegables con datos de ejemplo, para validarlas con Brian y Valentin antes de conectarlas a los datos reales. Ya está en https://erp.waldentoys.com.ar.",
       "tech": "App nueva en C:\\walden\\erp con el mismo stack y sistema de diseño que la pizarra. Capa de datos con interfaz tipada y una implementación de ejemplo en memoria, que después se reemplaza por la API real sin tocar las pantallas.",
       "module": "plataforma",
       "sprint": "s0",
@@ -371,17 +371,20 @@
         {
           "title": "Sistema visual y entrada con el ecosistema flotando",
           "date": "2026-09-27",
-          "done": false
+          "done": true,
+          "doneOn": "2026-09-27"
         },
         {
           "title": "Menú, buscador, avisos y tema",
           "date": "2026-09-28",
-          "done": false
+          "done": true,
+          "doneOn": "2026-09-27"
         },
         {
           "title": "Pantallas principales con datos de ejemplo",
           "date": "2026-09-29",
-          "done": false
+          "done": true,
+          "doneOn": "2026-09-27"
         },
         {
           "title": "Revisión con Brian y Valentin",
@@ -396,10 +399,10 @@
       "summary": "Decidir sobre qué se construye el ERP y cómo se guardan los datos, y dejar armado el entorno de pruebas para trabajar desde el día uno.",
       "tech": "Frontend: React 19 + Vite + Tailwind 4, reusando el sistema de diseño y los componentes de la pizarra. Backend: Node 24 + Hono, login y sesiones de la pizarra. Datos: PostgreSQL en un cluster propio (pg_createcluster, puerto aparte, rol sin superusuario), separado del de Odoo. Decisión: ERP propio (TypeScript, mismo stack que la pizarra, con PostgreSQL) vs. módulos sobre Odoo 19 (ya corre en el servidor de Sebigus). Modelo inicial: artículo → variantes → SKU, EAN 1→N, proveedor, marca, costo, packs, ubicaciones de stock (depósito, FULL). Repo, entorno de pruebas aislado en Azure, deploy con vuelta atrás y respaldos.",
       "module": "plataforma",
-      "sprint": "s1",
-      "start": "2026-09-28",
-      "end": "2026-09-28",
-      "status": "pendiente",
+      "sprint": "s0",
+      "start": "2026-09-27",
+      "end": "2026-09-27",
+      "status": "hecho",
       "estimateDays": 1,
       "impl": [
         "f0-arquitectura"
@@ -407,16 +410,57 @@
       "tasks": [
         {
           "title": "Decidir el stack: el mismo de la pizarra, con PostgreSQL",
-          "date": "2026-09-28",
+          "date": "2026-09-27",
           "done": true,
           "doneOn": "2026-09-27"
         },
         {
-          "title": "Modelo de datos: artículo → variante → SKU, EAN compartido, producto de ML, ubicaciones (depósito, FULL, en regreso), movimientos y reservas",
-          "date": "2026-09-28",
-          "done": false
+          "title": "Modelo del dominio: artículo → variante → SKU, EAN compartido, producto de ML, ubicaciones, movimientos, pedidos, recepciones (shared/domain.ts)",
+          "date": "2026-09-27",
+          "done": true,
+          "doneOn": "2026-09-27"
         }
-      ]
+      ],
+      "doneOn": "2026-09-27"
+    },
+    {
+      "id": "d-shell",
+      "title": "Pantalla base del ERP",
+      "summary": "El ERP con su entrada, su menú y las listas con búsqueda y filtros que usan todas las pantallas, con el mismo look de la pizarra, el lugar reservado para los avisos de arriba y un campo que toma el lector de códigos.",
+      "tech": "Login y sesiones tomados de la pizarra (scrypt, cookie httpOnly, límite de intentos); layout con navegación lateral y slot para el banner de alertas; tabla genérica con búsqueda, filtros, paginado y exportar; campo de escaneo que toma el lector como teclado.",
+      "module": "plataforma",
+      "sprint": "s0",
+      "start": "2026-09-27",
+      "end": "2026-09-27",
+      "status": "hecho",
+      "estimateDays": 1.5,
+      "dependsOn": [],
+      "impl": [
+        "f0-arquitectura",
+        "f1-usuarios"
+      ],
+      "tasks": [
+        {
+          "title": "Login y sesiones reusados de la pizarra",
+          "date": "2026-09-27",
+          "done": true,
+          "doneOn": "2026-09-27"
+        },
+        {
+          "title": "Menú, layout y lugar para los avisos",
+          "date": "2026-09-27",
+          "done": true,
+          "doneOn": "2026-09-27"
+        },
+        {
+          "title": "Tabla con búsqueda y filtros; campo de escaneo",
+          "date": "2026-09-27",
+          "done": true,
+          "doneOn": "2026-09-27"
+        }
+      ],
+      "needs": [],
+      "doneOn": "2026-09-27"
     },
     {
       "id": "d-correo",
@@ -427,7 +471,7 @@
       "sprint": "s1",
       "start": "2026-09-28",
       "end": "2026-09-29",
-      "status": "pendiente",
+      "status": "en_curso",
       "estimateDays": 1,
       "dependsOn": [],
       "needs": [
@@ -445,7 +489,8 @@
         {
           "title": "Envío desde el ERP con plantilla Walden",
           "date": "2026-09-28",
-          "done": false
+          "done": true,
+          "doneOn": "2026-09-27"
         },
         {
           "title": "Prueba de entrega (Gmail y Outlook)",
@@ -503,12 +548,12 @@
       "id": "d-base",
       "title": "Base técnica del ERP",
       "summary": "Lo que no se ve pero sostiene todo: la base de datos, las tareas que corren solas, el registro de lo que pasa y un entorno de pruebas separado, con subida de versiones que vuelve atrás sola si algo falla.",
-      "tech": "PostgreSQL con base y rol propios, sin superusuario y separado del de Odoo; migraciones versionadas (expand/contract) para poder volver el código atrás sin tocar la base; cola de trabajos en Postgres (pg-boss o graphile-worker) con reintentos y trabajos fallidos visibles; logs estructurados con id de correlación por aviso o pedido; secretos con permisos 600 y tokens de Mercado Libre cifrados con una clave fuera de la base; dos instancias (pruebas y producción) con systemd y MemoryMax para no competir con Odoo; deploy al estilo deploy-azure.sh con pg_dump antes y healthcheck; tests de contrato con respuestas reales de Mercado Libre guardadas como fixtures.",
+      "tech": "PostgreSQL con base y rol propios, sin superusuario y separado del de Odoo; migraciones versionadas (expand/contract) para poder volver el código atrás sin tocar la base; cola de trabajos en Postgres (pg-boss o graphile-worker) con reintentos y trabajos fallidos visibles; logs estructurados con id de correlación por aviso o pedido; secretos con permisos 600 y tokens de Mercado Libre cifrados con una clave fuera de la base; dos instancias (pruebas y producción) con systemd y MemoryMax para no competir con Odoo; deploy al estilo deploy-azure.sh con pg_dump antes y healthcheck; tests de contrato con respuestas reales de Mercado Libre guardadas como fixtures. Hoy corre con PGlite en disco (servidor temporal); en el servidor definitivo pasa a PostgreSQL con DATABASE_URL.",
       "module": "plataforma",
-      "sprint": "s1",
-      "start": "2026-09-29",
+      "sprint": "s0",
+      "start": "2026-09-27",
       "end": "2026-10-01",
-      "status": "pendiente",
+      "status": "en_curso",
       "estimateDays": 2.5,
       "dependsOn": [
         "d-stack"
@@ -518,19 +563,22 @@
       ],
       "tasks": [
         {
-          "title": "PostgreSQL y migraciones",
-          "date": "2026-09-29",
-          "done": false
+          "title": "PostgreSQL (o PGlite embebido) y migraciones",
+          "date": "2026-09-27",
+          "done": true,
+          "doneOn": "2026-09-27"
         },
         {
           "title": "Cola de trabajos y logs",
-          "date": "2026-09-30",
-          "done": false
+          "date": "2026-09-27",
+          "done": true,
+          "doneOn": "2026-09-27"
         },
         {
-          "title": "Entorno de pruebas y deploy con vuelta atrás",
-          "date": "2026-10-01",
-          "done": false
+          "title": "Servicio en el servidor y deploy con vuelta atrás",
+          "date": "2026-09-27",
+          "done": true,
+          "doneOn": "2026-09-27"
         },
         {
           "title": "Respaldo fuera del servidor y restauración probada",
@@ -581,43 +629,6 @@
           "done": false
         }
       ]
-    },
-    {
-      "id": "d-shell",
-      "title": "Pantalla base del ERP",
-      "summary": "El ERP con su entrada, su menú y las listas con búsqueda y filtros que usan todas las pantallas, con el mismo look de la pizarra, el lugar reservado para los avisos de arriba y un campo que toma el lector de códigos.",
-      "tech": "Login y sesiones tomados de la pizarra (scrypt, cookie httpOnly, límite de intentos); layout con navegación lateral y slot para el banner de alertas; tabla genérica con búsqueda, filtros, paginado y exportar; campo de escaneo que toma el lector como teclado.",
-      "module": "plataforma",
-      "sprint": "s1",
-      "start": "2026-10-01",
-      "end": "2026-10-02",
-      "status": "pendiente",
-      "estimateDays": 1.5,
-      "dependsOn": [
-        "d-base"
-      ],
-      "impl": [
-        "f0-arquitectura",
-        "f1-usuarios"
-      ],
-      "tasks": [
-        {
-          "title": "Login y sesiones reusados de la pizarra",
-          "date": "2026-10-01",
-          "done": false
-        },
-        {
-          "title": "Menú, layout y lugar para los avisos",
-          "date": "2026-10-02",
-          "done": false
-        },
-        {
-          "title": "Tabla con búsqueda y filtros; campo de escaneo",
-          "date": "2026-10-02",
-          "done": false
-        }
-      ],
-      "needs": []
     },
     {
       "id": "d-mudanza",
@@ -1860,11 +1871,14 @@
         "Dominios de Walden elegidos: erp.waldentoys.com.ar y pizarra.waldentoys.com.ar. El servidor ya está preparado (nginx) esperando los registros DNS en DonWeb.",
         "pizarra.waldentoys.com.ar y erp.waldentoys.com.ar en línea con HTTPS (certificados que se renuevan solos); la pizarra ya funciona en su dirección con tiempo real.",
         "Verificado el correo: el servidor llega al SMTP de DonWeb (587 y 465) y el SPF de Walden ya lo autoriza.",
-        "Arrancamos el diseño del ERP."
+        "Arrancamos el diseño del ERP.",
+        "ERP diseñado y en línea en https://erp.waldentoys.com.ar con datos de ejemplo: entrada con el ecosistema orbitando, 10 módulos, buscador, lector de códigos y avisos. Revisado por un crítico de diseño y pulido.",
+        "Base técnica del ERP: login y roles, PostgreSQL/PGlite con migraciones, cola de trabajos, auditoría y correo con plantilla Walden. Servicio propio en el servidor y deploy con vuelta atrás."
       ],
       "next": [
-        "Diseño del ERP: estética, entrada, menú y pantallas con datos de ejemplo.",
-        "Lunes 28: modelo de datos, base técnica y correo."
+        "Recorrer el ERP con Brian y Valentin y anotar ajustes.",
+        "Casilla de correo en DonWeb y prueba de envío real.",
+        "Lunes 28: diseño de la sincronización y app de desarrollo de Mercado Libre."
       ],
       "blockers": [
         "Casilla de correo del sistema en DonWeb (Ezequiel).",
