@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-09-28T04:47:03-03:00",
+  "updatedAt": "2026-09-28T19:34:45-03:00",
   "title": "Plan de implementación",
   "subtitle": "Del relevamiento a un ERP funcionando antes de la temporada alta. Acá vamos marcando lo que se hizo, lo que sigue y lo que necesitamos de ustedes.",
   "goal": {
@@ -582,7 +582,7 @@
     {
       "id": "f2-facturacion",
       "title": "Facturación electrónica con ARCA",
-      "detail": "Facturas A y B y notas de crédito desde el ERP, directo con ARCA, ya preparadas para el CUIT de la nueva SRL y su punto de venta, y con la factura subida a Mercado Libre. Se desarrolla en diciembre y se pone en marcha después del congelamiento.",
+      "detail": "Facturas A y B y notas de crédito desde el ERP, directo con ARCA, ya preparadas para el CUIT de la nueva SRL y su punto de venta, y con la factura subida a Mercado Libre. Se desarrolla en diciembre y se pone en marcha después del congelamiento. La base ya está hecha y se puede ver en el ERP (Facturación, con comprobantes de ejemplo y la conexión con ARCA en modo de prueba); Ecomm-App sigue facturando hasta enero.",
       "phase": "fase-2",
       "lane": "facturacion",
       "start": "2026-12-01",
@@ -965,7 +965,7 @@
       "due": "2026-12-04",
       "status": "pendiente",
       "title": "Certificado de ARCA y punto de venta para el ERP",
-      "detail": "Con tu clave fiscal (o la de la SRL) generamos juntos el certificado y un punto de venta nuevo para que el ERP facture sin mezclarse con Ecomm-App. Es una videollamada de 30 minutos: la clave la cargás vos.",
+      "detail": "Con tu clave fiscal (o la de la SRL) generamos juntos el certificado y un punto de venta nuevo para que el ERP facture sin mezclarse con Ecomm-App. Es una videollamada de 30 minutos: la clave la cargás vos. El ERP ya tiene un asistente paso a paso para hacerlo en la videollamada.",
       "blocks": [
         "f2-facturacion"
       ]
@@ -1273,6 +1273,12 @@
       "kind": "hito",
       "title": "El depósito en el celular",
       "body": "Ya se puede probar el WMS en el celular: https://erp.waldentoys.com.ar/wms. Lee códigos de barra y QR con la cámara, arma el recorrido para preparar pedidos, verifica cada unidad al empacar, recibe, ubica, cuenta e imprime etiquetas. En Android también está la app, con el lector de Google: https://erp.waldentoys.com.ar/descargas/walden-wms.apk (hay que permitir instalar apps desde el navegador). Todo con datos de ejemplo: pruébenlo en el depósito y anoten qué cambiarían. Y el tema claro ahora encandila menos."
+    },
+    {
+      "date": "2026-09-28",
+      "kind": "hito",
+      "title": "La facturación ya está preparada",
+      "body": "Adelantamos la facturación electrónica: en el ERP hay un módulo Facturación con comprobantes de ejemplo (Facturas A y B, notas de crédito, facturación masiva y el Libro IVA para el contador) y el ERP ya se conecta de verdad con ARCA en su ambiente de pruebas. Ecomm-App sigue facturando hasta enero, como estaba previsto: la facturación del ERP se prende recién en la puesta en marcha. Cuando hagamos la videollamada del certificado, el ERP tiene un asistente que guía cada paso."
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-09-28T04:47:03-03:00",
+  "updatedAt": "2026-09-28T19:34:45-03:00",
   "title": "Timeline de desarrollo",
   "subtitle": "Lo que construimos nosotros, feature por feature y día por día, para que el ERP esté listo para el arranque del 9 de noviembre.",
   "start": "2026-09-22",
@@ -644,6 +644,58 @@
         {
           "title": "Prueba en el depósito con Valentin, con los celulares reales",
           "date": "2026-09-30",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-facturacion-base",
+      "title": "Facturación preparada antes de tiempo",
+      "summary": "Adelantamos la base de la facturación electrónica: el cálculo de Factura A y B y notas de crédito, el PDF con el QR, la conexión real con ARCA (en su ambiente de pruebas) y el módulo Facturación del ERP con comprobantes de ejemplo, facturación masiva, notas de crédito parciales y el Libro IVA para el contador. Tiene un asistente paso a paso para cargar el certificado de ARCA en la videollamada con Brian. Ecomm-App sigue facturando hasta enero: el ERP no emite comprobantes reales hasta la puesta en marcha.",
+      "tech": "shared/facturacion (cálculo según RG 5616, redondeo que cierra con el total, fechas de concepto 1, QR RG 4892, PDF con IVA contenido de la Ley 27.743). server/arca: CSR y certificado en DATA_DIR con permisos 600, ticket de WSAA guardado y reutilizado, WSFEv1 con emisión idempotente y numeración serializada por serie con la cola de trabajos. Probado contra ARCA homologación real (sin certificado) y contra un ARCA simulado de punta a punta. Referencia normativa con fuentes en erp/docs/arca.md.",
+      "module": "facturacion",
+      "sprint": "s1",
+      "start": "2026-09-28",
+      "end": "2026-10-02",
+      "status": "en_curso",
+      "estimateDays": 2,
+      "dependsOn": [
+        "d-shell"
+      ],
+      "needs": [
+        "Certificado de homologación con la clave fiscal de Ezequiel (10 minutos, en WSASS)"
+      ],
+      "impl": [
+        "f2-facturacion"
+      ],
+      "tasks": [
+        {
+          "title": "Cálculo de Factura A y B y notas de crédito, QR y PDF",
+          "date": "2026-09-28",
+          "done": true,
+          "doneOn": "2026-09-28"
+        },
+        {
+          "title": "Conexión con ARCA: certificado, acceso (WSAA) y emisión sin duplicar (WSFEv1)",
+          "date": "2026-09-28",
+          "done": true,
+          "doneOn": "2026-09-28"
+        },
+        {
+          "title": "Módulo Facturación con comprobantes de ejemplo, masiva, notas de crédito y Libro IVA",
+          "date": "2026-09-28",
+          "done": true,
+          "doneOn": "2026-09-28"
+        },
+        {
+          "title": "Asistente para conectar ARCA paso a paso",
+          "date": "2026-09-28",
+          "done": true,
+          "doneOn": "2026-09-28"
+        },
+        {
+          "title": "Primera factura de prueba real en homologación, con certificado de prueba",
+          "date": "2026-10-02",
           "done": false
         }
       ]
@@ -1741,14 +1793,14 @@
     {
       "id": "d-arca",
       "title": "Facturación con ARCA",
-      "summary": "Facturas A y B y notas de crédito desde el ERP, directo con ARCA, con el CUIT de la SRL y un punto de venta propio. Se prueba en el entorno de homologación de ARCA sin tocar lo que funciona.",
+      "summary": "Facturas A y B y notas de crédito desde el ERP, directo con ARCA, con el CUIT de la SRL y un punto de venta propio. La base ya está hecha (28/9, ver \"Facturación preparada antes de tiempo\"): acá queda conectarla con los datos reales de Walden, probar en homologación con pedidos reales, subir la factura a Mercado Libre y ponerla en marcha el 22/1.",
       "tech": "WSAA (certificado por CUIT+servicio, ticket de 12 h reutilizado), WSFEv1 FECAESolicitar con CondicionIVAReceptorId (RG 5616), FECompUltimoAutorizado antes de reintentar para no duplicar, notas de crédito asociadas, PDF con QR, subida a /packs/{id}/fiscal_documents.",
       "module": "facturacion",
       "sprint": "s8",
       "start": "2026-11-30",
       "end": "2026-12-18",
       "status": "pendiente",
-      "estimateDays": 8,
+      "estimateDays": 6,
       "needs": [
         "Certificado y punto de venta en ARCA (Brian)",
         "Fecha y datos de la SRL",
@@ -1759,22 +1811,22 @@
       ],
       "tasks": [
         {
-          "title": "Certificado y autenticación con ARCA",
+          "title": "Certificado y punto de venta de Walden (videollamada con Brian, con el asistente del ERP)",
           "date": "2026-12-01",
           "done": false
         },
         {
-          "title": "Facturas A y B con CAE",
+          "title": "Pruebas en homologación con pedidos reales",
           "date": "2026-12-07",
           "done": false
         },
         {
-          "title": "Notas de crédito",
+          "title": "Subida de la factura a Mercado Libre",
           "date": "2026-12-10",
           "done": false
         },
         {
-          "title": "PDF con QR y subida a Mercado Libre",
+          "title": "Clase A de la SRL: revisar si ARCA la habilita común o con leyenda (F.856)",
           "date": "2026-12-15",
           "done": false
         },
@@ -1951,10 +2003,13 @@
       "done": [
         "WMS en el celular en línea: https://erp.waldentoys.com.ar/wms. Lee códigos de barra y QR con la cámara; prepara pedidos con recorrido, empaca verificando cada unidad, recibe, ubica, cuenta e imprime etiquetas (A4 y térmica). Con datos de ejemplo.",
         "App Android \"Walden WMS\" firmada y publicada: https://erp.waldentoys.com.ar/descargas/walden-wms.apk (lector de Google incluido, página sin conexión, se actualiza sola con la web).",
-        "Tema claro más suave (menos blanco) en el ERP y en la pizarra, con contraste AA."
+        "Tema claro más suave (menos blanco) en el ERP y en la pizarra, con contraste AA.",
+        "Facturación preparada: módulo Facturación en el ERP (comprobantes de ejemplo, notas de crédito parciales, facturación masiva, Libro IVA) y conexión real con ARCA en su ambiente de pruebas, con un asistente para cargar el certificado.",
+        "App Android probada en el celular de Ezequiel (Motorola Edge 60, Android 16): se corrigió la barra de estado y el ecosistema del login ahora se ve más grande."
       ],
       "next": [
-        "Miércoles 30: recorrer el ERP y el WMS con Brian y Valentin, en la compu y en los celulares del depósito.",
+        "Miércoles 30: recorrer el ERP, el WMS y la facturación con Brian y Valentin.",
+        "Certificado de homologación y primera factura de prueba real contra ARCA.",
         "Videollamada para crear la app de Mercado Libre.",
         "Servidor definitivo de Walden y mudanza."
       ],
@@ -2032,6 +2087,12 @@
       "state": "tomada",
       "title": "El depósito trabaja con el celular: web y app Android con el mismo código",
       "detail": "La cámara del celular lee códigos de barra y QR, así no hace falta comprar lectores para arrancar (los Bluetooth siguen sirviendo para mucho volumen). La app Android abre la misma web y le suma el lector de Google, la vibración y la pantalla siempre encendida; cada mejora llega sola, sin reinstalar."
+    },
+    {
+      "date": "2026-09-28",
+      "state": "tomada",
+      "title": "La facturación se prepara ahora y se prende en enero",
+      "detail": "Ezequiel pidió dejarla preparada. El ERP ya sabe facturar con ARCA en el ambiente de pruebas (sin validez fiscal) y muestra comprobantes de ejemplo. Ecomm-App sigue facturando hasta enero: el ERP no emite comprobantes reales hasta la puesta en marcha, así no se toca nada antes de Black Friday."
     }
   ]
 }
