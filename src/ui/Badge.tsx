@@ -27,10 +27,10 @@ export function Badge({ children, accent, color, variant = 'soft', icon: Icon, s
         'inline-flex max-w-full items-center gap-1 whitespace-nowrap rounded-full font-medium',
         size === 'xs' ? 'h-5 px-1.5 text-[10.5px]' : 'h-6 px-2 text-xs',
         variant === 'soft' &&
-          'bg-[color-mix(in_oklab,var(--b)_16%,transparent)] text-[color-mix(in_oklab,var(--b)_75%,var(--fg))]',
+          'bg-[color-mix(in_oklab,var(--b)_16%,transparent)] text-[color-mix(in_oklab,var(--b)_75%,var(--fg))] light:text-[color-mix(in_oklab,var(--b)_50%,var(--fg))]',
         variant === 'solid' && 'bg-[var(--b)] text-white',
         variant === 'outline' &&
-          'border border-[color-mix(in_oklab,var(--b)_45%,transparent)] text-[color-mix(in_oklab,var(--b)_75%,var(--fg))]',
+          'border border-[color-mix(in_oklab,var(--b)_45%,transparent)] text-[color-mix(in_oklab,var(--b)_75%,var(--fg))] light:text-[color-mix(in_oklab,var(--b)_50%,var(--fg))]',
         className,
       )}
     >

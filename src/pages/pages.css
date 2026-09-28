@@ -347,6 +347,10 @@
   background: color-mix(in oklab, var(--c) 16%, transparent);
   color: color-mix(in oklab, var(--c) 72%, var(--fg));
 }
+/* Claro: el acento al 70 % no llega a 4.5:1 con los colores claros (amarillo, lima, ámbar). */
+[data-theme='light'] .eco-node-status {
+  color: color-mix(in oklab, var(--c) 50%, var(--fg));
+}
 
 .eco-core {
   position: absolute;
@@ -459,6 +463,9 @@
   border: 1px solid color-mix(in oklab, var(--c) 40%, var(--line));
   color: color-mix(in oklab, var(--c) 70%, var(--fg));
   box-shadow: 0 0.35em 1em -0.45em color-mix(in oklab, var(--c) 55%, transparent);
+}
+[data-theme='light'] .eco-label {
+  color: color-mix(in oklab, var(--c) 50%, var(--fg));
 }
 
 .eco-note {

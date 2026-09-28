@@ -10,7 +10,9 @@
  * Contraste (SPEC §7): --fg, --fg-muted y --fg-subtle se usan para texto y
  * dan ≥ 4.5:1 sobre --bg, --surface-solid, --surface-2 y --surface-3 en ambos
  * temas. --fg-subtle es el escalón más claro para texto (labels, metadatos,
- * placeholders); no bajarlo sin volver a medir.
+ * placeholders); no bajarlo sin volver a medir. En el claro, los estados que se
+ * usan como texto (--success, --warning-fg, --danger, --info) y --brand también
+ * dan ≥ 4.5:1 sobre esos cuatro fondos.
  *
  * Los estilos propios de cada módulo van en su propio .css (board.css,
  * nodes.css, edges.css, inspector.css, ui.css…) importado desde sus componentes.
@@ -53,35 +55,43 @@
   --node-bg-2: #1b1f2c;
 }
 
+/*
+ * Tema claro "papel gris azulado": nada de blanco puro en superficies grandes (encandilaba).
+ * Fondo gris azulado suave, tarjetas y paneles un escalón más claros (sin llegar a blanco),
+ * surface-2/3 más oscuras que la tarjeta para que la jerarquía se lea.
+ * Texto y estados medidos con AA sobre bg, surface-solid, surface-2 y surface-3.
+ */
 [data-theme='light'] {
   color-scheme: light;
-  --bg: #f4f5f9;
-  --bg-elev: #ffffff;
-  --surface: rgba(255, 255, 255, 0.82);
-  --surface-solid: #ffffff;
-  --surface-2: #eef0f5;
-  --surface-3: #e3e6ee;
-  --line: rgba(15, 23, 42, 0.09);
-  --line-strong: rgba(15, 23, 42, 0.16);
+  --bg: #e7e9ef;
+  --bg-elev: #edeff3;
+  --surface: rgba(244, 245, 248, 0.8);
+  --surface-solid: #f2f3f7;
+  --surface-2: #e2e5ec;
+  --surface-3: #d7dbe4;
+  --line: rgba(15, 23, 42, 0.11);
+  --line-strong: rgba(15, 23, 42, 0.19);
   --fg: #0f1320;
-  --fg-muted: #525b70;
-  --fg-subtle: #5f677b;
-  --brand: #7c3aed;
+  --fg-muted: #4c5365;
+  --fg-subtle: #585f72;
+  --brand: #7433e3;
   --brand-2: #0891b2;
   --brand-fg: #ffffff;
-  --success: #059669;
+  /* Estados un escalón más oscuros que los 600 de Tailwind: como texto dan ≥ 4.5:1 hasta sobre surface-3. */
+  --success: #056d50;
   --warning: #d97706;
-  /* ~5.0:1 sobre blanco (--warning se queda en ~3.2:1, sirve solo para íconos y bordes). */
-  --warning-fg: #b45309;
-  --danger: #e11d48;
+  /* ≥ 4.5:1 hasta sobre surface-3 (--warning se queda en ~2.3–2.9:1, sirve solo para íconos y bordes). */
+  --warning-fg: #98430c;
+  --danger: #be123c;
+  /* Fondo de botones de peligro con texto blanco (4.7:1): más vivo que --danger. */
   --danger-strong: #e11d48;
-  --info: #0284c7;
-  --grid-dot: rgba(15, 23, 42, 0.12);
-  --panel-shadow: 0 12px 32px -14px rgba(15, 23, 42, 0.22), 0 2px 6px -2px rgba(15, 23, 42, 0.08);
-  --node-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.25);
-  --glow-strength: 22%;
-  --node-bg: #ffffff;
-  --node-bg-2: #f7f8fb;
+  --info: #04659a;
+  --grid-dot: rgba(15, 23, 42, 0.13);
+  --panel-shadow: 0 12px 32px -14px rgba(24, 32, 60, 0.24), 0 2px 6px -2px rgba(24, 32, 60, 0.08);
+  --node-shadow: 0 8px 24px -12px rgba(24, 32, 60, 0.26);
+  --glow-strength: 24%;
+  --node-bg: #f0f2f5;
+  --node-bg-2: #f6f7fa;
 }
 
 @theme inline {
@@ -191,6 +201,14 @@
       radial-gradient(60rem 40rem at 10% -10%, color-mix(in oklab, #8b5cf6 22%, transparent), transparent 60%),
       radial-gradient(50rem 36rem at 110% 10%, color-mix(in oklab, #06b6d4 16%, transparent), transparent 60%),
       radial-gradient(40rem 30rem at 50% 120%, color-mix(in oklab, #6366f1 14%, transparent), transparent 60%),
+      var(--bg);
+  }
+  /* En claro, tonos más profundos y un poco más de color: tiñe el papel gris sin aclararlo. */
+  [data-theme='light'] .bg-aurora {
+    background:
+      radial-gradient(60rem 40rem at 10% -10%, color-mix(in oklab, #7c3aed 20%, transparent), transparent 60%),
+      radial-gradient(50rem 36rem at 110% 10%, color-mix(in oklab, #0891b2 17%, transparent), transparent 60%),
+      radial-gradient(40rem 30rem at 50% 120%, color-mix(in oklab, #4f46e5 14%, transparent), transparent 60%),
       var(--bg);
   }
   .bg-dots {

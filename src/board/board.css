@@ -77,7 +77,8 @@
   background: linear-gradient(180deg, color-mix(in oklab, white 6%, transparent), transparent 40%);
 }
 [data-theme='light'] .wz-topbar::after {
-  background: linear-gradient(180deg, color-mix(in oklab, white 60%, transparent), transparent 40%);
+  /* Filo apenas insinuado: al 60 % blanqueaba el vidrio gris del tema claro. */
+  background: linear-gradient(180deg, color-mix(in oklab, white 30%, transparent), transparent 40%);
 }
 .wz-topbar > * {
   position: relative;

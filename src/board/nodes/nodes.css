@@ -933,6 +933,8 @@
 [data-theme='light'] .wz-node { --accent-text: color-mix(in oklab, var(--accent) 45%, var(--fg)); }
 [data-theme='light'] .wz-status { color: color-mix(in oklab, var(--s) 50%, var(--fg)); }
 [data-theme='light'] .wz-prio { color: color-mix(in oklab, var(--p) 50%, var(--fg)); }
+/* Texto suelto sobre el lienzo gris: al 72 % el amarillo quedaba en ~3:1. */
+[data-theme='light'] .wz-textnode.has-accent { color: color-mix(in oklab, var(--accent) 50%, var(--fg)); }
 
 /* ───────────── Animaciones ───────────── */
 @keyframes wz-node-pop {

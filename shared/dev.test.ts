@@ -246,7 +246,9 @@ describe('advertencias y nombres de semanas', () => {
   it('avisa dependencias que se pisan, fechas fuera de la semana y tareas en fin de semana', () => {
     const doc = structuredClone(real)
     const a = doc.features.find((f) => f.id === 'd-articulos')!
-    a.start = '2026-09-28' // antes de que termine d-shell (2/10)
+    const shell = doc.features.find((f) => f.id === 'd-shell')!
+    shell.end = '2026-10-02' // que d-shell termine después de que arranque d-articulos
+    a.start = '2026-09-28'
     a.tasks.push({ title: 'Algo pendiente', date: '2026-10-10', done: false }) // sábado y fuera de la feature
     const w = devWarnings(doc)
     expect(w.some((x) => x.startsWith('d-articulos empieza el 2026-09-28 pero d-shell'))).toBe(true)

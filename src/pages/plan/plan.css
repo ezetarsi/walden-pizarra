@@ -159,6 +159,10 @@
   border: 1px solid color-mix(in oklab, var(--a) 40%, transparent);
   cursor: default;
 }
+/* Claro: el acento al 70 % no llega a 4.5:1 con los colores claros (amarillo, lima, ámbar). */
+[data-theme='light'] .pl-phase-seg {
+  color: color-mix(in oklab, var(--a) 50%, var(--fg));
+}
 
 /* Hoy y arranque */
 .pl-todayline {
