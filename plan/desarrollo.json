@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-09-27T23:17:25-03:00",
+  "updatedAt": "2026-09-28T04:47:03-03:00",
   "title": "Timeline de desarrollo",
   "subtitle": "Lo que construimos nosotros, feature por feature y día por día, para que el ERP esté listo para el arranque del 9 de noviembre.",
   "start": "2026-09-22",
@@ -387,6 +387,12 @@
           "doneOn": "2026-09-27"
         },
         {
+          "title": "Tema claro más suave, menos blanco (ERP y pizarra)",
+          "date": "2026-09-28",
+          "done": true,
+          "doneOn": "2026-09-28"
+        },
+        {
           "title": "Revisión con Brian y Valentin",
           "date": "2026-09-30",
           "done": false
@@ -461,6 +467,50 @@
       ],
       "needs": [],
       "doneOn": "2026-09-27"
+    },
+    {
+      "id": "d-base",
+      "title": "Base técnica del ERP",
+      "summary": "Lo que no se ve pero sostiene todo: la base de datos, las tareas que corren solas, el registro de lo que pasa y un entorno de pruebas separado, con subida de versiones que vuelve atrás sola si algo falla.",
+      "tech": "PostgreSQL con base y rol propios, sin superusuario y separado del de Odoo; migraciones versionadas (expand/contract) para poder volver el código atrás sin tocar la base; cola de trabajos en Postgres (pg-boss o graphile-worker) con reintentos y trabajos fallidos visibles; logs estructurados con id de correlación por aviso o pedido; secretos con permisos 600 y tokens de Mercado Libre cifrados con una clave fuera de la base; dos instancias (pruebas y producción) con systemd y MemoryMax para no competir con Odoo; deploy al estilo deploy-azure.sh con pg_dump antes y healthcheck; tests de contrato con respuestas reales de Mercado Libre guardadas como fixtures. Hoy corre con PGlite en disco (servidor temporal); en el servidor definitivo pasa a PostgreSQL con DATABASE_URL.",
+      "module": "plataforma",
+      "sprint": "s0",
+      "start": "2026-09-27",
+      "end": "2026-10-01",
+      "status": "en_curso",
+      "estimateDays": 2.5,
+      "dependsOn": [
+        "d-stack"
+      ],
+      "impl": [
+        "f0-arquitectura"
+      ],
+      "tasks": [
+        {
+          "title": "PostgreSQL (o PGlite embebido) y migraciones",
+          "date": "2026-09-27",
+          "done": true,
+          "doneOn": "2026-09-27"
+        },
+        {
+          "title": "Cola de trabajos y logs",
+          "date": "2026-09-27",
+          "done": true,
+          "doneOn": "2026-09-27"
+        },
+        {
+          "title": "Servicio en el servidor y deploy con vuelta atrás",
+          "date": "2026-09-27",
+          "done": true,
+          "doneOn": "2026-09-27"
+        },
+        {
+          "title": "Respaldo fuera del servidor y restauración probada",
+          "date": "2026-10-01",
+          "done": false
+        }
+      ],
+      "needs": []
     },
     {
       "id": "d-correo",
@@ -545,48 +595,58 @@
       ]
     },
     {
-      "id": "d-base",
-      "title": "Base técnica del ERP",
-      "summary": "Lo que no se ve pero sostiene todo: la base de datos, las tareas que corren solas, el registro de lo que pasa y un entorno de pruebas separado, con subida de versiones que vuelve atrás sola si algo falla.",
-      "tech": "PostgreSQL con base y rol propios, sin superusuario y separado del de Odoo; migraciones versionadas (expand/contract) para poder volver el código atrás sin tocar la base; cola de trabajos en Postgres (pg-boss o graphile-worker) con reintentos y trabajos fallidos visibles; logs estructurados con id de correlación por aviso o pedido; secretos con permisos 600 y tokens de Mercado Libre cifrados con una clave fuera de la base; dos instancias (pruebas y producción) con systemd y MemoryMax para no competir con Odoo; deploy al estilo deploy-azure.sh con pg_dump antes y healthcheck; tests de contrato con respuestas reales de Mercado Libre guardadas como fixtures. Hoy corre con PGlite en disco (servidor temporal); en el servidor definitivo pasa a PostgreSQL con DATABASE_URL.",
-      "module": "plataforma",
-      "sprint": "s0",
-      "start": "2026-09-27",
-      "end": "2026-10-01",
+      "id": "d-wms-movil",
+      "title": "WMS en el celular y app Android",
+      "summary": "El depósito trabaja con el celular: lee códigos de barra y QR con la cámara (o con un lector Bluetooth), arma el recorrido para preparar pedidos, verifica cada unidad al empacar, recibe, ubica, cuenta e imprime etiquetas. Mismo diseño en la web (https://erp.waldentoys.com.ar/wms) y en la app Android (https://erp.waldentoys.com.ar/descargas/walden-wms.apk). Por ahora con datos de ejemplo, para probarlo en el depósito.",
+      "tech": "El mismo código React del ERP, en /wms. Lector con el BarcodeDetector del navegador, ZXing en WebAssembly (en un Worker, servido desde nuestro dominio) y ML Kit de Google dentro de la app (Capacitor 8). Ubicaciones, recorridos de picking, traslados y conteos en la capa de datos, con la regla de que la suma por ubicación es el stock del depósito. La app abre la web viva: cada mejora llega sola, sin reinstalar.",
+      "module": "deposito",
+      "sprint": "s1",
+      "start": "2026-09-28",
+      "end": "2026-09-30",
       "status": "en_curso",
-      "estimateDays": 2.5,
+      "estimateDays": 2,
       "dependsOn": [
-        "d-stack"
+        "d-shell"
+      ],
+      "needs": [
+        "Probarlo en el depósito con los celulares reales (Valentin)"
       ],
       "impl": [
-        "f0-arquitectura"
+        "f1-recepcion",
+        "f4-ubicaciones",
+        "f4-inventario"
       ],
       "tasks": [
         {
-          "title": "PostgreSQL (o PGlite embebido) y migraciones",
-          "date": "2026-09-27",
+          "title": "Lector de códigos con la cámara: navegador, WebAssembly y lector nativo de Google",
+          "date": "2026-09-28",
           "done": true,
-          "doneOn": "2026-09-27"
+          "doneOn": "2026-09-28"
         },
         {
-          "title": "Cola de trabajos y logs",
-          "date": "2026-09-27",
+          "title": "Ubicaciones, recorridos de picking, traslados y conteos (datos de ejemplo)",
+          "date": "2026-09-28",
           "done": true,
-          "doneOn": "2026-09-27"
+          "doneOn": "2026-09-28"
         },
         {
-          "title": "Servicio en el servidor y deploy con vuelta atrás",
-          "date": "2026-09-27",
+          "title": "Pantallas: inicio, consultar, preparar, empacar, recibir, ubicar, contar y etiquetas",
+          "date": "2026-09-28",
           "done": true,
-          "doneOn": "2026-09-27"
+          "doneOn": "2026-09-28"
         },
         {
-          "title": "Respaldo fuera del servidor y restauración probada",
-          "date": "2026-10-01",
+          "title": "App Android firmada y publicada para descargar",
+          "date": "2026-09-28",
+          "done": true,
+          "doneOn": "2026-09-28"
+        },
+        {
+          "title": "Prueba en el depósito con Valentin, con los celulares reales",
+          "date": "2026-09-30",
           "done": false
         }
-      ],
-      "needs": []
+      ]
     },
     {
       "id": "d-sync-diseno",
@@ -1885,6 +1945,25 @@
         "Cuenta de desarrollador de Mercado Libre (Ezequiel / Walden).",
         "Servidor definitivo (la semana que viene)."
       ]
+    },
+    {
+      "date": "2026-09-28",
+      "done": [
+        "WMS en el celular en línea: https://erp.waldentoys.com.ar/wms. Lee códigos de barra y QR con la cámara; prepara pedidos con recorrido, empaca verificando cada unidad, recibe, ubica, cuenta e imprime etiquetas (A4 y térmica). Con datos de ejemplo.",
+        "App Android \"Walden WMS\" firmada y publicada: https://erp.waldentoys.com.ar/descargas/walden-wms.apk (lector de Google incluido, página sin conexión, se actualiza sola con la web).",
+        "Tema claro más suave (menos blanco) en el ERP y en la pizarra, con contraste AA."
+      ],
+      "next": [
+        "Miércoles 30: recorrer el ERP y el WMS con Brian y Valentin, en la compu y en los celulares del depósito.",
+        "Videollamada para crear la app de Mercado Libre.",
+        "Servidor definitivo de Walden y mudanza."
+      ],
+      "blockers": [
+        "Casilla de correo del sistema en DonWeb (Ezequiel).",
+        "Cuenta de desarrollador de Mercado Libre (Ezequiel / Walden).",
+        "Servidor definitivo (esta semana).",
+        "Foto de una etiqueta de Colecta y una de FLEX (Valentin), para confirmar el formato que lee el empaque."
+      ]
     }
   ],
   "decisions": [
@@ -1947,6 +2026,12 @@
       "state": "tomada",
       "title": "Primero el diseño, con datos de ejemplo",
       "detail": "Mientras llegan la cuenta de Mercado Libre y los datos de Ecomm-App, diseñamos el ERP completo y navegable con datos de ejemplo. Las pantallas leen de una capa de datos con dos implementaciones (ejemplo y real), así lo que se valida es lo mismo que después se conecta."
+    },
+    {
+      "date": "2026-09-28",
+      "state": "tomada",
+      "title": "El depósito trabaja con el celular: web y app Android con el mismo código",
+      "detail": "La cámara del celular lee códigos de barra y QR, así no hace falta comprar lectores para arrancar (los Bluetooth siguen sirviendo para mucho volumen). La app Android abre la misma web y le suma el lector de Google, la vibración y la pantalla siempre encendida; cada mejora llega sola, sin reinstalar."
     }
   ]
 }

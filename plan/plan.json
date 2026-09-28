@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-09-27T23:17:25-03:00",
+  "updatedAt": "2026-09-28T04:47:03-03:00",
   "title": "Plan de implementación",
   "subtitle": "Del relevamiento a un ERP funcionando antes de la temporada alta. Acá vamos marcando lo que se hizo, lo que sigue y lo que necesitamos de ustedes.",
   "goal": {
@@ -409,7 +409,7 @@
     {
       "id": "f1-recepcion",
       "title": "Recepción de mercadería con escáner",
-      "detail": "Se carga el remito, el depósito escanea lo que llegó y el sistema marca qué es reposición y qué es artículo nuevo, y muestra las diferencias contra el remito. La oficina hace el segundo control y aprueba con un clic: el stock se actualiza en todos los canales. Si un EAN es de varias variantes, se elige con foto (y se puede imprimir una etiqueta interna por SKU). Mientras el equipo se acostumbra, también se puede cargar el ingreso subiendo el Excel de control de siempre.",
+      "detail": "Se carga el remito, el depósito escanea lo que llegó y el sistema marca qué es reposición y qué es artículo nuevo, y muestra las diferencias contra el remito. La oficina hace el segundo control y aprueba con un clic: el stock se actualiza en todos los canales. Si un EAN es de varias variantes, se elige con foto (y se puede imprimir una etiqueta interna por SKU). Mientras el equipo se acostumbra, también se puede cargar el ingreso subiendo el Excel de control de siempre. Se puede hacer con la cámara del celular (web o app Android), sin comprar lectores.",
       "phase": "fase-1",
       "lane": "deposito",
       "start": "2026-10-19",
@@ -669,7 +669,7 @@
     {
       "id": "f4-ubicaciones",
       "title": "Ubicaciones y picking con escáner",
-      "detail": "Cada producto con su ubicación en el depósito y cada pedido preparado escaneando, con el recorrido ordenado.",
+      "detail": "Cada producto con su ubicación en el depósito y cada pedido preparado escaneando, con el recorrido ordenado. El diseño ya se puede probar en el celular (https://erp.waldentoys.com.ar/wms y la app Android), con ubicaciones de ejemplo.",
       "phase": "fase-4",
       "lane": "deposito",
       "start": "2027-03-01",
@@ -681,7 +681,7 @@
     {
       "id": "f4-inventario",
       "title": "Packing, despacho e inventario cíclico",
-      "detail": "Control de packing y despacho con escáner, e inventario cíclico por ubicación para que el stock del sistema y el real no se separen nunca.",
+      "detail": "Control de packing y despacho con escáner, e inventario cíclico por ubicación para que el stock del sistema y el real no se separen nunca. El diseño ya se puede probar en el celular (https://erp.waldentoys.com.ar/wms y la app Android), con ubicaciones de ejemplo.",
       "phase": "fase-4",
       "lane": "deposito",
       "start": "2027-04-01",
@@ -883,7 +883,7 @@
       "due": "2026-10-07",
       "status": "pendiente",
       "title": "Lectores de código de barras, equipos y wifi del depósito",
-      "detail": "Para asegurarnos de que todo funcione con la recepción: modelo de los lectores, con qué se trabaja en el depósito (PC, tablet o celular) y si llega bien el wifi. Si hace falta una impresora de etiquetas, decidirlo ahora para que llegue a tiempo.",
+      "detail": "Con el WMS en el celular, la cámara ya funciona como lector: contanos qué celulares usa el depósito (marca y modelo) y si llega bien el wifi. Los lectores Bluetooth son opcionales, más rápidos para mucho volumen. Si hace falta una impresora de etiquetas, decidirlo ahora para que llegue a tiempo.",
       "blocks": [
         "f1-recepcion"
       ]
@@ -968,6 +968,17 @@
       "detail": "Con tu clave fiscal (o la de la SRL) generamos juntos el certificado y un punto de venta nuevo para que el ERP facture sin mezclarse con Ecomm-App. Es una videollamada de 30 minutos: la clave la cargás vos.",
       "blocks": [
         "f2-facturacion"
+      ]
+    },
+    {
+      "id": "a-etiqueta-ml",
+      "who": "valentin",
+      "due": "2026-10-07",
+      "status": "pendiente",
+      "title": "Foto de una etiqueta de Colecta y una de FLEX",
+      "detail": "Para que el celular lea la etiqueta de Mercado Libre al empacar y confirme que el paquete es el correcto. Alcanza con una foto nítida de cada una (se pueden tapar los datos del comprador).",
+      "blocks": [
+        "f4-inventario"
       ]
     }
   ],
@@ -1256,6 +1267,12 @@
       "kind": "hito",
       "title": "El ERP ya se puede recorrer",
       "body": "En https://erp.waldentoys.com.ar está el diseño completo del ERP con datos de ejemplo de una juguetería: el tablero de la mañana con el ecosistema en vivo, pedidos, recepción con escáner, artículos, stock, publicaciones, proveedores, reportes y alertas. Entren, recórranlo y anoten todo lo que cambiarían: es el momento ideal para ajustar."
+    },
+    {
+      "date": "2026-09-28",
+      "kind": "hito",
+      "title": "El depósito en el celular",
+      "body": "Ya se puede probar el WMS en el celular: https://erp.waldentoys.com.ar/wms. Lee códigos de barra y QR con la cámara, arma el recorrido para preparar pedidos, verifica cada unidad al empacar, recibe, ubica, cuenta e imprime etiquetas. En Android también está la app, con el lector de Google: https://erp.waldentoys.com.ar/descargas/walden-wms.apk (hay que permitir instalar apps desde el navegador). Todo con datos de ejemplo: pruébenlo en el depósito y anoten qué cambiarían. Y el tema claro ahora encandila menos."
     }
   ]
 }
