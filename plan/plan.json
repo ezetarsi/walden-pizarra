@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-09-28T21:12:29-03:00",
+  "updatedAt": "2026-09-29T01:44:07-03:00",
   "title": "Plan de implementación",
   "subtitle": "Del relevamiento a un ERP funcionando antes de la Cyber: octubre es el mes de construirlo con datos reales y el lunes 26/10 arranca. Acá vamos marcando lo que se hizo, lo que sigue y lo que necesitamos de ustedes.",
   "goal": {
@@ -1524,6 +1524,12 @@
       "kind": "avance",
       "title": "Avisos por WhatsApp en camino",
       "body": "Estamos armando el centro de avisos del ERP: desde ahí se decide qué se avisa, por dónde (WhatsApp, correo o en el ERP) y a quién. Primero, avisos al equipo (algo que no sincronizó, agotados, una recepción para aprobar, el resumen de la mañana); a clientes, solo con su permiso. Usa el canal oficial de WhatsApp para empresas: para conectarlo necesitamos un número y la cuenta comercial de Meta de Walden (está en los pedidos, para el 7/10)."
+    },
+    {
+      "date": "2026-09-29",
+      "kind": "avance",
+      "title": "Los avisos por WhatsApp, listos para conectar",
+      "body": "En el ERP ya está Mensajes: ahí se decide qué se avisa, a quién y por dónde (WhatsApp, correo o el mismo ERP), con las plantillas listas para que Meta las apruebe y el registro de permisos de los clientes. Falta la línea: un chip nuevo solo para esto y la cuenta comercial de Walden en Meta (ver \"Qué necesitamos de ustedes\"). Si está antes del 9/10, los avisos al equipo arrancan con el ERP el 26/10."
     }
   ]
 }

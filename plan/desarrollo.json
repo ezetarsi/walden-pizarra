@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-09-28T21:12:29-03:00",
+  "updatedAt": "2026-09-29T01:44:07-03:00",
   "title": "Timeline de desarrollo",
   "subtitle": "Lo que construimos nosotros, feature por feature y día por día: octubre es el mes de construir todo con datos reales para que el ERP arranque el lunes 26 de octubre, una semana antes de la Cyber.",
   "start": "2026-09-22",
@@ -758,17 +758,20 @@
         {
           "title": "Núcleo de avisos: eventos, reglas, canales, contactos con permiso y plantillas propuestas",
           "date": "2026-09-28",
-          "done": false
+          "done": true,
+          "doneOn": "2026-09-29"
         },
         {
           "title": "Conexión con la API de Meta, webhook firmado y modo simulado para probar sin número",
           "date": "2026-09-29",
-          "done": false
+          "done": true,
+          "doneOn": "2026-09-29"
         },
         {
           "title": "Módulo Mensajes: conversaciones, avisos, plantillas, contactos y conexión",
           "date": "2026-09-30",
-          "done": false
+          "done": true,
+          "doneOn": "2026-09-29"
         },
         {
           "title": "Revisar con Brian y Valentin qué avisos quieren y por dónde",
@@ -2408,6 +2411,23 @@
         "Servidor definitivo (esta semana).",
         "Foto de una etiqueta de Colecta y una de FLEX (Valentin), para confirmar el formato que lee el empaque.",
         "Número de WhatsApp para la API y cuenta comercial de Meta (Walden)."
+      ]
+    },
+    {
+      "date": "2026-09-29",
+      "done": [
+        "WhatsApp y centro de avisos en el ERP (Mensajes): conexión con la API oficial de Meta preparada (webhook firmado, línea simulada para probar), reglas de qué se avisa, a quién y por dónde, plantillas listas para mandar a aprobación, contactos con permiso y \"Mis avisos\" por persona. Los envíos reales están apagados hasta que se conecte la línea.",
+        "Propuesta para Brian actualizada y cronograma nuevo publicado: el ERP toma el stock el lunes 26/10."
+      ],
+      "next": [
+        "Miércoles 30: recorrer ERP, WMS, facturación y mensajes con Brian y Valentin; app de Mercado Libre en la videollamada.",
+        "Esta semana: accesos y datos (vencen el viernes 2/10)."
+      ],
+      "blockers": [
+        "App de Mercado Libre (30/9) y exportación de Ecomm-App (2/10).",
+        "Respuesta de Ecomm-App sobre apagar su envío de stock (2/10).",
+        "Línea de WhatsApp y cuenta comercial de Meta (7/10).",
+        "Casilla de correo del sistema en DonWeb."
       ]
     }
   ],
