@@ -882,7 +882,7 @@
       "sprint": "s1",
       "start": "2026-10-01",
       "end": "2026-10-02",
-      "status": "pendiente",
+      "status": "en_curso",
       "estimateDays": 1.5,
       "dependsOn": [
         "d-dominio",
@@ -895,7 +895,7 @@
         {
           "title": "Endpoint que responde rápido y encola",
           "date": "2026-10-01",
-          "done": false
+          "done": true
         },
         {
           "title": "Procesar avisos y recuperar los perdidos",
@@ -918,7 +918,7 @@
       "sprint": "s1",
       "start": "2026-10-01",
       "end": "2026-10-06",
-      "status": "pendiente",
+      "status": "en_curso",
       "estimateDays": 3,
       "dependsOn": [
         "d-ml-app"
@@ -930,7 +930,7 @@
         {
           "title": "Leer todas las publicaciones y variantes",
           "date": "2026-10-01",
-          "done": false
+          "done": true
         },
         {
           "title": "Medir productos de ML, catálogo, packs y stock en FULL de la cuenta real",
