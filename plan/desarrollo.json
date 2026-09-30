@@ -581,7 +581,7 @@
       "sprint": "s1",
       "start": "2026-09-28",
       "end": "2026-10-01",
-      "status": "pendiente",
+      "status": "en_curso",
       "estimateDays": 1.5,
       "dependsOn": [
         "d-dominio",
@@ -603,12 +603,12 @@
         {
           "title": "Crear la app con Brian",
           "date": "2026-09-30",
-          "done": false
+          "done": true
         },
         {
           "title": "Autorización y tokens que se renuevan solos",
           "date": "2026-09-30",
-          "done": false
+          "done": true
         },
         {
           "title": "Usuarios de prueba",
