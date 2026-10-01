@@ -2108,6 +2108,11 @@
           "done": false
         },
         {
+          "title": "Apagar el envío de stock de Ecomm-App a Tienda Nube, con ensayo y vuelta atrás (un solo sistema escribe el stock)",
+          "date": "2026-11-12",
+          "done": false
+        },
+        {
           "title": "Prueba de punta a punta en la tienda de prueba",
           "date": "2026-11-13",
           "done": false

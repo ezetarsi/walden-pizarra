@@ -619,7 +619,7 @@
     {
       "id": "f1b-tn-stock",
       "title": "Tienda Nube en el stock central",
-      "detail": "El stock y los pedidos de Tienda Nube pasan al stock central: cada venta de la tienda reserva al instante y el ERP le manda el stock, igual que a Mercado Libre. Desde el lunes 16/11 la pueden activar cuando quieran, sin riesgo de vender dos veces lo mismo.",
+      "detail": "El stock y los pedidos de Tienda Nube pasan al stock central: cada venta de la tienda reserva al instante y el ERP le manda el stock, igual que a Mercado Libre. Ese día se apaga el envío de stock de Ecomm-App a Tienda Nube (un solo sistema escribe el stock), con el mismo ensayo y la misma vuelta atrás que en Mercado Libre. Desde el lunes 16/11 la pueden activar cuando quieran, sin riesgo de vender dos veces lo mismo.",
       "phase": "fase-1b",
       "lane": "tn",
       "start": "2026-11-09",
