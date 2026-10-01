@@ -114,8 +114,9 @@ Cambiar la contraseña o deshabilitar un usuario cierra sus sesiones y corta sus
 
 La sección **Plan** (`/plan`) tiene dos timelines:
 
-- **Implementación** — la puesta en marcha en Walden (arranque el lunes 9/11/2026): cuenta regresiva, lo que
-  necesitamos de Brian y Valentin, timeline por semana, fases, decisiones, riesgos y bitácora.
+- **Implementación** — la puesta en marcha en Walden (arranque el lunes 26/10/2026, todo listo en noviembre):
+  cuenta regresiva, lo que necesitamos de Brian y Valentin, timeline por semana, fases, decisiones, riesgos y
+  bitácora.
   Contenido: `plan/plan.json` (formato en `shared/plan.ts`). API: `GET /api/plan`.
 - **Desarrollo** — lo que construimos nosotros (Ezequiel + Claude), día a día, semana a semana y feature a
   feature: semanas (sprints), módulos, features con sus tareas, partes diarios y decisiones técnicas. Cada
