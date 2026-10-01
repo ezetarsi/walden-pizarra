@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updatedAt": "2026-09-29T01:44:07-03:00",
+  "updatedAt": "2026-10-01T19:56:00-03:00",
   "title": "Timeline de desarrollo",
-  "subtitle": "Lo que construimos nosotros, feature por feature y día por día: octubre es el mes de construir todo con datos reales para que el ERP arranque el lunes 26 de octubre, una semana antes de la Cyber.",
+  "subtitle": "Lo que construimos nosotros, feature por feature y día por día: octubre es el mes de construir el núcleo con datos reales para que el ERP arranque el lunes 26 de octubre, una semana antes de la Cyber; en noviembre, entre la Cyber y Black Friday, se suma todo lo demás (facturación, Tienda Nube, mayorista y depósito por ubicaciones).",
   "start": "2026-09-22",
   "target": {
     "label": "Arranque del ERP",
@@ -85,7 +85,7 @@
       "title": "Cimientos, Mercado Libre conectado y datos",
       "start": "2026-09-28",
       "end": "2026-10-04",
-      "goal": "La cuenta de Mercado Libre de Walden conectada (videollamada del 30/9) y leyendo todas las publicaciones, los datos de Ecomm-App y la lista matriz recibidos, el diseño de la sincronización escrito y la mudanza al servidor definitivo. De yapa: facturación y WhatsApp preparados.",
+      "goal": "La cuenta de Mercado Libre de Walden conectada (videollamada del 30/9) y leyendo todas las publicaciones, los datos de Ecomm-App y la lista matriz recibidos, el diseño de la sincronización escrito y la mudanza al servidor definitivo. De yapa: facturación, WhatsApp y Tienda Nube preparados.",
       "demo": "Miércoles 30/9: recorrida del ERP, el WMS y la facturación con Brian y Valentin, y la app de Mercado Libre creada en vivo. Viernes 2/10: primera lectura de todas las publicaciones."
     },
     {
@@ -104,7 +104,7 @@
       "start": "2026-10-12",
       "end": "2026-10-18",
       "goal": "Publicaciones vinculadas sin crear ninguna, pedidos y cancelaciones FLEX, stock hacia Mercado Libre (en pruebas), envíos a FULL, recepción y depósito con el celular, tablero, alertas, avisos y respaldo cada hora. El lunes 12 es feriado. FLEX, alertas y tablero se cierran el lunes 19 y el martes 20.",
-      "demo": "Viernes 16/10: segunda demo, con el núcleo con datos reales (vinculación, pedidos, stock hacia Mercado Libre en pruebas y FULL) y la recepción de un remito real con el celular. Si falta algo del núcleo, avisamos ese día que vamos al plan B."
+      "demo": "Viernes 16/10: segunda demo, con el núcleo con datos reales (vinculación, pedidos, stock hacia Mercado Libre en pruebas y FULL) y la recepción de un remito real con el celular. Si falta algo del núcleo, avisamos ese día que vamos al plan B. Si llegaron los accesos, también Tienda Nube vinculada (solo lectura)."
     },
     {
       "id": "s4",
@@ -136,47 +136,38 @@
     {
       "id": "s7",
       "n": 7,
-      "title": "Afianzar el arranque",
+      "title": "Completar el ERP: rentabilidad, Tienda Nube y facturación lista",
       "start": "2026-11-09",
-      "end": "2026-11-22",
-      "goal": "Afianzar con lo aprendido en la Cyber, corregir rápido y sumar la rentabilidad al tablero. Tienda Nube si ya está activa. Si el arranque pasó al plan B (9/11), estas son las semanas de rodaje: Tienda Nube y la facturación pasan a enero.",
-      "demo": "Viernes 20/11: rentabilidad por artículo, proveedor y canal."
+      "end": "2026-11-15",
+      "goal": "Con lo aprendido en la Cyber: rentabilidad por artículo, proveedor y canal; costos y precios por Excel (10 y 11/11); el stock y los pedidos de Tienda Nube en el stock central; la facturación lista con el CUIT de la SRL (certificado y pruebas con pedidos reales). Arrancan devoluciones, el catálogo mayorista y el depósito por ubicaciones (hasta el 20/11). Con el plan B (arranque el 9/11), esta es la semana de rodaje y todo lo demás se corre una semana.",
+      "demo": "Viernes 13/11: rentabilidad por artículo, proveedor y canal, Tienda Nube en el stock central y la facturación probada con pedidos reales."
     },
     {
       "id": "s8",
-      "n": 9,
-      "title": "Temporada alta: guardia y desarrollo en paralelo",
-      "start": "2026-11-23",
-      "end": "2027-01-10",
-      "goal": "En producción solo correcciones. En paralelo, en el entorno de pruebas, se prepara lo de enero: facturación con los datos reales, devoluciones, respuestas automáticas, precios y publicación en Tienda Nube.",
-      "demo": "Una factura de prueba autorizada por ARCA (homologación)."
+      "n": 8,
+      "title": "Facturación en vivo, mayorista y depósito por ubicaciones",
+      "start": "2026-11-16",
+      "end": "2026-11-22",
+      "goal": "Lunes 16/11: primera factura desde el ERP y Ecomm-App deja de facturar. Del 16 al 20/11, respuestas automáticas, precios desde el ERP y publicaciones nuevas de Mercado Libre a Tienda Nube, solas. Se terminan devoluciones, el catálogo mayorista online y las ubicaciones con picking por escáner (20/11); arrancan los pedidos mayoristas directo al ERP y packing, despacho e inventario cíclico (hasta el 25/11).",
+      "demo": "Viernes 20/11: la primera semana facturando, el catálogo mayorista online y el picking por ubicación."
     },
     {
       "id": "s9",
-      "n": 16,
-      "title": "Adiós a Ecomm-App",
-      "start": "2027-01-11",
-      "end": "2027-01-31",
-      "goal": "Poner en marcha facturación, precios, respuestas y publicación en Tienda Nube, y apagar Ecomm-App antes de que venza.",
-      "demo": "La primera factura real emitida desde el ERP."
+      "n": 9,
+      "title": "Mayorista online, depósito por ubicaciones y Black Friday",
+      "start": "2026-11-23",
+      "end": "2026-11-29",
+      "goal": "Hasta el miércoles 25/11: pedidos mayoristas directo al ERP y packing, despacho e inventario cíclico; ese día, mayorista online y depósito por ubicaciones. Desde el jueves 26/11, congelamiento: Black Friday (27 al 29/11) con guardia reforzada, solo correcciones. En paralelo, desde el lunes 23, se apaga Ecomm-App por partes (tarea operativa, no un despliegue).",
+      "demo": "Miércoles 25/11: los primeros pedidos mayoristas reales y el depósito trabajando por ubicaciones."
     },
     {
       "id": "s10",
-      "n": 19,
-      "title": "Mayorista y ubicaciones",
-      "start": "2027-02-01",
-      "end": "2027-02-28",
-      "goal": "Después de las fiestas: el catálogo mayorista online con los pedidos entrando directo al ERP, y arranca el depósito por ubicaciones sobre el WMS en el celular que ya está hecho (el 8 y el 9/2 son feriados de Carnaval).",
-      "demo": "Viernes 26/2: los primeros pedidos mayoristas reales desde el catálogo."
-    },
-    {
-      "id": "s11",
-      "n": 23,
-      "title": "Depósito por ubicaciones",
-      "start": "2027-03-01",
-      "end": "2027-04-04",
-      "goal": "Picking, packing y despacho por ubicación e inventario cíclico, para reemplazar el doble control manual (el 24, 25 y 26/3 no son hábiles).",
-      "demo": "Miércoles 31/3: el depósito trabajando por ubicaciones."
+      "n": 10,
+      "title": "Adiós a Ecomm-App y temporada alta",
+      "start": "2026-11-30",
+      "end": "2027-01-10",
+      "goal": "Lunes 30/11: adiós a Ecomm-App. Hasta el 10/1, congelamiento por las fiestas: guardia de temporada alta con soporte diario, solo correcciones y ninguna entrega nueva (todo quedó listo en noviembre). El 11/1 termina el congelamiento.",
+      "demo": "Lunes 30/11: Ecomm-App dado de baja, con todo andando en el ERP."
     }
   ],
   "features": [
@@ -676,7 +667,7 @@
     {
       "id": "d-facturacion-base",
       "title": "Facturación preparada antes de tiempo",
-      "summary": "Adelantamos la base de la facturación electrónica: el cálculo de Factura A y B y notas de crédito, el PDF con el QR, la conexión real con ARCA (en su ambiente de pruebas) y el módulo Facturación del ERP con comprobantes de ejemplo, facturación masiva, notas de crédito parciales y el Libro IVA para el contador. Tiene un asistente paso a paso para cargar el certificado de ARCA en la videollamada con Brian. Ecomm-App sigue facturando hasta enero: el ERP no emite comprobantes reales hasta enero (o el lunes 16/11, si Walden decide adelantarla).",
+      "summary": "Adelantamos la base de la facturación electrónica: el cálculo de Factura A y B y notas de crédito, el PDF con el QR, la conexión real con ARCA (en su ambiente de pruebas) y el módulo Facturación del ERP con comprobantes de ejemplo, facturación masiva, notas de crédito parciales y el Libro IVA para el contador. Tiene un asistente paso a paso para cargar el certificado de ARCA en la videollamada con Brian. Ecomm-App sigue facturando hasta el lunes 16/11: ese día el ERP emite la primera factura real (d-arca).",
       "tech": "shared/facturacion (cálculo según RG 5616, redondeo que cierra con el total, fechas de concepto 1, QR RG 4892, PDF con IVA contenido de la Ley 27.743). server/arca: CSR y certificado en DATA_DIR con permisos 600, ticket de WSAA guardado y reutilizado, WSFEv1 con emisión idempotente y numeración serializada por serie con la cola de trabajos. Probado contra ARCA homologación real (sin certificado) y contra un ARCA simulado de punta a punta. Referencia normativa con fuentes en erp/docs/arca.md.",
       "module": "facturacion",
       "sprint": "s1",
@@ -840,7 +831,7 @@
     {
       "id": "d-mudanza",
       "title": "Mudanza al servidor definitivo",
-      "summary": "Pasar la pizarra y el ERP del servidor de Azure (temporal) al servidor nuevo, sin perder datos y cambiando solo los registros DNS. Tiene que pasar a más tardar el viernes 9/10; si el servidor no llega, pasamos la temporada en Azure y mudamos desde el 11/1.",
+      "summary": "Pasar la pizarra y el ERP del servidor de Azure (temporal) al servidor nuevo, sin perder datos y cambiando solo los registros DNS. Tiene que pasar a más tardar el viernes 9/10; si el servidor no llega, pasamos la temporada en Azure y mudamos cuando termine el congelamiento.",
       "tech": "Script de instalación para un servidor limpio: Node 24, nginx, certbot, PostgreSQL, servicios systemd, respaldos. Copiar datos, bajar el TTL antes, cambiar los A de erp y pizarra, verificar y apagar lo de Azure. Si se queda en Azure: medir memoria y CPU de la VM (compartida con el Odoo de Sebigus) con la prueba de carga del 21/10.",
       "module": "plataforma",
       "sprint": "s1",
@@ -1156,7 +1147,7 @@
       "id": "d-vinculacion",
       "title": "Vinculación de publicaciones",
       "summary": "Cada publicación de Mercado Libre queda enlazada con su artículo, sin crear ninguna: las que coinciden por SKU se enlazan solas y las dudosas se resuelven con un clic. Las publicaciones nuevas avisan que falta enlazarlas.",
-      "tech": "Match exacto por SELLER_SKU, sugerencias por EAN/título, varias publicaciones por SKU (clásica, premium, catálogo) compartiendo stock, packs con factor de unidades, cola de 'sin vincular' alimentada por el aviso de items nuevos. El enlace se guarda en el ERP (item_id, variación y user_product_id): no se escribe SELLER_SKU en Mercado Libre hasta enero.",
+      "tech": "Match exacto por SELLER_SKU, sugerencias por EAN/título, varias publicaciones por SKU (clásica, premium, catálogo) compartiendo stock, packs con factor de unidades, cola de 'sin vincular' alimentada por el aviso de items nuevos. El enlace se guarda en el ERP (item_id, variación y user_product_id): no se escribe SELLER_SKU en Mercado Libre mientras Ecomm-App siga andando (hasta el 30/11).",
       "module": "ml",
       "sprint": "s2",
       "start": "2026-10-08",
@@ -1331,7 +1322,7 @@
     {
       "id": "d-wms-real",
       "title": "El celular del depósito con datos reales",
-      "summary": "El WMS en el celular conectado a los datos reales: consultar el stock leyendo el código, la lista del día para preparar Colecta y FLEX, y el control al empacar, leyendo la etiqueta de Mercado Libre y el código de cada artículo. Sin ubicaciones todavía: eso va en febrero–marzo. En el rodaje y la Cyber es opcional: el depósito puede seguir preparando como hoy.",
+      "summary": "El WMS en el celular conectado a los datos reales: consultar el stock leyendo el código, la lista del día para preparar Colecta y FLEX, y el control al empacar, leyendo la etiqueta de Mercado Libre y el código de cada artículo. Sin ubicaciones todavía: eso va en noviembre (del 9 al 25/11). En el rodaje y la Cyber es opcional: el depósito puede seguir preparando como hoy.",
       "tech": "Las pantallas de /wms pasan de la capa de datos de ejemplo a la real (misma interfaz). Preparación sin ubicaciones: lista por pedido y pack_id, agrupada por SKU. Empaque: lectura de la etiqueta de Mercado Libre (código del envío) y de cada EAN, con elección de variante si el código se repite. La recepción es la de d-recepcion.",
       "module": "deposito",
       "sprint": "s3",
@@ -2005,8 +1996,8 @@
       "summary": "Con las comisiones y los costos de envío de cada venta: qué deja cada artículo, proveedor y canal, con avisos de baja rentabilidad.",
       "module": "tablero",
       "sprint": "s7",
-      "start": "2026-11-10",
-      "end": "2026-11-20",
+      "start": "2026-11-09",
+      "end": "2026-11-13",
       "status": "pendiente",
       "estimateDays": 3,
       "dependsOn": [
@@ -2019,41 +2010,45 @@
       "tasks": [
         {
           "title": "Comisiones y costos de envío por venta",
-          "date": "2026-11-11",
+          "date": "2026-11-09",
           "done": false
         },
         {
           "title": "Rentabilidad por artículo, proveedor y canal",
-          "date": "2026-11-16",
+          "date": "2026-11-11",
           "done": false
         },
         {
           "title": "Avisos de baja rentabilidad",
-          "date": "2026-11-19",
+          "date": "2026-11-12",
+          "done": false
+        },
+        {
+          "title": "Demo con Brian y Valentin (viernes 13/11)",
+          "date": "2026-11-13",
           "done": false
         }
       ]
     },
     {
       "id": "d-tn",
-      "title": "Tienda Nube",
-      "summary": "Si la tienda ya está activa: enlazar sus productos sin duplicar y sumar su stock y sus pedidos al stock central.",
+      "title": "Tienda Nube conectada y vinculada (solo lectura)",
+      "summary": "Apenas lleguen los accesos, el ERP (que ya está preparado) se conecta a la tienda en solo lectura: lee productos, variantes y órdenes y enlaza cada producto y variante con su artículo, sin crear ni duplicar nada. Objetivo: vinculada el viernes 16/10. El stock y los pedidos pasan al stock central del 9 al 13/11 (d-tn-stock).",
       "module": "tn",
-      "sprint": "s7",
+      "sprint": "s1",
       "start": "2026-10-01",
-      "end": "2026-11-20",
+      "end": "2026-10-16",
       "status": "en_curso",
-      "estimateDays": 4,
+      "estimateDays": 2.5,
       "dependsOn": [
-        "d-stock",
-        "d-vinculacion"
+        "d-dominio",
+        "d-base"
       ],
       "needs": [
-        "Tienda activa y la app instalada",
-        "Fecha de activación de Tienda Nube (entre el 9 y el 20/11 o después del 11/1)"
+        "Acceso a Tienda Nube: cuenta de socio, la app instalada en la tienda de Walden y una tienda de prueba (a más tardar el 9/10)"
       ],
       "impl": [
-        "f1b-tn-vincular"
+        "f1-tn-vincular"
       ],
       "tasks": [
         {
@@ -2062,26 +2057,71 @@
           "done": false
         },
         {
+          "title": "Leer productos, variantes y órdenes (solo lectura)",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
           "title": "Vincular productos y variantes",
           "date": "2026-10-09",
           "done": false
         },
         {
-          "title": "Stock y pedidos al stock central",
-          "date": "2026-11-19",
+          "title": "Tienda Nube vinculada, revisada en la demo del viernes 16/10",
+          "date": "2026-10-16",
           "done": false
         }
       ],
-      "tech": "App de socio creada desde el portal de socios e instalada en la tienda de Walden; webhooks verificados con HMAC-SHA256 (x-linkedstore-hmac-sha256); mismo libro de stock y reservas que Mercado Libre."
+      "tech": "App de socio creada desde el portal de socios e instalada en la tienda de Walden; webhooks verificados con HMAC-SHA256 (x-linkedstore-hmac-sha256); mismo libro de stock y reservas que Mercado Libre. Solo lectura hasta el 9/11: no escribe stock ni precios. La vinculación por SKU usa el maestro de artículos (d-importador) y las mismas reglas que Mercado Libre (d-vinculacion); lo dudoso va al mismo reporte de sin vincular."
+    },
+    {
+      "id": "d-tn-stock",
+      "title": "Tienda Nube en el stock central",
+      "summary": "El stock y los pedidos de Tienda Nube pasan al stock central: cada venta de la tienda reserva al instante y el ERP le manda el stock, igual que a Mercado Libre. Desde el lunes 16/11 la tienda se puede activar sin riesgo de vender dos veces lo mismo.",
+      "tech": "Webhooks de órdenes al mismo libro de stock y reservas que Mercado Libre; el envío de stock por variante usa la misma cola (prioridad a lo que se está vendiendo y tope por segundo) y queda registrado igual.",
+      "module": "tn",
+      "sprint": "s7",
+      "start": "2026-11-09",
+      "end": "2026-11-13",
+      "status": "pendiente",
+      "estimateDays": 2,
+      "dependsOn": [
+        "d-tn",
+        "d-stock",
+        "d-pedidos"
+      ],
+      "needs": [
+        "Cuándo activan la tienda (desde el 16/11)"
+      ],
+      "impl": [
+        "f1b-tn-stock"
+      ],
+      "tasks": [
+        {
+          "title": "Pedidos de Tienda Nube al stock central (reservan al instante)",
+          "date": "2026-11-09",
+          "done": false
+        },
+        {
+          "title": "Stock hacia Tienda Nube desde el ERP, con la misma cola que Mercado Libre",
+          "date": "2026-11-11",
+          "done": false
+        },
+        {
+          "title": "Prueba de punta a punta en la tienda de prueba",
+          "date": "2026-11-13",
+          "done": false
+        }
+      ]
     },
     {
       "id": "d-devoluciones",
       "title": "Devoluciones y notas de crédito de proveedores",
       "summary": "Seguimiento de devoluciones desde antes de que lleguen, control al recibir, vuelta al stock o al proveedor, y recordatorios a los proveedores que no hicieron la nota de crédito.",
       "module": "deposito",
-      "sprint": "s8",
-      "start": "2026-11-30",
-      "end": "2026-12-11",
+      "sprint": "s7",
+      "start": "2026-11-09",
+      "end": "2026-11-20",
       "status": "pendiente",
       "estimateDays": 5,
       "dependsOn": [
@@ -2091,53 +2131,89 @@
       "impl": [
         "f2-devoluciones"
       ],
-      "tasks": []
+      "tasks": [
+        {
+          "title": "Devoluciones de Mercado Libre y FLEX registradas desde antes de que lleguen",
+          "date": "2026-11-10",
+          "done": false
+        },
+        {
+          "title": "Control al recibir: vuelta al stock o al proveedor",
+          "date": "2026-11-12",
+          "done": false
+        },
+        {
+          "title": "Seguimiento de notas de crédito y recordatorios a proveedores",
+          "date": "2026-11-17",
+          "done": false
+        },
+        {
+          "title": "Prueba con devoluciones reales",
+          "date": "2026-11-19",
+          "done": false
+        }
+      ]
     },
     {
       "id": "d-arca",
       "title": "Facturación con ARCA",
-      "summary": "Facturas A y B y notas de crédito desde el ERP, directo con ARCA, con el CUIT de la SRL y un punto de venta propio. La base ya está hecha (28/9, ver \"Facturación preparada antes de tiempo\"): acá queda conectarla con los datos reales de Walden, probar en homologación con pedidos reales, subir la factura a Mercado Libre y ponerla en marcha el 22/1. Si Walden decide adelantarla (aviso hasta el 30/10), se prende el lunes 16/11 y este trabajo pasa a la semana del 9/11.",
+      "summary": "Facturas A y B y notas de crédito desde el ERP, directo con ARCA, con el CUIT de la SRL y un punto de venta propio. La base ya está hecha (28/9, ver \"Facturación preparada antes de tiempo\"): acá queda el certificado de la SRL, conectarla con los datos reales de Walden, probar en homologación con pedidos reales y subir la factura a Mercado Libre (semana del 9/11), y ponerla en marcha el lunes 16/11: ese día Ecomm-App deja de facturar. Con el plan B, todo se corre una semana.",
       "tech": "WSAA (certificado por CUIT+servicio, ticket de 12 h reutilizado), WSFEv1 FECAESolicitar con CondicionIVAReceptorId (RG 5616), FECompUltimoAutorizado antes de reintentar para no duplicar, notas de crédito asociadas, PDF con QR, subida a /packs/{id}/fiscal_documents.",
       "module": "facturacion",
-      "sprint": "s8",
-      "start": "2026-11-30",
-      "end": "2026-12-18",
+      "sprint": "s7",
+      "start": "2026-11-09",
+      "end": "2026-11-20",
       "status": "pendiente",
       "estimateDays": 6,
       "needs": [
-        "Certificado y punto de venta en ARCA (Brian)",
-        "Fecha y datos de la SRL",
-        "Confirmar si el Odoo 19 de Sebigus es Enterprise"
+        "Certificado y punto de venta de la SRL en ARCA (Brian, semana del 9/11)",
+        "CUIT de la SRL antes del 9/11 (si no llega, definir con qué CUIT se arranca)",
+        "Ecomm-App: apagar solo su facturación desde el 16/11",
+        "Confirmar si el Odoo 19 de Sebigus es Enterprise (antes del 30/10)"
       ],
       "impl": [
         "f2-facturacion"
       ],
       "tasks": [
         {
-          "title": "Certificado y punto de venta de Walden (videollamada con Brian, con el asistente del ERP)",
-          "date": "2026-12-01",
-          "done": false
-        },
-        {
-          "title": "Pruebas en homologación con pedidos reales",
-          "date": "2026-12-09",
-          "done": false
-        },
-        {
-          "title": "Subida de la factura a Mercado Libre",
-          "date": "2026-12-10",
+          "title": "Certificado y punto de venta de la SRL (videollamada con Brian, con el asistente del ERP)",
+          "date": "2026-11-09",
           "done": false
         },
         {
           "title": "Clase A de la SRL: revisar si ARCA la habilita común o con leyenda (F.856)",
-          "date": "2026-12-15",
+          "date": "2026-11-10",
           "done": false
         },
         {
-          "title": "Pruebas en homologación",
-          "date": "2026-12-18",
+          "title": "Pruebas en homologación con pedidos reales",
+          "date": "2026-11-11",
+          "done": false
+        },
+        {
+          "title": "Subida de la factura a Mercado Libre",
+          "date": "2026-11-12",
+          "done": false
+        },
+        {
+          "title": "Paso a producción y corte con Ecomm-App (que deja de facturar el 16/11)",
+          "date": "2026-11-13",
+          "done": false
+        },
+        {
+          "title": "Primera factura real desde el ERP (lunes 16/11)",
+          "date": "2026-11-16",
+          "done": false
+        },
+        {
+          "title": "Primera semana facturando: control diario contra ARCA y Mercado Libre",
+          "date": "2026-11-20",
           "done": false
         }
+      ],
+      "dependsOn": [
+        "d-facturacion-base",
+        "d-pedidos"
       ]
     },
     {
@@ -2146,8 +2222,8 @@
       "summary": "Las respuestas automáticas por rango horario que hoy da Ecomm-App, para poder apagarlo.",
       "module": "ml",
       "sprint": "s8",
-      "start": "2026-12-14",
-      "end": "2026-12-18",
+      "start": "2026-11-16",
+      "end": "2026-11-20",
       "status": "pendiente",
       "estimateDays": 3,
       "dependsOn": [
@@ -2156,7 +2232,23 @@
       "impl": [
         "f2-respuestas"
       ],
-      "tasks": []
+      "tasks": [
+        {
+          "title": "Reglas por rango horario y textos (los mismos de Ecomm-App)",
+          "date": "2026-11-16",
+          "done": false
+        },
+        {
+          "title": "Responder fuera de horario desde el ERP (en pruebas)",
+          "date": "2026-11-18",
+          "done": false
+        },
+        {
+          "title": "En marcha: Ecomm-App deja de responder",
+          "date": "2026-11-20",
+          "done": false
+        }
+      ]
     },
     {
       "id": "d-precios",
@@ -2164,8 +2256,8 @@
       "summary": "Los precios salen del ERP (por canal, con reglas sobre el costo), igual que el stock.",
       "module": "articulos",
       "sprint": "s8",
-      "start": "2026-12-14",
-      "end": "2026-12-23",
+      "start": "2026-11-16",
+      "end": "2026-11-20",
       "status": "pendiente",
       "estimateDays": 4,
       "dependsOn": [
@@ -2175,7 +2267,23 @@
       "impl": [
         "f2-precios"
       ],
-      "tasks": []
+      "tasks": [
+        {
+          "title": "Reglas de precio por canal sobre el costo",
+          "date": "2026-11-16",
+          "done": false
+        },
+        {
+          "title": "Envío de precios a Mercado Libre y Tienda Nube, con vista previa",
+          "date": "2026-11-18",
+          "done": false
+        },
+        {
+          "title": "En marcha: Ecomm-App deja de actualizar precios",
+          "date": "2026-11-20",
+          "done": false
+        }
+      ]
     },
     {
       "id": "d-propagar",
@@ -2183,29 +2291,46 @@
       "summary": "Cada publicación nueva o modificada en Mercado Libre se crea o actualiza sola en Tienda Nube, sin pasos de migración ni aprobaciones.",
       "module": "tn",
       "sprint": "s8",
-      "start": "2026-12-28",
-      "end": "2027-01-08",
+      "start": "2026-11-16",
+      "end": "2026-11-20",
       "status": "pendiente",
       "estimateDays": 5,
       "dependsOn": [
         "d-tn",
+        "d-tn-stock",
         "d-vinculacion"
       ],
       "impl": [
         "f2-propagar"
       ],
-      "tasks": []
+      "tasks": [
+        {
+          "title": "Crear en Tienda Nube las publicaciones nuevas de Mercado Libre",
+          "date": "2026-11-17",
+          "done": false
+        },
+        {
+          "title": "Actualizar las modificadas y reglas para lo que no se publica",
+          "date": "2026-11-19",
+          "done": false
+        },
+        {
+          "title": "En marcha: Ecomm-App deja de migrar",
+          "date": "2026-11-20",
+          "done": false
+        }
+      ]
     },
     {
       "id": "d-salida-ecomm",
-      "title": "Puesta en marcha y apagado de Ecomm-App",
-      "summary": "Encender facturación, precios, respuestas y publicación en Tienda Nube en producción, y dar de baja Ecomm-App antes de que venza.",
+      "title": "Apagado de Ecomm-App",
+      "summary": "Con la facturación (desde el 16/11) y las respuestas, los precios y la publicación en Tienda Nube (desde el 20/11) andando en el ERP, se apaga Ecomm-App por partes del 23 al 30/11 y se da de baja el lunes 30/11. Es una tarea operativa, no un despliegue: no choca con el congelamiento.",
       "module": "puesta",
       "sprint": "s9",
-      "start": "2027-01-11",
-      "end": "2027-01-29",
+      "start": "2026-11-23",
+      "end": "2026-11-30",
       "status": "pendiente",
-      "estimateDays": 5,
+      "estimateDays": 2,
       "dependsOn": [
         "d-arca",
         "d-precios",
@@ -2213,22 +2338,35 @@
         "d-propagar"
       ],
       "impl": [
-        "f2-facturacion",
-        "f2-precios",
-        "f2-propagar",
-        "f2-respuestas",
         "f2-apagado"
       ],
-      "tasks": []
+      "tasks": [
+        {
+          "title": "Revisar que Ecomm-App ya no haga nada y desconectarlo de Mercado Libre y Tienda Nube",
+          "date": "2026-11-23",
+          "done": false
+        },
+        {
+          "title": "Guardar comprobantes y ventas de Ecomm-App antes de la baja",
+          "date": "2026-11-24",
+          "done": false
+        },
+        {
+          "title": "Baja de Ecomm-App: adiós (lunes 30/11)",
+          "date": "2026-11-30",
+          "done": false
+        }
+      ],
+      "tech": "Sin deploys: se revisa que Ecomm-App ya no escriba nada (stock, facturas, respuestas, precios, Tienda Nube), se lo desconecta de Mercado Libre y Tienda Nube y se exporta lo que haga falta guardar (comprobantes y ventas)."
     },
     {
       "id": "d-mayorista-catalogo",
       "title": "Catálogo mayorista online",
-      "summary": "Después de las fiestas: web mayorista con stock en vivo y los productos vinculados a Mercado Libre y Tienda Nube; Walden elige qué se muestra. Lista por proveedor y marca, mínimos, descuentos por volumen y cuenta corriente.",
+      "summary": "Web mayorista con stock en vivo y los productos vinculados a Mercado Libre y Tienda Nube; Walden elige qué se muestra. Lista por proveedor y marca, mínimos, descuentos por volumen y cuenta corriente.",
       "module": "mayorista",
-      "sprint": "s10",
-      "start": "2027-02-01",
-      "end": "2027-02-12",
+      "sprint": "s7",
+      "start": "2026-11-09",
+      "end": "2026-11-20",
       "status": "pendiente",
       "estimateDays": 6,
       "dependsOn": [
@@ -2236,73 +2374,221 @@
         "d-vinculacion"
       ],
       "needs": [
-        "Reglas de mínimos, descuentos y cuenta corriente (Walden)"
+        "Reglas de mínimos, descuentos y cuenta corriente (Walden, 6/11)"
       ],
       "impl": [
         "f3-catalogo"
       ],
-      "tasks": []
+      "tasks": [
+        {
+          "title": "Clientes, listas de precios, escalas y mínimos en el ERP",
+          "date": "2026-11-10",
+          "done": false
+        },
+        {
+          "title": "Catálogo web con stock en vivo, por proveedor y marca",
+          "date": "2026-11-13",
+          "done": false
+        },
+        {
+          "title": "Carrito con mínimos y descuentos por volumen; cuenta corriente de solo lectura",
+          "date": "2026-11-18",
+          "done": false
+        },
+        {
+          "title": "Catálogo online para los clientes de prueba",
+          "date": "2026-11-20",
+          "done": false
+        }
+      ],
+      "tech": "Diseño en erp/docs/mayorista-arquitectura.md (ADR a aprobar): el catálogo es un segundo servicio que lee la misma base por vistas y se actualiza en vivo con el canal de eventos. El ADR estima unos 15 días de trabajo hasta el piloto (contra los 11 de catálogo y pedidos acá): entra con agentes en paralelo del 9 al 25/11 y, si algo se atrasa, es lo primero que sale el 30/11."
     },
     {
       "id": "d-mayorista-pedidos",
       "title": "Pedidos mayoristas directo al ERP",
       "summary": "Del carrito al ERP: el pedido reserva stock, se prepara con el celular como los de Mercado Libre y se factura; el cliente ve en qué estado está y, si quiere, recibe los avisos por WhatsApp.",
       "module": "mayorista",
-      "sprint": "s10",
-      "start": "2027-02-15",
-      "end": "2027-02-26",
+      "sprint": "s8",
+      "start": "2026-11-16",
+      "end": "2026-11-25",
       "status": "pendiente",
       "estimateDays": 5,
       "dependsOn": [
-        "d-mayorista-catalogo",
         "d-pedidos",
-        "d-salida-ecomm"
+        "d-facturacion-base"
       ],
       "needs": [],
       "impl": [
         "f3-pedidos"
       ],
-      "tasks": []
+      "tasks": [
+        {
+          "title": "Confirmar y cancelar pedidos desde el catálogo (reservan stock en el ERP)",
+          "date": "2026-11-17",
+          "done": false
+        },
+        {
+          "title": "Preparar mayoristas en el celular, como los de Mercado Libre",
+          "date": "2026-11-19",
+          "done": false
+        },
+        {
+          "title": "Facturación del pedido y avisos al cliente",
+          "date": "2026-11-23",
+          "done": false
+        },
+        {
+          "title": "Primeros pedidos reales de los clientes de prueba (miércoles 25/11)",
+          "date": "2026-11-25",
+          "done": false
+        }
+      ],
+      "tech": "Se construye en paralelo con d-mayorista-catalogo (comparten listas, escalas y mínimos): la puerta interna del ERP para confirmar y cancelar no necesita el catálogo terminado, y la prueba de punta a punta se hace con el catálogo online (20/11). Factura con el mismo emisor que d-arca, en producción desde el 16/11. Ya no espera al apagado de Ecomm-App."
     },
     {
       "id": "d-ubicaciones",
       "title": "Depósito por ubicaciones",
       "summary": "Cada producto con su ubicación en el depósito real y la preparación con el recorrido ordenado. Aprovecha el WMS en el celular, que ya tiene ubicaciones, recorridos, traslados y conteos (hoy con datos de ejemplo).",
       "module": "deposito",
-      "sprint": "s10",
-      "start": "2027-02-15",
-      "end": "2027-03-05",
+      "sprint": "s7",
+      "start": "2026-11-09",
+      "end": "2026-11-20",
       "status": "pendiente",
       "estimateDays": 5,
       "dependsOn": [
         "d-wms-real"
       ],
       "needs": [
-        "Depósito ordenado y rotulado por ubicaciones (Walden)"
+        "Depósito ordenado y rotulado por ubicaciones (Walden, del 9 al 13/11)"
       ],
       "impl": [
         "f4-ubicaciones"
       ],
-      "tasks": []
+      "tasks": [
+        {
+          "title": "Recorrida del depósito con Valentin y mapa de ubicaciones",
+          "date": "2026-11-09",
+          "done": false
+        },
+        {
+          "title": "Etiquetas de ubicación impresas desde el ERP",
+          "date": "2026-11-10",
+          "done": false
+        },
+        {
+          "title": "Ubicaciones reales cargadas a medida que se rotula",
+          "date": "2026-11-13",
+          "done": false
+        },
+        {
+          "title": "Picking con escáner y recorrido ordenado, con pedidos reales",
+          "date": "2026-11-18",
+          "done": false
+        },
+        {
+          "title": "Ajustes con el equipo del depósito",
+          "date": "2026-11-20",
+          "done": false
+        }
+      ]
     },
     {
       "id": "d-inventario",
       "title": "Packing, despacho e inventario cíclico",
       "summary": "Control de packing y despacho por ubicación e inventario cíclico, para que el stock del sistema y el real no se separen nunca y se pueda reemplazar el doble control manual.",
       "module": "deposito",
-      "sprint": "s11",
-      "start": "2027-03-08",
-      "end": "2027-03-31",
+      "sprint": "s8",
+      "start": "2026-11-16",
+      "end": "2026-11-25",
       "status": "pendiente",
       "estimateDays": 5,
       "dependsOn": [
-        "d-ubicaciones"
+        "d-wms-real"
       ],
       "needs": [],
       "impl": [
         "f4-inventario"
       ],
-      "tasks": []
+      "tasks": [
+        {
+          "title": "Control de packing por ubicación",
+          "date": "2026-11-17",
+          "done": false
+        },
+        {
+          "title": "Despacho: control de lo que sale (Colecta, FLEX y FULL)",
+          "date": "2026-11-19",
+          "done": false
+        },
+        {
+          "title": "Inventario cíclico: conteos programados y ajustes con historial",
+          "date": "2026-11-23",
+          "done": false
+        },
+        {
+          "title": "Depósito trabajando por ubicaciones (miércoles 25/11)",
+          "date": "2026-11-25",
+          "done": false
+        }
+      ],
+      "tech": "En paralelo con d-ubicaciones (desde el 16/11): usa el modelo de ubicaciones que el WMS ya tiene y se prueba con las ubicaciones reales a medida que se cargan."
+    },
+    {
+      "id": "d-guardia-bf",
+      "title": "Guardia reforzada en Black Friday",
+      "summary": "Desde el lunes 23/11, guardia de temporada alta; desde el jueves 26, congelamiento. Black Friday (27 al 29/11) con guardia reforzada, como en la Cyber: solo correcciones y el envío de stock seguido en vivo.",
+      "tech": "El mismo tablero de guardia y los mismos umbrales de la Cyber (d-guardia-cyber), ahora también con la cola de Tienda Nube, los comprobantes pendientes de ARCA y los pedidos mayoristas. Sin deploys salvo correcciones con vuelta atrás. Turnos escritos del 26 al 29/11.",
+      "module": "puesta",
+      "sprint": "s9",
+      "start": "2026-11-23",
+      "end": "2026-11-29",
+      "status": "pendiente",
+      "estimateDays": 2,
+      "dependsOn": [
+        "d-guardia-cyber"
+      ],
+      "needs": [],
+      "impl": [
+        "f2-guardia"
+      ],
+      "tasks": [
+        {
+          "title": "Lista de control para Black Friday: stock, facturación, Tienda Nube y mayorista",
+          "date": "2026-11-24",
+          "done": false
+        },
+        {
+          "title": "Monitoreo en vivo durante Black Friday (27 al 29/11)",
+          "date": "2026-11-27",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-temporada",
+      "title": "Guardia de temporada alta",
+      "summary": "Hasta el 10/1, soporte diario y solo correcciones, sin entregas nuevas: todo quedó listo en noviembre. El 11/1 termina el congelamiento.",
+      "tech": "Deploys solo de correcciones, con vuelta atrás. El mismo tablero de guardia y los avisos graves al celular de quien esté de guardia.",
+      "module": "puesta",
+      "sprint": "s10",
+      "start": "2026-11-30",
+      "end": "2027-01-10",
+      "status": "pendiente",
+      "estimateDays": 4,
+      "dependsOn": [
+        "d-guardia-bf"
+      ],
+      "needs": [],
+      "impl": [
+        "f2-guardia"
+      ],
+      "tasks": [
+        {
+          "title": "Repaso de Black Friday y del adiós a Ecomm-App con Brian y Valentin",
+          "date": "2026-12-04",
+          "done": false
+        }
+      ]
     }
   ],
   "days": [
@@ -2466,13 +2752,13 @@
       "date": "2026-09-28",
       "state": "propuesta",
       "title": "Si Ecomm-App no deja apagar el stock: el ERP arranca en solo lectura",
-      "detail": "El 26/10 el ERP maneja artículos, recepción, pedidos, tablero y alertas de diferencias, pero no escribe stock en Mercado Libre; la escritura pasa a enero, junto con el apagado de Ecomm-App (25 al 29/1). Mientras tanto, lo que entra por recepción también hay que pasarlo a Ecomm-App, en un solo paso a definir con Walden. El envío de stock se construye igual, con el modo solo lectura encendido."
+      "detail": "El 26/10 el ERP maneja artículos, recepción, pedidos, tablero y alertas de diferencias, pero no escribe stock en Mercado Libre; la escritura pasa al apagado de Ecomm-App (23 al 30/11; fecha actualizada el 1/10). Mientras tanto, lo que entra por recepción también hay que pasarlo a Ecomm-App, en un solo paso a definir con Walden. El envío de stock se construye igual, con el modo solo lectura encendido."
     },
     {
       "date": "2026-10-30",
       "state": "propuesta",
       "title": "Facturación: ARCA directo desde el ERP o a través de Odoo 19",
-      "detail": "Se decide a más tardar el 30/10 si Walden adelanta la facturación; si no, al empezar la temporada. La base ya está hecha con ARCA directo y un emisor intercambiable (d-facturacion-base). Se decide al empezar la temporada según la licencia del Odoo de Sebigus (Enterprise con facturación electrónica argentina o módulos de ADHOC para la versión 19): Odoo recibiría las ventas del ERP, facturaría y llevaría la contabilidad."
+      "detail": "Se decide a más tardar el viernes 30/10, porque la facturación se prende el lunes 16/11 (certificado y pruebas la semana del 9/11). La base ya está hecha con ARCA directo y un emisor intercambiable (d-facturacion-base): si para el 30/10 no está claro lo de Odoo, arrancamos con ARCA directo, que ya está probado. La alternativa depende de la licencia del Odoo de Sebigus (Enterprise con facturación electrónica argentina o módulos de ADHOC para la versión 19): Odoo recibiría las ventas del ERP, facturaría y llevaría la contabilidad."
     },
     {
       "date": "2026-09-26",
@@ -2484,7 +2770,7 @@
       "date": "2026-09-27",
       "state": "tomada",
       "title": "Azure es temporal: todo se instala con scripts",
-      "detail": "Walden tiene su propio servidor: Brian lo aprueba (2/10) y Ezequiel lo contrata y lo instala; la mudanza, a más tardar el 9/10 (si no, desde el 11/1). Todo lo que se instala (pizarra, ERP, nginx, certificados, base de datos, respaldos) queda en scripts, para que la mudanza sea correr el instalador, copiar los datos y cambiar los registros DNS de DonWeb."
+      "detail": "Walden tiene su propio servidor: Brian lo aprueba (2/10) y Ezequiel lo contrata y lo instala; la mudanza, a más tardar el 9/10 (si no, al terminar el congelamiento). Todo lo que se instala (pizarra, ERP, nginx, certificados, base de datos, respaldos) queda en scripts, para que la mudanza sea correr el instalador, copiar los datos y cambiar los registros DNS de DonWeb."
     },
     {
       "date": "2026-09-27",
@@ -2501,14 +2787,14 @@
     {
       "date": "2026-09-28",
       "state": "tomada",
-      "title": "La facturación se prepara ahora y se prende en enero",
-      "detail": "Ezequiel pidió dejarla preparada. El ERP ya sabe facturar con ARCA en el ambiente de pruebas (sin validez fiscal) y muestra comprobantes de ejemplo. Ecomm-App sigue facturando: por defecto el ERP emite comprobantes reales recién en enero (primera factura el 22/1). Si Walden prefiere adelantarla, se puede prender el lunes 16/11 (aviso hasta el 30/10; certificado y pruebas con pedidos reales del 9 al 13/11), nunca durante la Cyber ni el congelamiento."
+      "title": "La facturación se prepara ahora y se prende en enero (reemplazada el 1/10)",
+      "detail": "Reemplazada por «Todo listo en noviembre»: la primera factura real sale el lunes 16/11 (certificado con el CUIT de la SRL y pruebas con pedidos reales del 9 al 13/11) y ese día Ecomm-App deja de facturar. La idea original: Ezequiel pidió dejarla preparada; el ERP ya factura con ARCA en el ambiente de pruebas (sin validez fiscal) y muestra comprobantes de ejemplo; por defecto emitía comprobantes reales recién en enero (primera factura el 22/1), o el 16/11 si Walden avisaba antes del 30/10, nunca durante la Cyber ni el congelamiento."
     },
     {
       "date": "2026-09-28",
       "state": "tomada",
       "title": "Adelantamos el arranque al lunes 26 de octubre",
-      "detail": "Lo decidió Ezequiel: la idea es que el ERP esté andando el 1/11. Como el 1/11 es domingo y el 2 empieza CyberMonday, el ERP toma el stock de Mercado Libre el lunes 26/10 y llega a la Cyber con una semana de rodaje y guardia reforzada; octubre es para construir todo con datos reales. Semanas: S1 accesos y datos (hasta el 4/10); S2 catálogo real, stock central y recepción (demo 9/10); S3 el núcleo con datos reales (el lunes 12 es feriado; comparador en silencio desde el 15; demo 16/10, control de mitad de camino); S4 marcha blanca, ensayo con 20 a 30 artículos (o prueba en seco), prueba de carga, capacitación, decisión el viernes 23 y corte el domingo 25; S5 rodaje y control antes de la Cyber (viernes 30: seguimos o volvemos); S6 Cyber con guardia reforzada, solo correcciones. Camino crítico: app de Mercado Libre (30/9) → lector y diagnóstico (6/10) → catálogo importado (8/10) → vinculación (13/10) → pedidos y envío de stock (16/10) → marcha blanca. Si el 5/10 falta la app o la exportación, ese día se revisa el 26/10. Plan B: 9/11; último antes de Black Friday, 16/11; si no, 11/1. Mayorista (febrero) y ubicaciones (febrero a marzo) quedan para después de las fiestas."
+      "detail": "Lo decidió Ezequiel: la idea es que el ERP esté andando el 1/11. Como el 1/11 es domingo y el 2 empieza CyberMonday, el ERP toma el stock de Mercado Libre el lunes 26/10 y llega a la Cyber con una semana de rodaje y guardia reforzada; octubre es para construir todo con datos reales. Semanas: S1 accesos y datos (hasta el 4/10); S2 catálogo real, stock central y recepción (demo 9/10); S3 el núcleo con datos reales (el lunes 12 es feriado; comparador en silencio desde el 15; demo 16/10, control de mitad de camino); S4 marcha blanca, ensayo con 20 a 30 artículos (o prueba en seco), prueba de carga, capacitación, decisión el viernes 23 y corte el domingo 25; S5 rodaje y control antes de la Cyber (viernes 30: seguimos o volvemos); S6 Cyber con guardia reforzada, solo correcciones. Camino crítico: app de Mercado Libre (30/9) → lector y diagnóstico (6/10) → catálogo importado (8/10) → vinculación (13/10) → pedidos y envío de stock (16/10) → marcha blanca. Si el 5/10 falta la app o la exportación, ese día se revisa el 26/10. Plan B: 9/11, con todo lo de noviembre corrido una semana. Desde el 1/10, mayorista y ubicaciones también entran en noviembre (ver «Todo listo en noviembre»)."
     },
     {
       "date": "2026-09-28",
@@ -2521,6 +2807,12 @@
       "state": "propuesta",
       "title": "Qué se corre primero si octubre no alcanza",
       "detail": "Imprescindible para el 26/10, y no se recorta: vinculación, pedidos, envío de stock con modo solo lectura, FULL, cancelaciones FLEX, alertas, respaldo y vuelta atrás. El núcleo tiene que estar el viernes 16/10; el lunes 19 y el martes 20 quedan para FLEX, alertas y tablero, y del miércoles 21 al viernes 23 solo correcciones. Si algo se atrasa, se corre primero: WMS para preparar y empacar (el depósito sigue como hoy), WhatsApp (avisos por correo y en el ERP), el tablero y la recepción con escáner (queda el Excel de siempre). Lo que se corra se suma después de la Cyber, desde el 9/11."
+    },
+    {
+      "date": "2026-10-01",
+      "state": "tomada",
+      "title": "Todo listo en noviembre",
+      "detail": "Lo decidió Ezequiel: nada queda para después de las fiestas. S7 (9 al 15/11): rentabilidad (demo el viernes 13/11), costos por Excel (10 y 11/11), Tienda Nube al stock central (d-tn-stock, 9 al 13/11; la conexión y la vinculación en solo lectura, d-tn, ya en octubre, objetivo 16/10), certificado de ARCA con el CUIT de la SRL y pruebas con pedidos reales; arrancan devoluciones, catálogo mayorista y ubicaciones (hasta el 20/11). S8 (16 al 22/11): primera factura el lunes 16/11 (Ecomm-App deja de facturar); respuestas, precios y propagación ML → Tienda Nube del 16 al 20/11; arrancan pedidos mayoristas e inventario (hasta el 25/11). S9 (23 al 29/11): mayorista online y depósito por ubicaciones el miércoles 25/11, congelamiento desde el 26/11 (Black Friday 27 al 29/11) y apagado de Ecomm-App por partes. S10 (30/11 al 10/1): adiós a Ecomm-App el lunes 30/11 (tarea operativa, no despliegue) y guardia de temporada alta. d-mayorista-pedidos ya no depende de d-salida-ecomm; pedidos mayoristas e inventario se construyen en paralelo con el catálogo y las ubicaciones. Plan B: todo se corre una semana y lo que caería en Black Friday sale el lunes 30/11."
     }
   ]
 }
