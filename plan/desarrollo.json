@@ -2715,6 +2715,42 @@
         "Línea de WhatsApp y cuenta comercial de Meta (7/10).",
         "Casilla de correo del sistema en DonWeb."
       ]
+    },
+    {
+      "date": "2026-09-30",
+      "done": [
+        "Mercado Libre conectado: Brian autorizó la cuenta de Walden (WALDEN TOYS) y el ERP leyó las 14.775 publicaciones (3.815 activas y 10.960 pausadas), solo lectura.",
+        "Modo del ERP (Demo/Real): en Real ya se ven las publicaciones, los artículos y las fichas que vinieron de Mercado Libre; en Demo ninguna integración se usa.",
+        "Ventas de Mercado Libre en vivo: se trajeron las 90 mil ventas de los últimos 12 meses con sus envíos y reclamos, y las nuevas entran al instante.",
+        "Ficha completa de cada publicación (ML vs ERP), visitas y preguntas; paneles de Uso y Auditoría; app Android con arranque animado, actualización desde la app e ingreso con huella.",
+        "Los datos del ERP pasaron al disco de datos del servidor (1 TB) con respaldo y limpieza automática, después de una caída de 17 minutos por disco lleno (18:32 a 18:49)."
+      ],
+      "next": [
+        "Base de datos PostgreSQL para el ERP y catálogo que se actualiza por partes.",
+        "Preparar Tienda Nube del lado del ERP."
+      ],
+      "blockers": [
+        "Exportación de Ecomm-App y respuesta sobre apagar su envío de stock (2/10).",
+        "Línea de WhatsApp y cuenta comercial de Meta (7/10)."
+      ]
+    },
+    {
+      "date": "2026-10-01",
+      "done": [
+        "El ERP pasó a PostgreSQL: pantallas e importaciones corren en paralelo, con respaldo automático cada hora.",
+        "El catálogo se actualiza por partes: cuando cambia una publicación en Mercado Libre, las pantallas bajan solo ese cambio (unos KB en vez de 4,7 MB).",
+        "Todo listo en noviembre: cronogramas, propuesta y textos del ERP con la facturación desde el 16/11, mayorista y depósito por ubicaciones el 25/11 y el adiós a Ecomm-App el 30/11.",
+        "Tienda Nube: arrancó la integración del lado del ERP (conexión, avisos, productos, ventas y comparación), lista para conectar cuando lleguen los accesos."
+      ],
+      "next": [
+        "Accesos de Tienda Nube: crear la app en el portal de socios y conectar la tienda (objetivo: vinculada el 16/10).",
+        "Exportación de Ecomm-App y lista matriz (2/10)."
+      ],
+      "blockers": [
+        "Accesos de Tienda Nube (cuenta de socio y app).",
+        "Exportación de Ecomm-App y respuesta sobre apagar su envío de stock (2/10).",
+        "Línea de WhatsApp y cuenta comercial de Meta (7/10)."
+      ]
     }
   ],
   "decisions": [
