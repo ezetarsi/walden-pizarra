@@ -89,7 +89,7 @@ describe('derivados del plan', () => {
     expect(nextMilestone(plan)?.id).toBe('m-accesos')
     expect(currentPhase(plan, '2026-09-26')?.id).toBe('fase-0')
     expect(currentPhase(plan, '2026-11-25')?.id).toBe('fase-2') // hueco entre 1b y 2 → la próxima
-    expect(currentPhase(plan, '2030-01-01')?.id).toBe('fase-4')
+    expect(currentPhase(plan, '2030-01-01')?.id).toBe('fase-temporada')
   })
 
   it('pedidos pendientes primero, por vencimiento', () => {
@@ -99,14 +99,14 @@ describe('derivados del plan', () => {
     expect([...dues].sort()).toEqual(dues)
   })
 
-  it('congelamiento: del 23/11 al día anterior al fin', () => {
+  it('congelamiento: del 26/11 al día anterior al fin', () => {
     expect(freezeRanges(plan)).toEqual([
-      { start: '2026-11-23', end: '2027-01-10', startId: 'm-congelamiento', endId: 'm-descongelamiento' },
+      { start: '2026-11-26', end: '2027-01-10', startId: 'm-congelamiento', endId: 'm-descongelamiento' },
     ])
   })
 
   it('rango completo', () => {
-    expect(fullRange(plan)).toEqual({ start: '2026-09-21', end: '2027-04-30' })
+    expect(fullRange(plan)).toEqual({ start: '2026-09-21', end: '2027-01-11' })
   })
 })
 
@@ -147,8 +147,10 @@ describe('timeline', () => {
   it('en el foco no aparecen filas vacías y los hitos quedan dentro del rango', () => {
     const r = weekRange(plan.focus.start, plan.focus.end)
     const lanes = layoutLanes(plan, r, 20).map((l) => l.lane.id)
-    expect(lanes).not.toContain('facturacion')
-    expect(lanes).not.toContain('mayorista')
+    // Las filas sin nada dentro del foco no se dibujan.
+    const vacias = plan.lanes.filter((l) => !plan.items.some((i) => i.lane === l.id && i.start <= r.end && i.end >= r.start)).map((l) => l.id)
+    for (const v of vacias) expect(lanes).not.toContain(v)
+    expect(lanes).toHaveLength(plan.lanes.length - vacias.length)
     const { markers } = layoutMarkers(plan, r, 20)
     expect(markers.some((m) => m.type === 'freeze')).toBe(true)
     expect(markers.some((m) => m.type === 'milestone' && m.milestone.kind === 'arranque')).toBe(true)

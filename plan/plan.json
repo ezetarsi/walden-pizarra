@@ -238,7 +238,7 @@
       "lane": "plataforma",
       "start": "2026-09-28",
       "end": "2026-10-02",
-      "status": "pendiente",
+      "status": "hecho",
       "owner": "ambos",
       "priority": "imprescindible"
     },
@@ -324,10 +324,11 @@
       "lane": "ml",
       "start": "2026-10-05",
       "end": "2026-10-16",
-      "status": "pendiente",
+      "status": "en_curso",
       "owner": "sebigus",
       "priority": "imprescindible",
-      "why": "“Qué no puede fallar: que reconozca las publicaciones de Mercado Libre y Tienda Nube, que ya van a estar creadas y activas, y que no busque duplicar ninguna de ellas.” — Valentin"
+      "why": "“Qué no puede fallar: que reconozca las publicaciones de Mercado Libre y Tienda Nube, que ya van a estar creadas y activas, y que no busque duplicar ninguna de ellas.” — Valentin",
+      "progress": 40
     },
     {
       "id": "f1-diagnostico",
@@ -386,9 +387,10 @@
       "lane": "stock",
       "start": "2026-10-13",
       "end": "2026-10-16",
-      "status": "pendiente",
+      "status": "en_curso",
       "owner": "sebigus",
-      "priority": "imprescindible"
+      "priority": "imprescindible",
+      "progress": 60
     },
     {
       "id": "f1-carga-real",
@@ -808,8 +810,8 @@
       "title": "App de Mercado Libre creada",
       "date": "2026-09-30",
       "kind": "hito",
-      "status": "pendiente",
-      "detail": "En la videollamada del miércoles 30/9 con Brian (20 minutos). Ese mismo día recorremos juntos el ERP, el WMS en el celular y la facturación; al día siguiente arranca la lectura de todas las publicaciones."
+      "status": "hecho",
+      "detail": "El 30/9 Brian conectó la cuenta de Mercado Libre de Walden al ERP (vendedor WALDEN TOYS). Ese mismo día se leyeron las 14.775 publicaciones, y desde el 30/9 a la noche las ventas entran en vivo."
     },
     {
       "id": "m-accesos",
