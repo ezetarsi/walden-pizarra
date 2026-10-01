@@ -2040,9 +2040,9 @@
       "summary": "Si la tienda ya está activa: enlazar sus productos sin duplicar y sumar su stock y sus pedidos al stock central.",
       "module": "tn",
       "sprint": "s7",
-      "start": "2026-11-12",
+      "start": "2026-10-01",
       "end": "2026-11-20",
-      "status": "pendiente",
+      "status": "en_curso",
       "estimateDays": 4,
       "dependsOn": [
         "d-stock",
@@ -2058,12 +2058,12 @@
       "tasks": [
         {
           "title": "App de socio y webhooks firmados",
-          "date": "2026-11-12",
+          "date": "2026-10-06",
           "done": false
         },
         {
           "title": "Vincular productos y variantes",
-          "date": "2026-11-16",
+          "date": "2026-10-09",
           "done": false
         },
         {
