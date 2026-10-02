@@ -389,6 +389,20 @@
       "why": "“Se desincronizan stocks y precios… nos enteramos una vez que los chicos de armado de pedidos ven que no tienen el stock vendido.” — Valentin"
     },
     {
+      "id": "f1-stock-analisis",
+      "title": "Stock valorizado, días de stock y rotación",
+      "detail": "Lo que pidió Brian: el stock por depósito propio y FULL, valorizado a costo y a precio de venta, por producto, categoría, marca y proveedor, en vivo; con los días de stock (cuánto dura al ritmo de venta de los últimos 30, 60 o 90 días) y la rotación. Desde ya, con el stock publicado en Mercado Libre y las ventas reales; el costo y el proveedor, cuando entren con la importación (5 al 9/10); y desde el stock central (16/10), con el stock del ERP. La rotación usa una foto diaria del stock que empezamos a guardar el 2/10: es provisoria hasta tener un mes de fotos, a fin de octubre.",
+      "phase": "fase-1",
+      "lane": "stock",
+      "start": "2026-10-02",
+      "end": "2026-10-20",
+      "status": "en_curso",
+      "progress": 10,
+      "owner": "sebigus",
+      "priority": "importante",
+      "why": "“Hay que ver el módulo de stock, por depósito (el propio y el stock de FULL), valorizado, por precio de venta y costo, por proveedor, por categoría, por marca… real time también; días de stock, rotación… por producto, categoría, proveedor y marca.” — Brian"
+    },
+    {
       "id": "f1-pedidos-ml",
       "title": "Pedidos de Mercado Libre en tiempo real",
       "detail": "Ventas, cancelaciones y envíos llegan al instante por notificaciones, con controles periódicos para no perder ninguna si Mercado Libre falla en avisar. Listado de pedidos para preparar (Colecta y FLEX).",
@@ -1618,6 +1632,12 @@
       "kind": "decision",
       "title": "Octubre de pruebas y el 1/11, listos para dejar Ecomm-App",
       "body": "Lo decidió Ezequiel: del 19 al 30/10 el ERP escribe en Mercado Libre y en Tienda Nube de a una publicación de prueba por canal, y ustedes eligen qué manda en cada una (stock, precio, textos, fotos, atributos). El domingo 1/11 todo tiene que estar listo para dejar Ecomm-App, facturación incluida; el viernes 30/10 decidimos si cortamos ese día o, para no arriesgar la Cyber, el domingo 8/11. Ya no hay arranque el 26/10. Necesitamos antes del 16/10 el certificado de ARCA de la SRL, y saber de Ecomm-App (2/10) si deja excluir las publicaciones de prueba. Actualizamos fases, hitos, pedidos, riesgos y decisiones."
+    },
+    {
+      "date": "2026-10-02",
+      "kind": "avance",
+      "title": "Stock valorizado, días de stock y rotación",
+      "body": "Lo pidió Brian y lo sumamos: el stock por depósito y FULL, valorizado a costo y a precio de venta, por producto, categoría, marca y proveedor, con los días de stock y la rotación. Arranca ya con el stock publicado en Mercado Libre y las ventas reales; el costo y el proveedor entran con la importación (5 al 9/10) y el stock del ERP con el stock central (16/10). Desde hoy se guarda una foto diaria del stock para calcular la rotación."
     }
   ]
 }

@@ -1229,6 +1229,56 @@
       ]
     },
     {
+      "id": "d-stock-analisis",
+      "title": "Análisis de stock: valorizado, días de stock y rotación",
+      "summary": "Stock por depósito y FULL, valorizado a costo y a precio de venta, agrupable por SKU, producto, categoría, marca y proveedor, con los días de stock (stock ÷ venta diaria de 30, 60 o 90 días), la rotación anual y la cobertura (agotado, menos de 7 días, sobrestock), en vivo. Hoy con el stock publicado en Mercado Libre; desde el 16/10, con el stock central.",
+      "module": "stock",
+      "sprint": "s1",
+      "start": "2026-10-02",
+      "end": "2026-10-20",
+      "status": "en_curso",
+      "estimateDays": 3,
+      "dependsOn": [
+        "d-stock",
+        "d-articulos"
+      ],
+      "needs": [
+        "Costos por SKU (importación de Ecomm-App y la lista matriz, 5 al 9/10)",
+        "Excel de proveedores y marcas"
+      ],
+      "impl": [
+        "f1-stock-analisis"
+      ],
+      "tasks": [
+        {
+          "title": "Foto diaria del stock (para la rotación), desde hoy",
+          "date": "2026-10-02",
+          "done": false
+        },
+        {
+          "title": "Días de stock y valorizado a precio de venta con el stock publicado en Mercado Libre, por SKU, producto, categoría y marca",
+          "date": "2026-10-05",
+          "done": false
+        },
+        {
+          "title": "Valorizado a costo y por proveedor, con la importación de costos y proveedores",
+          "date": "2026-10-09",
+          "done": false
+        },
+        {
+          "title": "Con el stock central: depósito y FULL del ERP en lugar del publicado",
+          "date": "2026-10-16",
+          "done": false
+        },
+        {
+          "title": "En el tablero de la mañana: valorizado, agotados con ventas y sobrestock",
+          "date": "2026-10-20",
+          "done": false
+        }
+      ],
+      "tech": "Núcleo puro compartido (shared/stock/analisis.ts) que usan el servidor (GET /api/stock/analisis, con las ventas de Mercado Libre y Tienda Nube por SKU en la ventana) y el demo. Tabla stock_fotos (una foto por SKU y día de Argentina) para el stock promedio. La fuente del stock se cambia sola cuando exista el stock central."
+    },
+    {
       "id": "d-guardia",
       "title": "Respaldo cada hora y monitoreo",
       "summary": "Antes de manejar el stock real, el ERP guarda una copia cada hora y avisa al instante si se cae o deja de hablar con Mercado Libre.",
@@ -2788,7 +2838,8 @@
         "Modo del ERP: Tienda Nube con su estado real.",
         "Restablecer la contraseña por correo: \"¿Te olvidaste la contraseña?\" en el ingreso, link de un solo uso que vence en 30 minutos y \"Mandar link\" en Usuarios.",
         "Escritura de prueba, la pantalla: en Configuración se prende la prueba y se eligen las publicaciones; en la ficha, qué mandar, vista previa, enviar, resultado en vivo y deshacer. Apagada hasta el 19/10.",
-        "App Android 1.5.1: el link de \"Restablecer contraseña\" abre la app."
+        "App Android 1.5.1: el link de \"Restablecer contraseña\" abre la app.",
+        "Pedido de Brian sumado al plan: stock valorizado a costo y a venta, por producto, categoría, marca y proveedor, con días de stock y rotación."
       ],
       "next": [
         "Exportación de Ecomm-App y lista matriz; Excel de proveedores."
