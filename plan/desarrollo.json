@@ -1766,7 +1766,8 @@
         {
           "title": "Pantalla de la prueba: en Configuración (modo y publicaciones) y en la ficha (qué mandar, vista previa, enviar, resultado en vivo y deshacer)",
           "date": "2026-10-14",
-          "done": false
+          "done": true,
+          "doneOn": "2026-10-02"
         },
         {
           "title": "Elegir las primeras publicaciones de prueba en la demo del 16/10",
@@ -2785,10 +2786,11 @@
         "Stock: ajuste manual en cada artículo de la lista y fotos de los productos en las miniaturas (pedido de Valentin).",
         "Barra superior con todo el ecosistema, cada uno en su color: lleno y brillando si está sincronizado, vacío si no.",
         "Modo del ERP: Tienda Nube con su estado real.",
-        "Restablecer la contraseña por correo: \"¿Te olvidaste la contraseña?\" en el ingreso, link de un solo uso que vence en 30 minutos y \"Mandar link\" en Usuarios."
+        "Restablecer la contraseña por correo: \"¿Te olvidaste la contraseña?\" en el ingreso, link de un solo uso que vence en 30 minutos y \"Mandar link\" en Usuarios.",
+        "Escritura de prueba, la pantalla: en Configuración se prende la prueba y se eligen las publicaciones; en la ficha, qué mandar, vista previa, enviar, resultado en vivo y deshacer. Apagada hasta el 19/10.",
+        "App Android 1.5.1: el link de \"Restablecer contraseña\" abre la app."
       ],
       "next": [
-        "Pantalla de la escritura de prueba (Configuración y ficha), para la demo del 16/10.",
         "Exportación de Ecomm-App y lista matriz; Excel de proveedores."
       ],
       "blockers": [
