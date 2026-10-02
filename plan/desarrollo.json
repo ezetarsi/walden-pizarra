@@ -535,7 +535,7 @@
       "sprint": "s1",
       "start": "2026-09-28",
       "end": "2026-09-29",
-      "status": "en_curso",
+      "status": "hecho",
       "estimateDays": 1,
       "dependsOn": [],
       "needs": [
@@ -548,7 +548,8 @@
         {
           "title": "Crear la casilla del sistema en DonWeb",
           "date": "2026-09-28",
-          "done": false
+          "done": true,
+          "doneOn": "2026-10-01"
         },
         {
           "title": "Envío desde el ERP con plantilla Walden",
@@ -557,9 +558,10 @@
           "doneOn": "2026-09-27"
         },
         {
-          "title": "Prueba de entrega (Gmail y Outlook)",
+          "title": "Prueba de entrega (llegaron los correos de prueba a Gmail y al correo de la empresa)",
           "date": "2026-09-29",
-          "done": false
+          "done": true,
+          "doneOn": "2026-10-01"
         }
       ]
     },
@@ -2753,7 +2755,8 @@
         "Todo listo en noviembre: cronogramas, propuesta y textos del ERP con la facturación desde el 16/11, mayorista y depósito por ubicaciones el 25/11 y el adiós a Ecomm-App el 30/11.",
         "Tienda Nube: arrancó la integración del lado del ERP (conexión, avisos, productos, ventas y comparación), lista para conectar cuando lleguen los accesos.",
         "Tienda Nube conectada con la aplicación a medida: 5.272 productos leídos y 5.198 enlazados por SKU con Mercado Libre, sin duplicar; las ventas entran en vivo.",
-        "Replan: octubre de pruebas de escritura de a una publicación en Mercado Libre y Tienda Nube (19 al 30/10) y el 1/11 todo listo para dejar Ecomm-App, facturación incluida; decisión de corte el 30/10 (1/11 u 8/11)."
+        "Replan: octubre de pruebas de escritura de a una publicación en Mercado Libre y Tienda Nube (19 al 30/10) y el 1/11 todo listo para dejar Ecomm-App, facturación incluida; decisión de corte el 30/10 (1/11 u 8/11).",
+        "Correo del sistema andando: sistema@waldentoys.com.ar por el SMTP de DonWeb; llegaron los correos de prueba."
       ],
       "next": [
         "Escritura de prueba en Mercado Libre y Tienda Nube (lista de publicaciones de prueba, registro y deshacer), para el 16/10.",
