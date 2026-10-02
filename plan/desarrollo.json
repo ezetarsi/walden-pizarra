@@ -1731,7 +1731,7 @@
       "sprint": "s3",
       "start": "2026-10-13",
       "end": "2026-10-30",
-      "status": "pendiente",
+      "status": "en_curso",
       "estimateDays": 4,
       "dependsOn": [
         "d-envio-stock",
@@ -1748,16 +1748,24 @@
         {
           "title": "Lista de publicaciones de prueba y modo de escritura por canal (apagado, solo de prueba, todas)",
           "date": "2026-10-13",
-          "done": false
+          "done": true,
+          "doneOn": "2026-10-02"
         },
         {
           "title": "Escritura en Mercado Libre: stock, precio, textos, fotos y atributos, con registro y deshacer",
           "date": "2026-10-15",
-          "done": false
+          "done": true,
+          "doneOn": "2026-10-02"
         },
         {
           "title": "Escritura en Tienda Nube: stock, precio y promocional, textos, fotos y variantes, con registro y deshacer",
           "date": "2026-10-16",
+          "done": true,
+          "doneOn": "2026-10-02"
+        },
+        {
+          "title": "Pantalla de la prueba: en Configuración (modo y publicaciones) y en la ficha (qué mandar, vista previa, enviar, resultado en vivo y deshacer)",
+          "date": "2026-10-14",
           "done": false
         },
         {
@@ -2768,6 +2776,25 @@
         "Exportación de Ecomm-App y respuesta sobre excluir publicaciones de prueba y apagar todo en el corte (2/10).",
         "Certificado de ARCA y CUIT de la SRL (antes del 16/10).",
         "Línea de WhatsApp y cuenta comercial de Meta (7/10)."
+      ]
+    },
+    {
+      "date": "2026-10-02",
+      "done": [
+        "Escritura de prueba, la parte del servidor: lista de publicaciones de prueba por canal (apagada), escritura en Mercado Libre y Tienda Nube solo en esas publicaciones, registro de cada envío con lo que había antes, deshacer y reconocimiento del eco. Desplegada con los dos canales apagados.",
+        "Stock: ajuste manual en cada artículo de la lista y fotos de los productos en las miniaturas (pedido de Valentin).",
+        "Barra superior con todo el ecosistema, cada uno en su color: lleno y brillando si está sincronizado, vacío si no.",
+        "Modo del ERP: Tienda Nube con su estado real."
+      ],
+      "next": [
+        "Pantalla de la escritura de prueba (Configuración y ficha), para la demo del 16/10.",
+        "Restablecer la contraseña por correo (falta cargar el correo de cada usuario).",
+        "Exportación de Ecomm-App y lista matriz; Excel de proveedores."
+      ],
+      "blockers": [
+        "Respuesta de Ecomm-App: excluir las publicaciones de prueba y apagar todo en el corte.",
+        "Certificado de ARCA y CUIT de la SRL (antes del 16/10).",
+        "Correo de cada usuario en el ERP (para restablecer la contraseña)."
       ]
     }
   ],
