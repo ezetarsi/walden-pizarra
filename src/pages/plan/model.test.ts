@@ -72,7 +72,7 @@ describe('fechas', () => {
 describe('derivados del plan', () => {
   it('el avance al arranque cuenta solo las fases que terminan antes del arranque', () => {
     const phases = new Set(launchItems(plan).map((i) => i.phase))
-    expect([...phases].sort()).toEqual(['fase-0', 'fase-1'])
+    expect([...phases].sort()).toEqual(['fase-0', 'fase-1', 'fase-pruebas'])
   })
 
   it('esta semana, próximo hito y fase actual', () => {

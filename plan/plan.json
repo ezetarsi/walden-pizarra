@@ -2,11 +2,11 @@
   "version": 1,
   "updatedAt": "2026-10-01T19:56:00-03:00",
   "title": "Plan de implementación",
-  "subtitle": "Del relevamiento a un ERP funcionando antes de la Cyber: octubre es el mes de construirlo con datos reales y el lunes 26/10 arranca; en noviembre se suma todo lo demás y el 30/11 le decimos adiós a Ecomm-App. Acá vamos marcando lo que se hizo, lo que sigue y lo que necesitamos de ustedes.",
+  "subtitle": "Del relevamiento a un ERP que reemplaza a Ecomm-App: octubre es para construirlo con datos reales y probarlo escribiendo de a una publicación en Mercado Libre y Tienda Nube; el 1/11 está todo listo para el corte (se decide el 30/10) y en noviembre se suman el mayorista y el depósito por ubicaciones. Acá marcamos lo hecho, lo que sigue y lo que necesitamos de ustedes.",
   "goal": {
-    "label": "Arranque del ERP",
-    "date": "2026-10-26",
-    "detail": "El lunes 26 de octubre, una semana antes de la Cyber, el ERP pasa a manejar el stock de Mercado Libre: artículos con proveedor y costo, publicaciones vinculadas sin duplicar, stock central con FULL, pedidos y cancelaciones FLEX, recepción con el celular, tablero y alertas. Octubre es el mes de construirlo con datos reales. Ecomm-App factura hasta el 16/11 y en noviembre se suma todo lo demás."
+    "label": "Arranque: adiós a Ecomm-App",
+    "date": "2026-11-01",
+    "detail": "El domingo 1/11 el ERP reemplaza a Ecomm-App: manda el stock a Mercado Libre y a Tienda Nube, factura, responde las preguntas fuera de horario, maneja los precios y pasa lo nuevo de Mercado Libre a Tienda Nube. Octubre es para construirlo con datos reales (hasta el 16/10) y probarlo escribiendo de a una publicación por canal (del 19 al 30/10). El viernes 30/10 decidimos con las pruebas a la vista: si no conviene arriesgar la Cyber, la pasamos con Ecomm-App y el corte es el domingo 8/11."
   },
   "focus": {
     "start": "2026-09-21",
@@ -27,18 +27,27 @@
       "short": "Fase 1",
       "name": "Núcleo operativo",
       "start": "2026-10-05",
-      "end": "2026-10-25",
+      "end": "2026-10-18",
       "accent": "violet",
-      "objective": "Que el lunes 26 de octubre el ERP maneje el stock de Mercado Libre: artículos con proveedor y costo, publicaciones vinculadas sin duplicar, stock central (con los envíos a FULL), pedidos y cancelaciones FLEX bien resueltas, recepción y depósito con el celular, tablero, alertas y avisos. Lo grueso se construye con datos reales del 5 al 16/10 (demos el 9 y el 16; el lunes 12 es feriado); del 19 al 23, marcha blanca, ensayo y capacitación mientras se terminan FLEX, alertas, el tablero y el celular del depósito. Decisión de sí o no el viernes 23 y corte el domingo 25."
+      "objective": "Construir con datos reales todo lo que reemplaza a Ecomm-App: artículos con proveedor y costo, publicaciones vinculadas sin duplicar, stock central con FULL, pedidos y FLEX, recepción y depósito con el celular, tablero y avisos; y la escritura en Mercado Libre y Tienda Nube con publicaciones de prueba, la facturación con el CUIT de la SRL, las respuestas, los precios y la publicación de lo nuevo de ML en Tienda Nube. Demos el 9 y el 16/10 (el 12 es feriado); el 16 elegimos las primeras publicaciones de prueba."
+    },
+    {
+      "id": "fase-pruebas",
+      "short": "Pruebas",
+      "name": "Pruebas de a una publicación",
+      "start": "2026-10-19",
+      "end": "2026-10-31",
+      "accent": "emerald",
+      "objective": "El ERP escribe en Mercado Libre y en Tienda Nube de a una publicación de prueba por canal, con lo que ustedes elijan (stock, precio, textos, fotos, atributos); cada escritura queda registrada y se puede deshacer. En paralelo: marcha blanca comparada contra Ecomm-App, facturas de prueba con pedidos reales, respuestas y precios, un día de Cyber simulado y la capacitación. Repaso el viernes 23, ensayo del corte el jueves 29 y decisión el viernes 30/10: corte el 1/11 o, para no arriesgar la Cyber, el 8/11."
     },
     {
       "id": "fase-arranque",
       "short": "Arranque",
-      "name": "Rodaje y Cyber con guardia reforzada",
-      "start": "2026-10-26",
+      "name": "Corte y Cyber con guardia reforzada",
+      "start": "2026-11-01",
       "end": "2026-11-08",
       "accent": "amber",
-      "objective": "El ERP maneja el stock en vivo desde el lunes 26/10. La primera semana es de rodaje, con acompañamiento diario y correcciones rápidas. Durante CyberMonday (2 al 4/11) y la Cyber Week, solo correcciones, con guardia reforzada y la vuelta atrás a Ecomm-App lista. El viernes 30/10, un control antes de la Cyber: seguimos o volvemos a Ecomm-App. Si el 23/10 la decisión es no, estas dos semanas siguen en marcha blanca y se arranca el 9/11."
+      "objective": "Si el 30/10 decidimos cortar, el domingo 1/11 el ERP reemplaza a Ecomm-App: manda el stock a Mercado Libre y a Tienda Nube, factura, responde, maneja los precios y pasa lo nuevo de Mercado Libre a Tienda Nube. CyberMonday (2 al 4/11) y la Cyber Week con acompañamiento diario, solo correcciones, guardia reforzada y la vuelta atrás a Ecomm-App lista. Si decidimos esperar, la Cyber pasa con Ecomm-App, el ERP sigue en marcha blanca y el corte es el domingo 8/11 (plan B)."
     },
     {
       "id": "fase-1b",
@@ -47,25 +56,25 @@
       "start": "2026-11-09",
       "end": "2026-11-15",
       "accent": "cyan",
-      "objective": "Afianzar con lo aprendido en la Cyber y sumar lo que falta: rentabilidad por artículo, proveedor y canal (demo el viernes 13/11), costos y precios por Excel (10 y 11/11), el stock y los pedidos de Tienda Nube en el stock central, y la facturación lista con el CUIT de la SRL (certificado y pruebas con pedidos reales). Arrancan las devoluciones, el catálogo mayorista y el depósito por ubicaciones. Si el arranque pasó al 9/11 (plan B), esta es la semana de rodaje y todo lo de noviembre se corre una semana."
+      "objective": "Afianzar con lo aprendido en la Cyber y sumar lo que falta: rentabilidad por artículo, proveedor y canal (demo el viernes 13/11) y costos y precios por Excel (10 y 11/11). Arrancan las devoluciones, el catálogo mayorista y el depósito por ubicaciones. Con el plan B (corte el 8/11), esta es la primera semana con el ERP y todo lo de noviembre se corre una semana."
     },
     {
       "id": "fase-2",
       "short": "Fase 2",
-      "name": "Facturación, mayorista y depósito",
+      "name": "Mayorista y depósito",
       "start": "2026-11-16",
       "end": "2026-11-25",
       "accent": "rose",
-      "objective": "El lunes 16/11 sale la primera factura desde el ERP y ese día Ecomm-App deja de facturar. Del 16 al 20/11, respuestas automáticas fuera de horario, precios desde el ERP y publicaciones nuevas de Mercado Libre a Tienda Nube, solas; se terminan las devoluciones, el catálogo mayorista online y las ubicaciones con picking por escáner. Hasta el miércoles 25/11, pedidos mayoristas directo al ERP y packing, despacho e inventario cíclico: ese día, mayorista online y depósito por ubicaciones, antes del congelamiento."
+      "objective": "Del 16 al 20/11 se terminan las devoluciones (hasta la nota de crédito del proveedor), el catálogo mayorista online y las ubicaciones con picking por escáner. Hasta el miércoles 25/11, pedidos mayoristas directo al ERP y packing, despacho e inventario cíclico: ese día, mayorista online y depósito por ubicaciones, antes del congelamiento."
     },
     {
       "id": "fase-temporada",
       "short": "Temporada",
-      "name": "Black Friday, fiestas y adiós a Ecomm-App",
+      "name": "Black Friday, fiestas y baja de Ecomm-App",
       "start": "2026-11-26",
       "end": "2027-01-10",
       "accent": "slate",
-      "objective": "Guardia de temporada alta del 23/11 al 10/1: soporte diario y solo correcciones. Desde el jueves 26/11, congelamiento: Black Friday (27 al 29/11) y las fiestas, sin entregas nuevas, porque todo quedó listo en noviembre. Del 23 al 30/11 se apaga Ecomm-App por partes y el lunes 30/11 le decimos adiós: es una tarea operativa, no un despliegue, así que no choca con el congelamiento. El 11/1 termina el congelamiento."
+      "objective": "Guardia de temporada alta del 23/11 al 10/1: soporte diario y solo correcciones. Desde el jueves 26/11, congelamiento: Black Friday (27 al 29/11) y las fiestas, sin entregas nuevas, porque todo quedó listo en noviembre. Ecomm-App, apagado desde el corte, se da de baja el lunes 30/11: es una tarea operativa, no un despliegue, así que no choca con el congelamiento. El 11/1 termina el congelamiento."
     }
   ],
   "lanes": [
@@ -196,7 +205,7 @@
     {
       "id": "f0-facturacion-base",
       "title": "Facturación preparada antes de tiempo",
-      "detail": "Adelantamos la base de la facturación electrónica: Facturas A y B, notas de crédito, facturación masiva y Libro IVA en el módulo Facturación del ERP (con comprobantes de ejemplo), y la conexión real con ARCA en su ambiente de pruebas, sin validez fiscal. Ecomm-App sigue facturando hasta el lunes 16/11, cuando sale la primera factura desde el ERP.",
+      "detail": "Adelantamos la base de la facturación electrónica: Facturas A y B, notas de crédito, facturación masiva y Libro IVA en el módulo Facturación del ERP (con comprobantes de ejemplo), y la conexión real con ARCA en su ambiente de pruebas, sin validez fiscal. Ecomm-App sigue facturando hasta el corte (domingo 1/11, o 8/11 con el plan B), cuando pasa a facturar el ERP.",
       "phase": "fase-0",
       "lane": "facturacion",
       "start": "2026-09-28",
@@ -221,7 +230,7 @@
     {
       "id": "f0-ecomm",
       "title": "Confirmar convivencia con Ecomm-App",
-      "detail": "Verificar (con el soporte de Ecomm-App si hace falta) que se pueda apagar su sincronización de stock y seguir usando la facturación y las respuestas automáticas. Es clave: un solo sistema puede escribir el stock en Mercado Libre, y de esto depende que el ERP mande el stock desde el 26/10.",
+      "detail": "Verificar (con el soporte de Ecomm-App si hace falta) qué se puede apagar y cuándo: un solo sistema puede escribir en cada publicación. Para las pruebas de octubre, que Ecomm-App no toque las publicaciones de prueba (si deja excluirlas una por una; si no, probamos con publicaciones creadas para eso). Y para el corte, cómo se apaga todo (stock, facturación, respuestas, precios y migración a Tienda Nube) y cómo se vuelve a prender si hiciera falta volver.",
       "phase": "fase-0",
       "lane": "relevamiento",
       "start": "2026-09-28",
@@ -407,7 +416,7 @@
     {
       "id": "f1-tn-vincular",
       "title": "Tienda Nube conectada y vinculada (solo lectura)",
-      "detail": "Conectada el 1/10, dos semanas antes de lo previsto, en solo lectura: el ERP leyó los 5.272 productos (con sus 304 categorías) y las ventas de la tienda, y enlazó 5.198 con sus artículos de Mercado Libre por SKU, sin crear ni duplicar nada. Las ventas nuevas de la tienda entran en vivo. Para revisar en la demo del viernes 16/10: 74 productos que están solo en Tienda Nube y 2.522 artículos de Mercado Libre que no están en la tienda. En octubre, solo lectura; después, todo (el stock y los pedidos al stock central del 9 al 13/11, o antes si lo deciden).",
+      "detail": "Conectada el 1/10, dos semanas antes de lo previsto, en solo lectura: el ERP leyó los 5.272 productos (con sus 304 categorías) y las ventas de la tienda, y enlazó 5.198 con sus artículos de Mercado Libre por SKU, sin crear ni duplicar nada. Las ventas nuevas de la tienda entran en vivo. Para revisar en la demo del viernes 16/10: 74 productos que están solo en Tienda Nube y 2.522 artículos de Mercado Libre que no están en la tienda. Del 19 al 30/10 se prueba la escritura de a una publicación, y el stock y los pedidos pasan al stock central en el corte (1/11).",
       "phase": "fase-1",
       "lane": "tn",
       "start": "2026-10-01",
@@ -471,7 +480,7 @@
     {
       "id": "f1-wms-celular",
       "title": "El depósito con el celular, con datos reales",
-      "detail": "El WMS en el celular que ya se puede probar, conectado a los datos reales: consultar el stock de un artículo leyendo su código, la lista del día para preparar Colecta y FLEX, y el control al empacar, leyendo la etiqueta de Mercado Libre y el código de cada artículo para confirmar que el paquete es el correcto. Sin ubicaciones: el depósito por ubicaciones llega en noviembre (del 9 al 25/11). En el rodaje y la Cyber es opcional: si el equipo no se siente cómodo, sigue preparando y empacando como hoy; lo único obligatorio es registrar la recepción (con el celular o con el Excel de siempre).",
+      "detail": "El WMS en el celular que ya se puede probar, conectado a los datos reales: consultar el stock de un artículo leyendo su código, la lista del día para preparar Colecta y FLEX, y el control al empacar, leyendo la etiqueta de Mercado Libre y el código de cada artículo para confirmar que el paquete es el correcto. Sin ubicaciones: el depósito por ubicaciones llega en noviembre (del 9 al 25/11). En la Cyber es opcional: si el equipo no se siente cómodo, sigue preparando y empacando como hoy; lo único obligatorio es registrar la recepción (con el celular o con el Excel de siempre).",
       "phase": "fase-1",
       "lane": "deposito",
       "start": "2026-10-16",
@@ -494,12 +503,24 @@
     },
     {
       "id": "f1-ensayo-ml",
-      "title": "Ensayo de envío de stock a Mercado Libre",
-      "detail": "Probamos que el ERP mande bien el stock: primero con publicaciones de prueba y después, si Ecomm-App lo permite, con 20 o 30 artículos reales elegidos juntos en la demo del 16/10 (sin FULL y sin promociones), durante la semana de marcha blanca. Esos artículos ya quedan en el ERP para el arranque. Si Ecomm-App no deja apagar el stock por artículo, hacemos una prueba en seco: el ERP calcula todo el stock que mandaría y lo comparamos con lo que muestra Mercado Libre, sin escribir; en ese caso la primera escritura real es en el corte del 25/10, con la vuelta atrás lista.",
-      "phase": "fase-1",
+      "title": "Pruebas de escritura en Mercado Libre, de a una publicación",
+      "detail": "El ERP escribe en una publicación de prueba por vez y ustedes eligen qué manda: stock, precio, título y descripción, fotos y atributos. Vemos cómo lo toma Mercado Libre, cómo vuelve al ERP y qué pasa si alguien la cambia desde Mercado Libre. Cada escritura queda registrada con lo que había antes y se puede deshacer con un clic. Las primeras las elegimos juntos en la demo del 16/10 (sin FULL y sin promociones) y Ecomm-App no tiene que tocarlas mientras tanto. Más un día de Cyber simulado (3.000 cambios de stock en pocas horas) en el entorno de pruebas.",
+      "phase": "fase-pruebas",
       "lane": "ml",
       "start": "2026-10-19",
-      "end": "2026-10-23",
+      "end": "2026-10-30",
+      "status": "pendiente",
+      "owner": "ambos",
+      "priority": "imprescindible"
+    },
+    {
+      "id": "f1-ensayo-tn",
+      "title": "Pruebas de escritura en Tienda Nube, de a una publicación",
+      "detail": "Lo mismo en la tienda: el ERP escribe en un producto de prueba por vez (stock, precio y promocional, textos, fotos y variantes, lo que elijan) y vemos cómo se sincroniza en los dos sentidos, con el registro de cada escritura y el deshacer. La aplicación a medida ya tiene el acceso para escribir. También probamos que una publicación nueva de Mercado Libre se cree sola en la tienda.",
+      "phase": "fase-pruebas",
+      "lane": "tn",
+      "start": "2026-10-19",
+      "end": "2026-10-30",
       "status": "pendiente",
       "owner": "ambos",
       "priority": "imprescindible"
@@ -533,7 +554,7 @@
     {
       "id": "f1-whatsapp",
       "title": "Avisos por WhatsApp y centro de avisos",
-      "detail": "Desde el ERP se decide qué se avisa, por dónde (WhatsApp, correo o en el mismo ERP) y a quién. Primero, avisos al equipo: algo que no sincronizó, agotados de los más vendidos, una recepción para aprobar o el resumen de la mañana. A clientes, solo con su permiso (mayoristas y Tienda Nube); a los compradores de Mercado Libre no se les escribe por fuera de Mercado Libre. Usa el canal oficial de WhatsApp para empresas (de Meta): la conexión ya está preparada y falta la línea de Walden. Si llega a tiempo, los avisos internos quedan andando para el 26/10; si no, van por correo y en el ERP, y WhatsApp se suma apenas esté la línea (fuera de la semana de la Cyber).",
+      "detail": "Desde el ERP se decide qué se avisa, por dónde (WhatsApp, correo o en el mismo ERP) y a quién. Primero, avisos al equipo: algo que no sincronizó, agotados de los más vendidos, una recepción para aprobar o el resumen de la mañana. A clientes, solo con su permiso (mayoristas y Tienda Nube); a los compradores de Mercado Libre no se les escribe por fuera de Mercado Libre. Usa el canal oficial de WhatsApp para empresas (de Meta): la conexión ya está preparada y falta la línea de Walden. Si llega a tiempo, los avisos internos quedan andando para el corte (1/11); si no, van por correo y en el ERP, y WhatsApp se suma apenas esté la línea (fuera de la semana de la Cyber).",
       "phase": "fase-1",
       "lane": "avisos",
       "start": "2026-09-28",
@@ -546,11 +567,11 @@
     {
       "id": "f1-marcha-blanca",
       "title": "Marcha blanca en paralelo",
-      "detail": "El ERP funciona con los datos reales pero sin escribir en Mercado Libre (salvo los artículos del ensayo). Todos los días comparamos su stock contra Ecomm-App y la realidad, y explicamos cada diferencia. La comparación arranca en silencio el jueves 15/10, así el 23 decidimos con más de una semana de datos. Es la base de la decisión del viernes 23/10. Si la decisión es no, la marcha blanca sigue durante la Cyber (solo se mira) hasta el arranque del 9/11.",
-      "phase": "fase-1",
+      "detail": "El ERP funciona con los datos reales y solo escribe en las publicaciones de prueba. Todos los días comparamos su stock contra Ecomm-App y la realidad, y explicamos cada diferencia. La comparación arranca en silencio el jueves 15/10, así el 30 decidimos con más de dos semanas de datos: es la base de la decisión del viernes 30/10. Si la decisión es esperar, la marcha blanca sigue durante la Cyber (solo se mira) hasta el corte del 8/11.",
+      "phase": "fase-pruebas",
       "lane": "equipo",
       "start": "2026-10-19",
-      "end": "2026-10-23",
+      "end": "2026-10-30",
       "status": "pendiente",
       "owner": "ambos",
       "priority": "imprescindible"
@@ -558,32 +579,20 @@
     {
       "id": "f1-capacitacion",
       "title": "Capacitación del equipo",
-      "detail": "Sesiones cortas (30 a 45 minutos), fuera de las horas pico de armado. Oficina: artículos, costos, tablero, alertas y avisos (martes 20 y jueves 22). Depósito: recepción y consulta con el celular, devoluciones FLEX y envíos a FULL (miércoles 21); preparación y empaque con el celular (viernes 23, ya con los ajustes de la prueba del 21). Y una guía rápida para tener a mano.",
-      "phase": "fase-1",
+      "detail": "Sesiones cortas (30 a 45 minutos), fuera de las horas pico de armado. Oficina: artículos, costos, tablero, alertas y avisos (martes 20 y jueves 22), y facturación, respuestas, precios y publicaciones (martes 27). Depósito: recepción y consulta con el celular, devoluciones FLEX y envíos a FULL (miércoles 21); preparación y empaque con el celular (viernes 23, ya con los ajustes de la prueba del 21). Y una guía rápida para tener a mano.",
+      "phase": "fase-pruebas",
       "lane": "equipo",
       "start": "2026-10-19",
-      "end": "2026-10-23",
+      "end": "2026-10-29",
       "status": "pendiente",
       "owner": "ambos",
       "priority": "imprescindible"
     },
     {
       "id": "f1-corte",
-      "title": "Corte del domingo y plan de vuelta atrás",
-      "detail": "El domingo 25/10 a la noche se apaga el envío de stock de Ecomm-App, se toma el stock de arranque (el de Ecomm-App más un conteo rápido de los más vendidos y de los que dieron diferencias, el sábado 24 o el domingo 25) y el ERP empieza a mandar el stock a Mercado Libre. Las ventas pagadas que todavía no salieron, los envíos a FULL en camino y los paquetes FLEX que están volviendo se cargan aparte, para no contarlos dos veces. Queda escrito paso a paso cómo volver a Ecomm-App si algo sale mal: primero se le carga el stock del día desde el ERP (un Excel que el ERP deja listo cada mañana del 26/10 al 8/11) y recién después se vuelve a prender su envío de stock. Lo ensayamos el jueves 22.",
-      "phase": "fase-1",
-      "lane": "equipo",
-      "start": "2026-10-22",
-      "end": "2026-10-25",
-      "status": "pendiente",
-      "owner": "ambos",
-      "priority": "imprescindible"
-    },
-    {
-      "id": "fa-rodaje",
-      "title": "Semana de rodaje con acompañamiento diario",
-      "detail": "Desde el lunes 26/10 el ERP maneja el stock de Mercado Libre. Estamos todos los días con el equipo: revisamos el stock a la mañana y a la tarde, respondemos dudas y corregimos rápido. Al final de la semana dejamos todo afinado para los picos de la Cyber (envío de stock, avisos y guardia). El viernes 30/10 repasamos la semana con criterios claros y decidimos si seguimos en la Cyber o volvemos a Ecomm-App.",
-      "phase": "fase-arranque",
+      "title": "Corte del domingo 1/11 y plan de vuelta atrás",
+      "detail": "Si el viernes 30/10 decidimos cortar: el domingo 1/11 se apaga Ecomm-App (stock, facturación, respuestas, precios y migración a Tienda Nube), se toma el stock de arranque (el de Ecomm-App más un conteo rápido de los más vendidos y de los que dieron diferencias, el sábado 31 o el domingo 1) y el ERP empieza a mandar el stock a Mercado Libre y a Tienda Nube, antes de la medianoche en que arranca el CyberMonday. Las ventas pagadas que todavía no salieron, los envíos a FULL en camino y los paquetes FLEX que están volviendo se cargan aparte, para no contarlos dos veces. Queda escrito paso a paso cómo volver a Ecomm-App si algo sale mal: primero se le carga el stock del día desde el ERP (un Excel que el ERP deja listo cada mañana desde el corte hasta el 8/11) y recién después se vuelve a prender. Lo ensayamos el jueves 29/10. Con el plan B, lo mismo el domingo 8/11.",
+      "phase": "fase-pruebas",
       "lane": "equipo",
       "start": "2026-10-26",
       "end": "2026-11-01",
@@ -592,9 +601,21 @@
       "priority": "imprescindible"
     },
     {
+      "id": "fa-rodaje",
+      "title": "Acompañamiento diario desde el corte",
+      "detail": "Desde el corte estamos todos los días con el equipo: revisamos el stock a la mañana y a la tarde, las facturas, las respuestas y lo que se publicó en Tienda Nube, respondemos dudas y corregimos rápido. Con el plan B, esta semana sigue la marcha blanca y el acompañamiento arranca el lunes 9/11.",
+      "phase": "fase-arranque",
+      "lane": "equipo",
+      "start": "2026-11-01",
+      "end": "2026-11-08",
+      "status": "pendiente",
+      "owner": "ambos",
+      "priority": "imprescindible"
+    },
+    {
       "id": "fa-cyber",
       "title": "Cyber con guardia reforzada",
-      "detail": "CyberMonday (2 al 4/11) y la Cyber Week hasta el 8/11: solo correcciones, nada nuevo. Seguimos en vivo el envío de stock a Mercado Libre durante todo el horario de ventas, con alguien de Sebigus atento para resolver al instante y la vuelta atrás a Ecomm-App lista, con el stock del día ya exportado para cargarle.",
+      "detail": "CyberMonday (2 al 4/11) y la Cyber Week hasta el 8/11: solo correcciones, nada nuevo. Seguimos en vivo el envío de stock a Mercado Libre y a Tienda Nube, las facturas y las respuestas durante todo el horario de ventas, con alguien de Sebigus atento para resolver al instante y la vuelta atrás a Ecomm-App lista, con el stock del día ya exportado para cargarle. Con el plan B, la Cyber pasa con Ecomm-App y el ERP solo mira.",
       "phase": "fase-arranque",
       "lane": "equipo",
       "start": "2026-11-02",
@@ -619,19 +640,19 @@
     {
       "id": "f1b-tn-stock",
       "title": "Tienda Nube en el stock central",
-      "detail": "El stock y los pedidos de Tienda Nube pasan al stock central: cada venta de la tienda reserva al instante y el ERP le manda el stock, igual que a Mercado Libre. Ese día se apaga el envío de stock de Ecomm-App a Tienda Nube (un solo sistema escribe el stock), con el mismo ensayo y la misma vuelta atrás que en Mercado Libre. Desde el lunes 16/11 la pueden activar cuando quieran, sin riesgo de vender dos veces lo mismo.",
-      "phase": "fase-1b",
+      "detail": "El stock y los pedidos de Tienda Nube pasan al stock central: cada venta de la tienda reserva al instante y el ERP le manda el stock, igual que a Mercado Libre. Se construye hasta el 16/10, se prueba de a una publicación del 19 al 30/10 y entra en el corte: ese día se apaga el envío de stock de Ecomm-App a Tienda Nube (un solo sistema escribe el stock), con la misma vuelta atrás que en Mercado Libre. Desde el corte, la tienda se puede activar cuando quieran sin riesgo de vender dos veces lo mismo.",
+      "phase": "fase-1",
       "lane": "tn",
-      "start": "2026-11-09",
-      "end": "2026-11-13",
+      "start": "2026-10-13",
+      "end": "2026-11-01",
       "status": "pendiente",
       "owner": "sebigus",
       "priority": "importante"
     },
     {
       "id": "f1b-acompanamiento",
-      "title": "Acompañamiento del arranque",
-      "detail": "Seguimos acompañando al equipo después de la Cyber: dudas, ajustes y mejoras chicas con lo aprendido en esos días, mientras entran la facturación, Tienda Nube, el mayorista y el depósito por ubicaciones. Si el arranque pasó al 9/11 (plan B), la primera semana es el rodaje y todo lo demás de noviembre se corre una semana.",
+      "title": "Acompañamiento después de la Cyber",
+      "detail": "Seguimos acompañando al equipo después de la Cyber: dudas, ajustes y mejoras chicas con lo aprendido en esos días, mientras entran la rentabilidad, las devoluciones, el mayorista y el depósito por ubicaciones. Con el plan B (corte el 8/11), esta es la primera semana con el ERP y todo lo demás de noviembre se corre una semana.",
       "phase": "fase-1b",
       "lane": "equipo",
       "start": "2026-11-09",
@@ -643,7 +664,7 @@
     {
       "id": "f1-costos-excel",
       "title": "Costos y precios masivos por Excel",
-      "detail": "Subir un Excel para actualizar costos (y precios de referencia) de muchos artículos a la vez, con vista previa de los cambios antes de aplicarlos. Hoy se hace en Ecomm-App. Pasa después del arranque: los costos iniciales ya entran con el importador del catálogo.",
+      "detail": "Subir un Excel para actualizar costos (y precios de referencia) de muchos artículos a la vez, con vista previa de los cambios antes de aplicarlos. Hoy se hace en Ecomm-App. Pasa después del corte: los costos iniciales ya entran con el importador del catálogo.",
       "phase": "fase-1b",
       "lane": "articulos",
       "start": "2026-11-10",
@@ -680,11 +701,11 @@
     {
       "id": "f2-facturacion",
       "title": "Facturación electrónica con ARCA",
-      "detail": "Facturas A y B y notas de crédito desde el ERP, directo con ARCA, con el CUIT de la nueva SRL y su punto de venta, y con la factura subida a Mercado Libre. La base ya está hecha y se puede ver en el ERP (Facturación, con comprobantes de ejemplo y la conexión con ARCA en modo de prueba). La semana del 9/11 hacemos el certificado con el CUIT de la SRL y las pruebas con pedidos reales; el lunes 16/11 sale la primera factura desde el ERP y ese día Ecomm-App deja de facturar. Hasta el 20/11, seguimiento diario. Con el plan B, todo se corre una semana (primera factura el lunes 23/11).",
-      "phase": "fase-2",
+      "detail": "Facturas A y B y notas de crédito desde el ERP, directo con ARCA, con el CUIT de la nueva SRL y su punto de venta, y con la factura subida a Mercado Libre. La base ya está hecha y se puede ver en el ERP (Facturación, con comprobantes de ejemplo y la conexión con ARCA en modo de prueba). Antes del 16/10 hacemos el certificado con el CUIT de la SRL; del 19 al 30/10, facturas de prueba (sin validez fiscal) con pedidos reales, comparadas con las de Ecomm-App; y desde el corte (1/11, o 8/11 con el plan B) factura el ERP y Ecomm-App deja de facturar. Después, seguimiento diario.",
+      "phase": "fase-1",
       "lane": "facturacion",
-      "start": "2026-11-09",
-      "end": "2026-11-20",
+      "start": "2026-10-13",
+      "end": "2026-11-01",
       "status": "pendiente",
       "owner": "sebigus",
       "priority": "imprescindible",
@@ -693,11 +714,11 @@
     {
       "id": "f2-respuestas",
       "title": "Respuestas automáticas fuera de horario",
-      "detail": "Reemplazar las respuestas automáticas por rango horario que hoy da Ecomm-App, para poder apagarlo sin perder nada.",
-      "phase": "fase-2",
+      "detail": "Reemplazar las respuestas automáticas por rango horario que hoy da Ecomm-App, para poder apagarlo sin perder nada. Se arma hasta el 23/10, se prueba con las publicaciones de prueba y entra en el corte.",
+      "phase": "fase-1",
       "lane": "ml",
-      "start": "2026-11-16",
-      "end": "2026-11-20",
+      "start": "2026-10-13",
+      "end": "2026-11-01",
       "status": "pendiente",
       "owner": "sebigus",
       "priority": "importante"
@@ -705,11 +726,11 @@
     {
       "id": "f2-precios",
       "title": "Precios desde el ERP",
-      "detail": "Pasar la actualización de precios de Ecomm-App al ERP (por canal, con reglas sobre el costo), para que stock y precios salgan del mismo lugar.",
-      "phase": "fase-2",
+      "detail": "Pasar la actualización de precios de Ecomm-App al ERP (por canal, con reglas sobre el costo), para que stock y precios salgan del mismo lugar. Se prueba en las publicaciones de prueba del 19 al 30/10 y entra en el corte.",
+      "phase": "fase-1",
       "lane": "articulos",
-      "start": "2026-11-16",
-      "end": "2026-11-20",
+      "start": "2026-10-13",
+      "end": "2026-11-01",
       "status": "pendiente",
       "owner": "sebigus",
       "priority": "importante"
@@ -717,11 +738,11 @@
     {
       "id": "f2-propagar",
       "title": "Publicaciones nuevas de ML → Tienda Nube, solas",
-      "detail": "Cada publicación nueva o modificada en Mercado Libre se crea o actualiza sola en Tienda Nube (y en el catálogo mayorista), sin pasos de migración ni aprobaciones, con reglas para lo que no se quiera publicar. Hasta el 20/11 lo sigue haciendo Ecomm-App.",
-      "phase": "fase-2",
+      "detail": "Cada publicación nueva o modificada en Mercado Libre se crea o actualiza sola en Tienda Nube (y en el catálogo mayorista), sin pasos de migración ni aprobaciones, con reglas para lo que no se quiera publicar. Se prueba con las publicaciones de prueba del 19 al 30/10; hasta el corte lo sigue haciendo Ecomm-App.",
+      "phase": "fase-1",
       "lane": "tn",
-      "start": "2026-11-16",
-      "end": "2026-11-20",
+      "start": "2026-10-13",
+      "end": "2026-11-01",
       "status": "pendiente",
       "owner": "sebigus",
       "priority": "importante",
@@ -729,11 +750,11 @@
     },
     {
       "id": "f2-apagado",
-      "title": "Apagado de Ecomm-App",
-      "detail": "Con la facturación (desde el 16/11) y las respuestas, los precios y la publicación en Tienda Nube (desde el 20/11) andando en el ERP, del 23 al 30/11 se apaga Ecomm-App por partes y el lunes 30/11 se da de baja, mucho antes de que venza el plan. Es una tarea operativa, no un despliegue: no choca con el congelamiento.",
-      "phase": "fase-temporada",
+      "title": "Ecomm-App apagado y dado de baja",
+      "detail": "En el corte (1/11, o 8/11 con el plan B) se apaga todo lo que hace Ecomm-App: stock, facturación, respuestas, precios y migración a Tienda Nube. Queda disponible por si hay que volver y el lunes 30/11, pasado Black Friday, se da de baja, mucho antes de que venza el plan. Es una tarea operativa, no un despliegue: no choca con el congelamiento.",
+      "phase": "fase-arranque",
       "lane": "equipo",
-      "start": "2026-11-23",
+      "start": "2026-11-01",
       "end": "2026-11-30",
       "status": "pendiente",
       "owner": "ambos",
@@ -819,7 +840,7 @@
       "date": "2026-10-04",
       "kind": "hito",
       "status": "pendiente",
-      "detail": "App de Mercado Libre (30/9), respuesta de Ecomm-App (2/10), exportación de Ecomm-App, lista matriz, Excel de proveedores y un remito real. Desde el lunes 5/10 se construye con datos reales. Si el lunes 5/10 no está conectada la app de Mercado Libre o no llegó la exportación, ese mismo día les decimos si el 26/10 sigue en pie."
+      "detail": "App de Mercado Libre (30/9), respuesta de Ecomm-App (2/10), exportación de Ecomm-App, lista matriz, Excel de proveedores y un remito real. Desde el lunes 5/10 se construye con datos reales. Si el lunes 5/10 no está conectada la app de Mercado Libre o no llegó la exportación, ese mismo día les decimos si el 1/11 sigue en pie."
     },
     {
       "id": "m-demo",
@@ -843,7 +864,7 @@
       "date": "2026-10-16",
       "kind": "hito",
       "status": "pendiente",
-      "detail": "Viernes 16/10: publicaciones vinculadas, stock central con FULL, pedidos que entran solos, stock hacia Mercado Libre en pruebas y la recepción de un remito real con el celular (FLEX, alertas y tablero se terminan el lunes 19 y el martes 20). Elegimos juntos los artículos del ensayo. Es el control de mitad de camino: si ese día no andan la vinculación, los pedidos y el envío de stock, avisamos que vamos al plan B (9/11)."
+      "detail": "Viernes 16/10: publicaciones vinculadas, stock central con FULL, pedidos que entran solos, la escritura en Mercado Libre y Tienda Nube lista para las pruebas y la recepción de un remito real con el celular (FLEX, alertas y tablero se terminan el lunes 19 y el martes 20). Elegimos juntos las primeras publicaciones de prueba. Es el control de mitad de camino: si ese día no andan la vinculación, los pedidos y la escritura, avisamos que vamos al plan B (corte el 8/11)."
     },
     {
       "id": "m-tn",
@@ -851,39 +872,47 @@
       "date": "2026-10-16",
       "kind": "hito",
       "status": "pendiente",
-      "detail": "Adelantado: la tienda quedó conectada en solo lectura el 1/10 y sus productos y variantes enlazados con los SKU del ERP, sin duplicar (5.198 de 5.272). El viernes 16/10 se revisa en la demo lo que quedó sin vincular. Su stock y sus pedidos pasan al stock central del 9 al 13/11 (o antes, si lo deciden)."
+      "detail": "Adelantado: la tienda quedó conectada en solo lectura el 1/10 y sus productos y variantes enlazados con los SKU del ERP, sin duplicar (5.198 de 5.272). El viernes 16/10 se revisa en la demo lo que quedó sin vincular. Del 19 al 30/10 se prueba la escritura de a una publicación y su stock y sus pedidos pasan al stock central en el corte (1/11)."
     },
     {
       "id": "m-marcha-blanca",
-      "title": "Arranca la marcha blanca",
+      "title": "Arrancan las pruebas en Mercado Libre y Tienda Nube",
       "date": "2026-10-19",
       "kind": "hito",
       "status": "pendiente",
-      "detail": "Del 19 al 23/10 el ERP trabaja con los datos reales sin escribir en Mercado Libre y lo comparamos todos los días contra Ecomm-App (la comparación ya corre en silencio desde el jueves 15). En paralelo, el ensayo con 20 a 30 artículos reales (o, si Ecomm-App no lo permite, la prueba en seco), un día de Cyber simulado y la capacitación en sesiones cortas."
-    },
-    {
-      "id": "m-sino",
-      "title": "Decisión de arranque: sí o no",
-      "date": "2026-10-23",
-      "kind": "hito",
-      "status": "pendiente",
-      "detail": "El viernes 23/10 deciden Brian, Valentin y Ezequiel, con estos criterios: tres días hábiles seguidos (21 al 23) sin diferencias de stock sin explicar; vinculadas el 100 % de las publicaciones con ventas en los últimos 60 días; las cancelaciones FLEX probadas con casos reales; el ensayo sin errores (o, si Ecomm-App no deja apagar por artículo, la prueba en seco coincidiendo con Mercado Libre); la prueba de un día de Cyber simulado sin atrasos; la recepción probada con un remito real; la vuelta atrás ensayada; y el equipo capacitado. Si no se cumple: plan B, arranque el lunes 9/11."
-    },
-    {
-      "id": "m-arranque",
-      "title": "Arranque del ERP",
-      "date": "2026-10-26",
-      "kind": "arranque",
-      "status": "pendiente",
-      "detail": "El ERP pasa a manejar el stock de Mercado Libre, después del corte del domingo 25 a la noche. Ecomm-App sigue facturando. Una semana de rodaje antes de la Cyber."
+      "detail": "Del 19 al 30/10 el ERP escribe en Mercado Libre y en Tienda Nube de a una publicación de prueba por canal, con lo que ustedes elijan (stock, precio, textos, fotos, atributos). En paralelo, marcha blanca con datos reales comparada todos los días contra Ecomm-App (la comparación ya corre en silencio desde el jueves 15), facturas de prueba con pedidos reales, un día de Cyber simulado y la capacitación en sesiones cortas."
     },
     {
       "id": "m-control-cyber",
-      "title": "Control antes de la Cyber: seguimos o volvemos",
+      "title": "Repaso de la primera semana de pruebas",
+      "date": "2026-10-23",
+      "kind": "hito",
+      "status": "pendiente",
+      "detail": "Viernes 23/10: cómo anduvieron las primeras publicaciones de prueba en Mercado Libre y Tienda Nube, las facturas de prueba y la marcha blanca; qué se corrige y qué publicaciones (y qué cosas de cada una) se suman a la segunda semana."
+    },
+    {
+      "id": "m-sino",
+      "title": "Decisión de corte: 1/11 u 8/11",
       "date": "2026-10-30",
       "kind": "hito",
       "status": "pendiente",
-      "detail": "Viernes 30/10, en el repaso de la primera semana: si hubo ventas sin stock por culpa del ERP o diferencias sin explicar, el domingo 1/11 volvemos a Ecomm-App (cargándole antes el stock del día) y pasamos al plan B (9/11). Si todo anduvo bien, el ERP sigue en la Cyber con guardia reforzada. Desde ese día no se sube nada nuevo: solo correcciones."
+      "detail": "El viernes 30/10 deciden Brian, Valentin y Ezequiel: tres días hábiles seguidos (28 al 30) sin diferencias de stock sin explicar; vinculadas el 100 % de las publicaciones con ventas en 60 días; las pruebas de escritura en los dos canales sin errores; las facturas de prueba iguales a las de Ecomm-App; respuestas y precios probados; FLEX con casos reales; un día de Cyber simulado sin atrasos; la vuelta atrás ensayada y el equipo capacitado. Si se cumple, corte el 1/11; si no, la Cyber pasa con Ecomm-App y el corte es el 8/11."
+    },
+    {
+      "id": "m-arranque",
+      "title": "Arranque: el ERP reemplaza a Ecomm-App",
+      "date": "2026-11-01",
+      "kind": "arranque",
+      "status": "pendiente",
+      "detail": "Domingo 1/11, si el 30/10 decidimos cortar: el ERP manda el stock a Mercado Libre y a Tienda Nube, factura, responde, maneja los precios y pasa lo nuevo de Mercado Libre a Tienda Nube. Ecomm-App queda apagado y disponible por si hay que volver. Al otro día arranca el CyberMonday, con acompañamiento diario y guardia reforzada."
+    },
+    {
+      "id": "m-facturacion",
+      "title": "Primera factura desde el ERP",
+      "date": "2026-11-01",
+      "kind": "hito",
+      "status": "pendiente",
+      "detail": "Desde el corte (domingo 1/11, o 8/11 con el plan B) las facturas con el CUIT de la SRL salen del ERP y Ecomm-App deja de facturar. Antes: certificado antes del 16/10 y facturas de prueba con pedidos reales del 19 al 30/10."
     },
     {
       "id": "m-cyber",
@@ -891,23 +920,15 @@
       "date": "2026-11-02",
       "kind": "evento",
       "status": "pendiente",
-      "detail": "2, 3 y 4 de noviembre (Cyber Week hasta el 8). El ERP ya maneja el stock desde el 26/10: solo correcciones y guardia reforzada."
+      "detail": "2, 3 y 4 de noviembre (Cyber Week hasta el 8). Si cortamos el 1/11, el ERP ya reemplaza a Ecomm-App: solo correcciones y guardia reforzada. Si no, la Cyber pasa con Ecomm-App y el ERP solo mira."
     },
     {
       "id": "m-planb",
-      "title": "Plan B: arranque pasada la Cyber",
+      "title": "Plan B: corte pasada la Cyber",
       "date": "2026-11-09",
       "kind": "hito",
       "status": "pendiente",
-      "detail": "Solo si el viernes 23/10 (o el control del 30/10) la respuesta es no: seguimos en marcha blanca durante la Cyber (solo se mira), decidimos el viernes 6/11, corte el domingo 8/11 a la noche y arranque el lunes 9/11. Con el plan B todo lo de noviembre se corre una semana (la primera factura, al lunes 23/11) y lo que caería en Black Friday (mayorista online y depósito por ubicaciones) sale el lunes 30/11."
-    },
-    {
-      "id": "m-facturacion",
-      "title": "Primera factura desde el ERP",
-      "date": "2026-11-16",
-      "kind": "hito",
-      "status": "pendiente",
-      "detail": "Lunes 16/11: la primera factura con el CUIT de la SRL sale desde el ERP y ese día Ecomm-App deja de facturar. La semana del 9/11 hacemos el certificado y las pruebas con pedidos reales."
+      "detail": "Solo si el viernes 30/10 la respuesta es esperar: la Cyber pasa con Ecomm-App y el ERP sigue en marcha blanca (solo se mira), decidimos el viernes 6/11, corte el domingo 8/11 y el ERP arranca el lunes 9/11. Con el plan B todo lo de noviembre se corre una semana y lo que caería en Black Friday (mayorista online y depósito por ubicaciones) sale el lunes 30/11."
     },
     {
       "id": "m-mayorista",
@@ -947,7 +968,7 @@
       "date": "2026-11-30",
       "kind": "hito",
       "status": "pendiente",
-      "detail": "Lunes 30/11, pasado Black Friday: con la facturación, las respuestas, los precios y la publicación en Tienda Nube andando en el ERP, se da de baja Ecomm-App (el apagado arranca el 23/11). Es una tarea operativa, no un despliegue: no choca con el congelamiento."
+      "detail": "Lunes 30/11, pasado Black Friday: Ecomm-App, apagado desde el corte, se da de baja. Es una tarea operativa, no un despliegue: no choca con el congelamiento."
     },
     {
       "id": "m-descongelamiento",
@@ -960,17 +981,34 @@
   ],
   "asks": [
     {
+      "id": "a-ml-app",
+      "who": "brian",
+      "due": "2026-09-30",
+      "status": "pendiente",
+      "title": "Crear la app de Mercado Libre con la cuenta de Walden",
+      "detail": "Hay que entrar a developers.mercadolibre.com.ar con la cuenta vendedora y crear la aplicación. Lo hacemos juntos en la videollamada del miércoles 30/9 (20 minutos): vos entrás y nosotros te guiamos (nadie tiene que pasarnos contraseñas). Adelantado (era el 2/10): al día siguiente empezamos a leer las publicaciones. Si el 30/9 no se puede, la hacemos el jueves 1 o el viernes 2/10; cada día de demora corre el diagnóstico y la demo del 9/10.",
+      "blocks": [
+        "f0-accesos-ml",
+        "f1-ml-vincular",
+        "f1-pedidos-ml",
+        "f1-flex",
+        "f1-sync-ml",
+        "f1-diagnostico"
+      ]
+    },
+    {
       "id": "a-ecomm",
       "who": "valentin",
       "due": "2026-10-02",
       "status": "pendiente",
       "title": "Preguntarle a Ecomm-App si se puede apagar solo el envío de stock",
-      "detail": "Cuatro preguntas: ¿se puede apagar solo el envío de stock a Mercado Libre (y a Tienda Nube) y seguir facturando y respondiendo automáticamente? ¿Se puede apagar por artículo, para una prueba chica? Con el stock apagado, ¿al cambiar precios manda igual la cantidad? (si la manda, pisa el stock del ERP). ¿Se le puede cargar el stock por Excel antes de volver a prenderlo, para una vuelta atrás? Lo necesitamos el viernes 2/10: el arranque del 26/10 depende de esto. Si no se puede apagar, el ERP arranca sin escribir el stock (ver riesgos).",
+      "detail": "Cuatro preguntas: ¿se puede excluir una publicación (o un artículo) para que Ecomm-App no le mande stock ni precios, para las pruebas de octubre? ¿Cómo se apaga todo en el corte (stock, facturación, respuestas, precios y migración a Tienda Nube) y se puede volver a prender si hiciera falta volver? Con el stock apagado, ¿al cambiar precios manda igual la cantidad? (si la manda, pisa el stock del ERP). ¿Se le puede cargar el stock por Excel antes de volver a prenderlo, para una vuelta atrás? Lo necesitamos el viernes 2/10: las pruebas del 19/10 y el corte del 1/11 dependen de esto.",
       "blocks": [
         "f0-ecomm",
         "f1-sync-ml",
         "f1-ensayo-ml",
-        "f1-corte"
+        "f1-corte",
+        "f1-ensayo-tn"
       ]
     },
     {
@@ -984,22 +1022,6 @@
         "f0-datos",
         "f1-articulos",
         "f1-costos-excel"
-      ]
-    },
-    {
-      "id": "a-ml-app",
-      "who": "brian",
-      "due": "2026-09-30",
-      "status": "pendiente",
-      "title": "Crear la app de Mercado Libre con la cuenta de Walden",
-      "detail": "Hay que entrar a developers.mercadolibre.com.ar con la cuenta vendedora y crear la aplicación. Lo hacemos juntos en la videollamada del miércoles 30/9 (20 minutos): vos entrás y nosotros te guiamos (nadie tiene que pasarnos contraseñas). Adelantado (era el 2/10): con el arranque el 26/10, al día siguiente empezamos a leer las publicaciones. Si el 30/9 no se puede, la hacemos el jueves 1 o el viernes 2/10; cada día de demora corre el diagnóstico y la demo del 9/10.",
-      "blocks": [
-        "f0-accesos-ml",
-        "f1-ml-vincular",
-        "f1-pedidos-ml",
-        "f1-flex",
-        "f1-sync-ml",
-        "f1-diagnostico"
       ]
     },
     {
@@ -1026,20 +1048,6 @@
       ]
     },
     {
-      "id": "a-tn",
-      "who": "ambos",
-      "due": "2026-10-09",
-      "status": "pendiente",
-      "title": "Acceso a Tienda Nube y fecha estimada de activación",
-      "detail": "El acceso es para crear la aplicación e instalarla en la tienda de Walden: el ERP ya está preparado y, apenas llegue, se conecta en solo lectura (productos, variantes y órdenes) para dejarla vinculada el viernes 16/10. Del 9 al 13/11 su stock y sus pedidos pasan al stock central: desde el 16/11 la pueden activar cuando quieran. Antes no, porque con la tienda vendiendo y su stock fuera del ERP se puede vender dos veces lo mismo.",
-      "blocks": [
-        "f0-accesos-tn",
-        "f1-tn-vincular",
-        "f1b-tn-stock",
-        "f2-propagar"
-      ]
-    },
-    {
       "id": "a-escaner",
       "who": "valentin",
       "due": "2026-10-02",
@@ -1049,55 +1057,6 @@
       "blocks": [
         "f1-recepcion",
         "f1-wms-celular"
-      ]
-    },
-    {
-      "id": "a-fechas",
-      "who": "brian",
-      "due": "2026-10-09",
-      "status": "pendiente",
-      "title": "La SRL y la baja de Ecomm-App",
-      "detail": "Fecha estimada de la SRL: la necesitamos con su CUIT antes del 9/11, porque la facturación del ERP arranca el lunes 16/11 con ese CUIT (si no llega, definimos juntos con cuál arrancamos). Si con la SRL la cuenta de Mercado Libre sigue siendo la misma o cambia de titular. Y de Ecomm-App: que confirmen que se puede apagar solo su facturación desde el 16/11 (para no facturar dos veces) y cómo se da de baja el 30/11 (con cuánto aviso y cómo exportar los comprobantes).",
-      "blocks": [
-        "f2-facturacion",
-        "f2-apagado",
-        "f2-precios"
-      ]
-    },
-    {
-      "id": "a-full",
-      "who": "valentin",
-      "due": "2026-10-07",
-      "status": "pendiente",
-      "title": "Cómo arman hoy los envíos a FULL",
-      "detail": "Un ejemplo real de un envío a FULL (qué se manda, desde qué depósito y cómo lo registran hoy), el calendario de envíos a FULL y de recepciones grandes previstos hasta el 8/11, y si para la Cyber piensan mandar mercadería desde el depósito de Sebigus. Adelantado (era el 9/10): el stock con FULL se arma la semana del 13/10 y los envíos que estén en camino el 25/10 se cargan en el corte.",
-      "blocks": [
-        "f1-full",
-        "f1-stock"
-      ]
-    },
-    {
-      "id": "a-limpieza",
-      "who": "valentin",
-      "due": "2026-10-16",
-      "status": "pendiente",
-      "title": "Revisar y aprobar los SKU que faltan o están repetidos",
-      "detail": "Después del diagnóstico (6/10), el sistema propone cómo completar en el ERP y en la lista matriz los SKU que faltan o están repetidos, y ustedes aprueban (en Mercado Libre no se cambia ningún SKU mientras Ecomm-App siga andando, hasta el 30/11). Calculen un rato por día del 7 al 16/10 (el lunes 12 es feriado). Sin esto, esas publicaciones quedan sin vincular y desde el 26/10 no reciben stock de nadie.",
-      "blocks": [
-        "f1-limpieza",
-        "f1-ml-vincular",
-        "f1-carga-real"
-      ]
-    },
-    {
-      "id": "a-whatsapp",
-      "who": "ambos",
-      "due": "2026-10-07",
-      "status": "pendiente",
-      "title": "Número de WhatsApp para los avisos y cuenta comercial de Meta",
-      "detail": "Para los avisos: un número propio que no esté en uso en WhatsApp; lo mejor es un chip nuevo. No usen el número con el que hoy hablan con clientes o grupos: para pasarlo al sistema hay que borrar esa cuenta y se pierde el historial (compartirlo con la app WhatsApp Business solo se puede con un proveedor autorizado de Meta). Y la cuenta comercial de Walden en Meta, arrancando ya la verificación del negocio, que puede tardar hasta tres semanas (los avisos al equipo no la necesitan). Si está antes del 9/10, los avisos internos quedan andando para el 26/10; si no, van por correo y en el ERP.",
-      "blocks": [
-        "f1-whatsapp"
       ]
     },
     {
@@ -1112,53 +1071,6 @@
       ]
     },
     {
-      "id": "a-conteo",
-      "who": "ambos",
-      "due": "2026-10-16",
-      "status": "pendiente",
-      "title": "Elegir cómo tomamos el stock de arranque",
-      "detail": "Proponemos usar el stock de Ecomm-App del domingo 25/10 y contar solo los más vendidos y los que den diferencias en la marcha blanca. Necesitamos saber quién puede contar el sábado 24 a la tarde o el domingo 25. Adelantado: el corte pasó del 8/11 al 25/10.",
-      "blocks": [
-        "f1-carga-real",
-        "f1-corte"
-      ]
-    },
-    {
-      "id": "a-usuarios",
-      "who": "valentin",
-      "due": "2026-10-09",
-      "status": "pendiente",
-      "title": "Quiénes van a usar el ERP y qué tiene que ver cada uno",
-      "detail": "Nombre, mail y rol de cada persona (depósito u oficina), y su celular si quiere recibir avisos por WhatsApp. Adelantado (era el 16/10): la capacitación es del 20 al 23/10 y cada uno tiene que tener su usuario antes.",
-      "blocks": [
-        "f1-usuarios",
-        "f1-capacitacion",
-        "f1-whatsapp"
-      ]
-    },
-    {
-      "id": "a-flex",
-      "who": "valentin",
-      "due": "2026-10-16",
-      "status": "pendiente",
-      "title": "Anotar las próximas cancelaciones FLEX en camino",
-      "detail": "Mercado Libre no deja probar FLEX con cuentas de prueba. Si nos pasan el número de venta de las próximas cancelaciones en camino (y las que recuerden de las últimas semanas), verificamos con casos reales que el ERP las resuelve bien. Adelantado (era el 23/10): empiecen a anotarlas desde ya y hasta el 16/10; las probamos el lunes 19 y el martes 20/10, antes de la decisión del 23.",
-      "blocks": [
-        "f1-flex"
-      ]
-    },
-    {
-      "id": "a-arca",
-      "who": "brian",
-      "due": "2026-11-09",
-      "status": "pendiente",
-      "title": "Certificado de ARCA y punto de venta de la SRL para el ERP",
-      "detail": "Con la clave fiscal de la SRL generamos juntos el certificado y un punto de venta nuevo para que el ERP facture sin mezclarse con Ecomm-App. Es una videollamada de 30 minutos la semana del 9/11 (ideal: el lunes 9): la clave la cargás vos, y el ERP tiene un asistente paso a paso. Con eso probamos con pedidos reales y el lunes 16/11 sale la primera factura.",
-      "blocks": [
-        "f2-facturacion"
-      ]
-    },
-    {
       "id": "a-etiqueta-ml",
       "who": "valentin",
       "due": "2026-10-02",
@@ -1168,6 +1080,116 @@
       "blocks": [
         "f1-wms-celular",
         "f4-inventario"
+      ]
+    },
+    {
+      "id": "a-full",
+      "who": "valentin",
+      "due": "2026-10-07",
+      "status": "pendiente",
+      "title": "Cómo arman hoy los envíos a FULL",
+      "detail": "Un ejemplo real de un envío a FULL (qué se manda, desde qué depósito y cómo lo registran hoy), el calendario de envíos a FULL y de recepciones grandes previstos hasta el 8/11, y si para la Cyber piensan mandar mercadería desde el depósito de Sebigus. Adelantado (era el 9/10): el stock con FULL se arma la semana del 13/10 y los envíos que estén en camino el día del corte se cargan aparte.",
+      "blocks": [
+        "f1-full",
+        "f1-stock"
+      ]
+    },
+    {
+      "id": "a-whatsapp",
+      "who": "ambos",
+      "due": "2026-10-07",
+      "status": "pendiente",
+      "title": "Número de WhatsApp para los avisos y cuenta comercial de Meta",
+      "detail": "Para los avisos: un número propio que no esté en uso en WhatsApp; lo mejor es un chip nuevo. No usen el número con el que hoy hablan con clientes o grupos: para pasarlo al sistema hay que borrar esa cuenta y se pierde el historial (compartirlo con la app WhatsApp Business solo se puede con un proveedor autorizado de Meta). Y la cuenta comercial de Walden en Meta, arrancando ya la verificación del negocio, que puede tardar hasta tres semanas (los avisos al equipo no la necesitan). Si está antes del 9/10, los avisos internos quedan andando para el corte (1/11); si no, van por correo y en el ERP.",
+      "blocks": [
+        "f1-whatsapp"
+      ]
+    },
+    {
+      "id": "a-tn",
+      "who": "ambos",
+      "due": "2026-10-09",
+      "status": "pendiente",
+      "title": "Acceso a Tienda Nube y fecha estimada de activación",
+      "detail": "Listo el 1/10: Brian creó la aplicación a medida en la tienda y el ERP ya la lee. Del 19 al 30/10 probamos la escritura de a una publicación y en el corte (1/11) su stock y sus pedidos pasan al stock central: desde ese día la pueden activar cuando quieran. Antes no, porque con la tienda vendiendo y su stock fuera del ERP se puede vender dos veces lo mismo. Falta saber cuándo piensan activarla.",
+      "blocks": [
+        "f0-accesos-tn",
+        "f1-tn-vincular",
+        "f1b-tn-stock",
+        "f2-propagar"
+      ]
+    },
+    {
+      "id": "a-fechas",
+      "who": "brian",
+      "due": "2026-10-09",
+      "status": "pendiente",
+      "title": "La SRL y la baja de Ecomm-App",
+      "detail": "Fecha estimada de la SRL: la necesitamos con su CUIT antes del 16/10, porque del 19 al 30/10 probamos la facturación con pedidos reales y en el corte (1/11) el ERP factura con ese CUIT (si no llega, definimos juntos con cuál arrancamos). Si con la SRL la cuenta de Mercado Libre sigue siendo la misma o cambia de titular. Y de Ecomm-App: que confirmen que se puede apagar su facturación en el corte (para no facturar dos veces) y cómo se da de baja el 30/11 (con cuánto aviso y cómo exportar los comprobantes).",
+      "blocks": [
+        "f2-facturacion",
+        "f2-apagado",
+        "f2-precios"
+      ]
+    },
+    {
+      "id": "a-usuarios",
+      "who": "valentin",
+      "due": "2026-10-09",
+      "status": "pendiente",
+      "title": "Quiénes van a usar el ERP y qué tiene que ver cada uno",
+      "detail": "Nombre, mail y rol de cada persona (depósito u oficina), y su celular si quiere recibir avisos por WhatsApp. Adelantado (era el 16/10): la capacitación es del 20 al 29/10 y cada uno tiene que tener su usuario antes.",
+      "blocks": [
+        "f1-usuarios",
+        "f1-capacitacion",
+        "f1-whatsapp"
+      ]
+    },
+    {
+      "id": "a-limpieza",
+      "who": "valentin",
+      "due": "2026-10-16",
+      "status": "pendiente",
+      "title": "Revisar y aprobar los SKU que faltan o están repetidos",
+      "detail": "Después del diagnóstico (6/10), el sistema propone cómo completar en el ERP y en la lista matriz los SKU que faltan o están repetidos, y ustedes aprueban (en Mercado Libre no se cambia ningún SKU mientras Ecomm-App siga andando, hasta el 30/11). Calculen un rato por día del 7 al 16/10 (el lunes 12 es feriado). Sin esto, esas publicaciones quedan sin vincular y desde el corte no reciben stock de nadie.",
+      "blocks": [
+        "f1-limpieza",
+        "f1-ml-vincular",
+        "f1-carga-real"
+      ]
+    },
+    {
+      "id": "a-conteo",
+      "who": "ambos",
+      "due": "2026-10-16",
+      "status": "pendiente",
+      "title": "Elegir cómo tomamos el stock de arranque",
+      "detail": "Proponemos usar el stock de Ecomm-App del día del corte y contar solo los más vendidos y los que den diferencias en la marcha blanca. Necesitamos saber quién puede contar el sábado 31/10 a la tarde o el domingo 1/11 (con el plan B, el sábado 7 o el domingo 8/11).",
+      "blocks": [
+        "f1-carga-real",
+        "f1-corte"
+      ]
+    },
+    {
+      "id": "a-flex",
+      "who": "valentin",
+      "due": "2026-10-16",
+      "status": "pendiente",
+      "title": "Anotar las próximas cancelaciones FLEX en camino",
+      "detail": "Mercado Libre no deja probar FLEX con cuentas de prueba. Si nos pasan el número de venta de las próximas cancelaciones en camino (y las que recuerden de las últimas semanas), verificamos con casos reales que el ERP las resuelve bien. Adelantado (era el 23/10): empiecen a anotarlas desde ya y hasta el 16/10; las probamos el lunes 19 y el martes 20/10, antes de la decisión del 30/10.",
+      "blocks": [
+        "f1-flex"
+      ]
+    },
+    {
+      "id": "a-arca",
+      "who": "brian",
+      "due": "2026-10-16",
+      "status": "pendiente",
+      "title": "Certificado de ARCA y punto de venta de la SRL para el ERP",
+      "detail": "Con la clave fiscal de la SRL generamos juntos el certificado y un punto de venta nuevo para que el ERP facture sin mezclarse con Ecomm-App. Es una videollamada de 30 minutos antes del viernes 16/10: la clave la cargás vos, y el ERP tiene un asistente paso a paso. Con eso, del 19 al 30/10 probamos con pedidos reales y desde el corte factura el ERP.",
+      "blocks": [
+        "f2-facturacion"
       ]
     },
     {
@@ -1230,7 +1252,7 @@
       "date": "2026-09-26",
       "state": "propuesta",
       "title": "Un solo sistema escribe el stock en Mercado Libre",
-      "detail": "Desde el arranque (26/10), el ERP. Si Ecomm-App y el ERP mandaran stock a la vez, se pisarían. Ecomm-App deja de sincronizar stock (a confirmar el 2/10) y sigue facturando. Si no se puede apagar, el ERP arranca sin escribir el stock (solo lo lee) y la escritura pasa al apagado de Ecomm-App (23 al 30/11; fecha actualizada el 1/10)."
+      "detail": "Desde el corte (1/11, o 8/11 con el plan B), el ERP, en Mercado Libre y en Tienda Nube. Si Ecomm-App y el ERP mandaran stock a la vez, se pisarían. En las pruebas de octubre, Ecomm-App no tiene que tocar las publicaciones de prueba (a confirmar el 2/10; si no deja excluirlas, probamos con publicaciones creadas para eso). (Fechas actualizadas el 1/10.)"
     },
     {
       "date": "2026-09-26",
@@ -1248,13 +1270,13 @@
       "date": "2026-09-26",
       "state": "propuesta",
       "title": "Reunión de 30 minutos todos los viernes",
-      "detail": "Repasamos esta página: qué se hizo, qué sigue y qué necesitamos de ustedes. Así ningún pedido se atrasa más de una semana. En octubre los viernes pesan doble: demos con datos reales el 9 y el 16, la decisión de arranque el 23 y el control antes de la Cyber el 30."
+      "detail": "Repasamos esta página: qué se hizo, qué sigue y qué necesitamos de ustedes. Así ningún pedido se atrasa más de una semana. En octubre los viernes pesan doble: demos con datos reales el 9 y el 16, el repaso de la primera semana de pruebas el 23 y la decisión de corte el 30."
     },
     {
       "date": "2026-09-28",
       "state": "tomada",
-      "title": "Adelantamos el arranque al lunes 26 de octubre",
-      "detail": "Lo decidió Ezequiel: la idea es que el ERP esté andando el 1/11, así que octubre es el mes de construir todo con datos reales. Como el 1/11 es domingo y el lunes 2 empieza CyberMonday (Cyber Week hasta el 8), el ERP toma el stock de Mercado Libre el lunes 26/10: no se cambia en plena Cyber sino una semana antes, y la Cyber llega con rodaje, el equipo acostumbrado y guardia reforzada. Plan B: si el viernes 23/10 (o el control del 30/10) no se cumplen los criterios, arrancamos el lunes 9/11 (desde el 1/10, con todo lo de noviembre corrido una semana). Siempre se puede volver a Ecomm-App, cargándole antes el stock del día."
+      "title": "Adelantamos el arranque al lunes 26 de octubre (reemplazada el 1/10)",
+      "detail": "Reemplazada por «Octubre de pruebas y el 1/11, listos para dejar Ecomm-App»: no hay arranque el 26/10; octubre es de pruebas de a una publicación y el corte se decide el 30/10 (1/11 u 8/11). La idea original: que el ERP estuviera andando el 1/11 y, como el 1/11 es domingo y el lunes 2 empieza CyberMonday, tomar el stock de Mercado Libre el lunes 26/10 para llegar a la Cyber con una semana de rodaje y guardia reforzada, con el 9/11 como plan B."
     },
     {
       "date": "2026-09-28",
@@ -1265,52 +1287,58 @@
     {
       "date": "2026-10-01",
       "state": "tomada",
-      "title": "Todo listo en noviembre",
-      "detail": "Lo decidió Ezequiel: nada queda para después de las fiestas. Se adelantan Tienda Nube (vinculada en solo lectura en octubre, apenas lleguen los accesos; stock y pedidos del 9 al 13/11), la facturación (primera factura el lunes 16/11, con el CUIT de la SRL), el mayorista (catálogo del 9 al 20/11 y pedidos directo al ERP hasta el 25/11) y el depósito por ubicaciones (del 9 al 25/11). Respuestas, precios y publicación en Tienda Nube, del 16 al 20/11; adiós a Ecomm-App el lunes 30/11. El arranque, la Cyber y el plan B (9/11) no cambian: con el plan B todo se corre una semana y lo que caería en Black Friday sale el lunes 30/11."
+      "title": "Todo listo en noviembre (actualizada el 1/10 a la noche)",
+      "detail": "Sigue en pie (nada queda para después de las fiestas), con las fechas de «Octubre de pruebas y el 1/11, listos para dejar Ecomm-App»: Tienda Nube al stock central, la facturación, las respuestas, los precios y la publicación en Tienda Nube entran en el corte (1/11 u 8/11), y el mayorista y el depósito por ubicaciones siguen el 25/11. La versión anterior ponía Tienda Nube en el stock central del 9 al 13/11, la primera factura el 16/11 y respuestas, precios y publicación del 16 al 20/11."
     },
     {
       "date": "2026-10-01",
       "state": "tomada",
       "title": "Tienda Nube se conecta en octubre, en solo lectura",
-      "detail": "Apenas lleguen los accesos, el ERP (que ya está preparado) se conecta a la tienda y lee productos, variantes y órdenes sin escribir nada; objetivo: vinculada el viernes 16/10. Su stock y sus pedidos pasan al stock central del 9 al 13/11 y desde el 16/11 la pueden activar cuando quieran. Antes no: con la tienda vendiendo y su stock fuera del ERP se puede vender dos veces lo mismo."
+      "detail": "Conectada el 1/10 con la aplicación a medida que creó Brian en la tienda. Lee productos, variantes y órdenes; del 19 al 30/10 se prueba la escritura de a una publicación (el acceso para escribir ya está dado) y en el corte su stock y sus pedidos pasan al stock central. Antes no: con la tienda vendiendo y su stock fuera del ERP se puede vender dos veces lo mismo."
     },
     {
       "date": "2026-10-01",
       "state": "propuesta",
       "title": "Congelamiento del 26 de noviembre al 10 de enero",
       "detail": "Black Friday (27 al 29/11), Navidad y Reyes: del 26/11 al 10/1 solo correcciones y ninguna entrega nueva. La guardia de temporada alta arranca el lunes 23/11. El apagado de Ecomm-App (23 al 30/11) es una tarea operativa, no un despliegue, así que no choca con el congelamiento. El 11/1 termina el congelamiento."
+    },
+    {
+      "date": "2026-10-01",
+      "state": "tomada",
+      "title": "Octubre de pruebas y el 1/11, listos para dejar Ecomm-App",
+      "detail": "Lo decidió Ezequiel: del 19 al 30/10 el ERP escribe en Mercado Libre y en Tienda Nube de a una publicación de prueba por canal, y Walden elige qué se manda (stock, precio, textos, fotos, atributos). El 1/11 todo listo para dejar Ecomm-App, facturación incluida: stock en los dos canales, facturas, respuestas, precios y publicaciones de ML a Tienda Nube. El viernes 30/10 decidimos: corte el domingo 1/11, o la Cyber con Ecomm-App y corte el 8/11 (plan B). Ya no hay arranque el 26/10. Lo demás de noviembre sigue igual."
     }
   ],
   "risks": [
     {
       "title": "Tiempo muy justo: octubre para construir todo",
       "level": "alto",
-      "detail": "Son tres semanas de construcción con datos reales (5 al 23/10) y el arranque cae una semana antes de la Cyber.",
-      "mitigation": "Alcance mínimo marcado como imprescindible, demos el 9 y el 16/10 (el 16 es el control de mitad de camino), marcha blanca del 19 al 23 y decisión el viernes 23 con criterios claros. Si algo se atrasa, se corre primero lo que no pone en riesgo el stock: el WMS para preparar y empacar, WhatsApp y el tablero. Si falta algo imprescindible, arrancamos el 9/11 (plan B) y lo de noviembre se corre una semana."
+      "detail": "Son dos semanas de construcción con datos reales (5 al 16/10) para todo lo que reemplaza a Ecomm-App, incluida la escritura en Mercado Libre y Tienda Nube, la facturación, las respuestas y los precios, y dos de pruebas (19 al 30/10) antes de un corte que cae el día antes de la Cyber.",
+      "mitigation": "Alcance mínimo marcado como imprescindible, demos el 9 y el 16/10 (el 16 es el control de mitad de camino), pruebas de a una publicación del 19 al 30 y decisión el viernes 30 con criterios claros. Si algo se atrasa, se corre primero lo que no pone en riesgo el stock: el WMS para preparar y empacar, WhatsApp y el tablero. Si falta algo imprescindible, la Cyber pasa con Ecomm-App y cortamos el 8/11 (plan B)."
     },
     {
-      "title": "Arrancar a una semana de la Cyber",
+      "title": "Cortar el día antes de la Cyber",
       "level": "alto",
-      "detail": "Si algo falla en la primera semana, la Cyber llega con el equipo todavía acostumbrándose y con picos de hasta 1.000 paquetes por día.",
-      "mitigation": "Semana de rodaje con acompañamiento diario; en la Cyber solo correcciones, con guardia reforzada y el envío de stock seguido en vivo; y la vuelta atrás a Ecomm-App ensayada, con el stock del día listo para cargarle antes de volver a prenderlo. El viernes 30/10 decidimos si seguimos en la Cyber o volvemos."
+      "detail": "Si se corta el domingo 1/11, la Cyber llega sin una semana de rodaje: el equipo todavía acostumbrándose y picos de hasta 1.000 paquetes por día.",
+      "mitigation": "Dos semanas de pruebas reales antes (19 al 30/10), decisión del 30/10 con criterios claros y, si hay dudas, la Cyber con Ecomm-App y corte el 8/11. Si cortamos: acompañamiento diario, solo correcciones, guardia reforzada, el envío de stock seguido en vivo y la vuelta atrás a Ecomm-App ensayada, con el stock del día listo para cargarle antes de volver a prenderlo."
     },
     {
       "title": "La previa de la Cyber en el depósito",
       "level": "alto",
-      "detail": "Del 13/10 al 1/11 el depósito recibe mucha mercadería y arma los envíos grandes a FULL para la Cyber (15.000 unidades la temporada pasada), justo cuando hay revisión de SKU, marcha blanca, capacitación, conteo y corte.",
-      "mitigation": "Que nos pasen el calendario de envíos a FULL y de recepciones grandes hasta el 8/11. Pedidos concretos y con fecha, capacitaciones de 30 a 45 minutos fuera de esos días y de las horas pico, y conteo solo de los más vendidos y de los que dieron diferencias. La recepción se puede seguir cargando con el Excel de siempre y los envíos a FULL que estén en camino el domingo 25 se cargan aparte en el corte."
+      "detail": "Del 13/10 al 1/11 el depósito recibe mucha mercadería y arma los envíos grandes a FULL para la Cyber (15.000 unidades la temporada pasada), justo cuando hay revisión de SKU, pruebas, marcha blanca, capacitación, conteo y corte.",
+      "mitigation": "Que nos pasen el calendario de envíos a FULL y de recepciones grandes hasta el 8/11. Pedidos concretos y con fecha, capacitaciones de 30 a 45 minutos fuera de esos días y de las horas pico, y conteo solo de los más vendidos y de los que dieron diferencias. La recepción se puede seguir cargando con el Excel de siempre y los envíos a FULL que estén en camino el día del corte se cargan aparte."
     },
     {
       "title": "Dos sistemas escribiendo el stock",
       "level": "alto",
-      "detail": "Si Ecomm-App y el ERP mandan stock a Mercado Libre a la vez, se pisan y aparecen ventas sin stock.",
-      "mitigation": "Confirmarlo con Ecomm-App el 2/10. Si no se puede, el ERP arranca el 26/10 sin escribir el stock (artículos, recepción, pedidos, tablero y alertas) y la escritura pasa al apagado de Ecomm-App (del 23 al 30/11). Mientras tanto Ecomm-App sigue mandando el stock, así que lo que entra por recepción también hay que pasarlo a Ecomm-App: si pasa esto, vemos juntos cómo hacerlo en un solo paso."
+      "detail": "Si Ecomm-App y el ERP escriben en la misma publicación a la vez, se pisan: aparecen ventas sin stock o precios cambiados.",
+      "mitigation": "En las pruebas de octubre, solo publicaciones que Ecomm-App no toca (si deja excluirlas una por una; si no, publicaciones creadas para probar). En el corte se apaga todo lo de Ecomm-App de una vez, con la vuelta atrás ensayada: primero se le carga el stock del día y recién después se vuelve a prender."
     },
     {
       "title": "Duplicar publicaciones",
       "level": "alto",
       "detail": "Lo que Valentin marcó como lo que no puede fallar.",
-      "mitigation": "En la Fase 1 el ERP no crea publicaciones: solo vincula las que existen, y las dudosas van a un reporte para revisar a mano."
+      "mitigation": "El ERP no crea publicaciones en Mercado Libre: solo vincula las que existen, y las dudosas van a un reporte para revisar a mano. En las pruebas de octubre escribe solo en las publicaciones de prueba elegidas, y en Tienda Nube solo crea las nuevas de Mercado Libre que pasen las reglas, nunca una que ya esté vinculada."
     },
     {
       "title": "Que el sistema se caiga en plena temporada",
@@ -1322,7 +1350,7 @@
       "title": "La guardia depende de una sola persona",
       "level": "medio",
       "detail": "El desarrollo, las demos, la capacitación y la guardia de la Cyber recaen sobre todo en Ezequiel, y los avisos graves por correo no despiertan a nadie a la noche.",
-      "mitigation": "Antes del 16/10, una segunda persona de Sebigus para la guardia, con acceso al servidor, la guía de vuelta atrás y los avisos; turnos escritos del 1 al 8/11, incluida la medianoche del domingo 1/11, cuando arranca el CyberMonday; y los avisos graves de la guardia por un canal que no dependa de la línea de Walden."
+      "mitigation": "Antes del 16/10, una segunda persona de Sebigus para la guardia, con acceso al servidor, la guía de vuelta atrás y los avisos; turnos escritos del 1 al 8/11, incluido el domingo del corte y la medianoche en que arranca el CyberMonday; y los avisos graves de la guardia por un canal que no dependa de la línea de Walden."
     },
     {
       "title": "Variantes con el mismo EAN",
@@ -1334,37 +1362,37 @@
       "title": "Picos de hasta 1.000 paquetes por día",
       "level": "medio",
       "detail": "En los días pico hay que mandar muchos cambios de stock a Mercado Libre, y Mercado Libre pone un tope a cuántos se pueden mandar.",
-      "mitigation": "Los cambios esperan su turno sin perderse, primero lo que se está vendiendo, y un control periódico corrige cualquier diferencia. Antes de la decisión del 23/10 simulamos un día de Cyber (3.000 cambios de stock en pocas horas) en el entorno de pruebas, con los límites reales de Mercado Libre."
+      "mitigation": "Los cambios esperan su turno sin perderse, primero lo que se está vendiendo, y un control periódico corrige cualquier diferencia. Antes de la decisión del 30/10 simulamos un día de Cyber (3.000 cambios de stock en pocas horas) en el entorno de pruebas, con los límites reales de Mercado Libre."
     },
     {
       "title": "Demoras en accesos o datos",
       "level": "alto",
       "detail": "Sin la app de Mercado Libre (30/9) y la exportación de Ecomm-App (2/10) no se puede construir con datos reales, y en octubre cada día cuenta.",
-      "mitigation": "Pedidos con fecha en esta página, el catálogo (sin costos ni proveedores) se puede armar desde Mercado Libre si falta la exportación, y ensayos con usuarios de prueba mientras tanto. Y el repaso de todos los viernes. Si el lunes 5/10 falta la app de Mercado Libre o la exportación, ese mismo día decimos si el 26/10 sigue en pie."
+      "mitigation": "Pedidos con fecha en esta página, el catálogo (sin costos ni proveedores) se puede armar desde Mercado Libre si falta la exportación, y ensayos con usuarios de prueba mientras tanto. Y el repaso de todos los viernes. Si el lunes 5/10 falta la app de Mercado Libre o la exportación, ese mismo día decimos si el 1/11 sigue en pie."
     },
     {
       "title": "Cambio de CUIT por la SRL",
       "level": "medio",
       "detail": "La facturación cambia de titular y puede cambiar también la cuenta de Mercado Libre.",
-      "mitigation": "La facturación del ERP se prende directamente con el CUIT y el punto de venta de la SRL, el lunes 16/11. Necesitamos la SRL con su CUIT antes del 9/11; si no llega, definimos juntos con qué CUIT arrancamos."
+      "mitigation": "La facturación del ERP se prueba y se prende directamente con el CUIT y el punto de venta de la SRL: pruebas del 19 al 30/10 y en vivo desde el corte. Necesitamos la SRL con su CUIT antes del 16/10; si no llega, definimos juntos con qué CUIT arrancamos."
     },
     {
       "title": "Tienda Nube sin fecha de activación",
       "level": "medio",
       "detail": "Si se activa con su stock fuera del ERP, las ventas de Tienda Nube no descuentan del stock central y se puede vender dos veces lo mismo.",
-      "mitigation": "El ERP se conecta en octubre (solo lectura) y del 9 al 13/11 suma su stock y sus pedidos al stock central: desde el 16/11 se puede activar cuando quieran. Antes, no."
+      "mitigation": "Conectada desde el 1/10 (solo lectura), con pruebas de escritura del 19 al 30/10 y su stock y sus pedidos en el stock central desde el corte: desde ese día se puede activar cuando quieran. Antes, no."
     },
     {
       "title": "Noviembre muy cargado, entre la Cyber y Black Friday",
       "level": "alto",
-      "detail": "Del 9 al 25/11 entran la facturación, Tienda Nube, las devoluciones, el mayorista y el depósito por ubicaciones, con el equipo saliendo de la Cyber y preparando Black Friday.",
-      "mitigation": "Todo se prueba primero en el entorno de pruebas y se prende por partes, cada cosa con su vuelta atrás. Primero lo que permite apagar Ecomm-App (facturación, respuestas, precios y Tienda Nube); si algo del mayorista o del depósito no llega al 25/11, sale el lunes 30/11, pasado Black Friday. Capacitaciones cortas, fuera de las horas pico."
+      "detail": "Del 9 al 25/11 entran la rentabilidad, las devoluciones, el mayorista y el depósito por ubicaciones, con el equipo saliendo de la Cyber (y recién cortado de Ecomm-App) y preparando Black Friday.",
+      "mitigation": "Lo que reemplaza a Ecomm-App ya entró en el corte; lo de noviembre se prueba primero en el entorno de pruebas y se prende por partes, cada cosa con su vuelta atrás. Si algo del mayorista o del depósito no llega al 25/11, sale el lunes 30/11, pasado Black Friday. Capacitaciones cortas, fuera de las horas pico."
     },
     {
-      "title": "Apagar Ecomm-App en plena temporada",
+      "title": "Apagar Ecomm-App justo antes de la Cyber",
       "level": "medio",
-      "detail": "El apagado (23 al 30/11) cae con Black Friday: si algo de lo que hacía Ecomm-App no anda en el ERP, se nota en el peor momento.",
-      "mitigation": "La facturación pasa el 16/11 y las respuestas, los precios y Tienda Nube el 20/11: llegan al apagado con una o dos semanas andando. Ecomm-App se apaga por partes y la baja es recién el lunes 30/11, pasado Black Friday."
+      "detail": "Si en el corte del 1/11 algo de lo que hacía Ecomm-App (stock, facturas, respuestas, precios, publicaciones en Tienda Nube) no anda en el ERP, se nota en plena Cyber.",
+      "mitigation": "Todo se prueba antes con publicaciones y pedidos reales (19 al 30/10) y el 30/10 se decide con criterios claros; si hay dudas, la Cyber pasa con Ecomm-App y cortamos el 8/11. Ecomm-App queda apagado pero disponible hasta el 30/11 por si hay que volver."
     },
     {
       "title": "Las cancelaciones FLEX solo se pueden probar con ventas reales",
@@ -1375,8 +1403,8 @@
     {
       "title": "Publicaciones nuevas sin vincular",
       "level": "alto",
-      "detail": "Van a sumar más de 1.000 SKU para fin de noviembre. Después del arranque, una publicación que no está vinculada no recibe stock de nadie.",
-      "mitigation": "El ERP detecta cada publicación nueva, la muestra en el aviso de arriba y se vincula con un clic, dando de alta el artículo en el mismo paso. En el rodaje y la Cyber revisamos esa lista a la mañana y a la tarde, y conviene cargar antes del 23/10 las altas de temporada que ya se conozcan."
+      "detail": "Van a sumar más de 1.000 SKU para fin de noviembre. Después del corte, una publicación que no está vinculada no recibe stock de nadie.",
+      "mitigation": "El ERP detecta cada publicación nueva, la muestra en el aviso de arriba y se vincula con un clic, dando de alta el artículo en el mismo paso. En la Cyber revisamos esa lista a la mañana y a la tarde, y conviene cargar antes del 30/10 las altas de temporada que ya se conozcan."
     },
     {
       "title": "La línea de WhatsApp no llega a tiempo",
@@ -1584,6 +1612,12 @@
       "kind": "hito",
       "title": "Tienda Nube conectada, dos semanas antes",
       "body": "Brian creó en la tienda la aplicación a medida del ERP y esa misma noche quedó conectada, en solo lectura: el ERP leyó los 5.272 productos y enlazó 5.198 con sus artículos de Mercado Libre por SKU, sin crear ni duplicar nada, y las ventas de la tienda entran en vivo. Para revisar: 74 productos que están solo en Tienda Nube y 2.522 artículos de Mercado Libre que no están en la tienda. En octubre, solo lectura; después, todo."
+    },
+    {
+      "date": "2026-10-01",
+      "kind": "decision",
+      "title": "Octubre de pruebas y el 1/11, listos para dejar Ecomm-App",
+      "body": "Lo decidió Ezequiel: del 19 al 30/10 el ERP escribe en Mercado Libre y en Tienda Nube de a una publicación de prueba por canal, y ustedes eligen qué manda en cada una (stock, precio, textos, fotos, atributos). El domingo 1/11 todo tiene que estar listo para dejar Ecomm-App, facturación incluida; el viernes 30/10 decidimos si cortamos ese día o, para no arriesgar la Cyber, el domingo 8/11. Ya no hay arranque el 26/10. Necesitamos antes del 16/10 el certificado de ARCA de la SRL, y saber de Ecomm-App (2/10) si deja excluir las publicaciones de prueba. Actualizamos fases, hitos, pedidos, riesgos y decisiones."
     }
   ]
 }
