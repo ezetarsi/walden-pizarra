@@ -2784,11 +2784,11 @@
         "Escritura de prueba, la parte del servidor: lista de publicaciones de prueba por canal (apagada), escritura en Mercado Libre y Tienda Nube solo en esas publicaciones, registro de cada envío con lo que había antes, deshacer y reconocimiento del eco. Desplegada con los dos canales apagados.",
         "Stock: ajuste manual en cada artículo de la lista y fotos de los productos en las miniaturas (pedido de Valentin).",
         "Barra superior con todo el ecosistema, cada uno en su color: lleno y brillando si está sincronizado, vacío si no.",
-        "Modo del ERP: Tienda Nube con su estado real."
+        "Modo del ERP: Tienda Nube con su estado real.",
+        "Restablecer la contraseña por correo: \"¿Te olvidaste la contraseña?\" en el ingreso, link de un solo uso que vence en 30 minutos y \"Mandar link\" en Usuarios."
       ],
       "next": [
         "Pantalla de la escritura de prueba (Configuración y ficha), para la demo del 16/10.",
-        "Restablecer la contraseña por correo (falta cargar el correo de cada usuario).",
         "Exportación de Ecomm-App y lista matriz; Excel de proveedores."
       ],
       "blockers": [
