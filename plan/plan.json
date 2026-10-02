@@ -257,12 +257,12 @@
     {
       "id": "f0-accesos-tn",
       "title": "Acceso a Tienda Nube",
-      "detail": "Cuenta de socio para crear la aplicación, instalarla en la tienda de Walden (aunque todavía no esté activa) y una tienda de prueba para ensayar la sincronización. El ERP ya está preparado: apenas llegue el acceso, se conecta y empieza a leer la tienda.",
+      "detail": "Brian creó en la tienda de Walden la aplicación a medida «Integración ERP» el 1/10: da el acceso directo, sin cuenta de socio ni instalación. Tiene acceso amplio desde el principio: en octubre el ERP solo lee, y después va a mandar stock y publicaciones sin tener que tocar nada en Tienda Nube.",
       "phase": "fase-0",
       "lane": "plataforma",
       "start": "2026-09-28",
-      "end": "2026-10-09",
-      "status": "pendiente",
+      "end": "2026-10-01",
+      "status": "hecho",
       "owner": "ambos",
       "priority": "importante"
     },
@@ -407,13 +407,13 @@
     {
       "id": "f1-tn-vincular",
       "title": "Tienda Nube conectada y vinculada (solo lectura)",
-      "detail": "Apenas lleguen los accesos, el ERP (que ya está preparado) se conecta a la tienda de Walden en solo lectura: lee productos, variantes y órdenes, y enlaza cada producto y variante con su SKU, sin crear ni duplicar nada (igual que con Mercado Libre: lo que no se pueda vincular sale en un reporte). Objetivo: vinculada el viernes 16/10. Todavía no manda stock: eso pasa del 9 al 13/11.",
+      "detail": "Conectada el 1/10, dos semanas antes de lo previsto, en solo lectura: el ERP leyó los 5.272 productos (con sus 304 categorías) y las ventas de la tienda, y enlazó 5.198 con sus artículos de Mercado Libre por SKU, sin crear ni duplicar nada. Las ventas nuevas de la tienda entran en vivo. Para revisar en la demo del viernes 16/10: 74 productos que están solo en Tienda Nube y 2.522 artículos de Mercado Libre que no están en la tienda. En octubre, solo lectura; después, todo (el stock y los pedidos al stock central del 9 al 13/11, o antes si lo deciden).",
       "phase": "fase-1",
       "lane": "tn",
       "start": "2026-10-01",
       "end": "2026-10-16",
       "status": "en_curso",
-      "progress": 20,
+      "progress": 90,
       "owner": "sebigus",
       "priority": "importante",
       "why": "“Qué no puede fallar: que reconozca las publicaciones de Mercado Libre y Tienda Nube, que ya van a estar creadas y activas, y que no busque duplicar ninguna de ellas.” — Valentin"
@@ -851,7 +851,7 @@
       "date": "2026-10-16",
       "kind": "hito",
       "status": "pendiente",
-      "detail": "Viernes 16/10: la tienda conectada en solo lectura (productos, variantes y órdenes) y sus productos y variantes enlazados con los SKU del ERP, sin duplicar. Depende de que lleguen los accesos (a más tardar el 9/10): el ERP ya está preparado. Su stock y sus pedidos pasan al stock central del 9 al 13/11."
+      "detail": "Adelantado: la tienda quedó conectada en solo lectura el 1/10 y sus productos y variantes enlazados con los SKU del ERP, sin duplicar (5.198 de 5.272). El viernes 16/10 se revisa en la demo lo que quedó sin vincular. Su stock y sus pedidos pasan al stock central del 9 al 13/11 (o antes, si lo deciden)."
     },
     {
       "id": "m-marcha-blanca",
@@ -1578,6 +1578,12 @@
       "kind": "decision",
       "title": "Todo listo en noviembre",
       "body": "Lo decidió Ezequiel: nada queda para después de las fiestas. Tienda Nube se conecta en octubre, apenas lleguen los accesos (en solo lectura; vinculada el viernes 16/10), y su stock y sus pedidos pasan al stock central del 9 al 13/11. Esa semana también: la rentabilidad (demo el viernes 13), costos y precios por Excel y la facturación lista con el CUIT de la SRL. El lunes 16/11 sale la primera factura desde el ERP y Ecomm-App deja de facturar. Del 16 al 20/11, respuestas automáticas, precios y publicaciones nuevas de Mercado Libre a Tienda Nube; del 9 al 25/11, devoluciones, el mayorista y el depósito por ubicaciones (los dos, listos el miércoles 25/11). Desde el 26/11, congelamiento por Black Friday y las fiestas, y el lunes 30/11, adiós a Ecomm-App. El arranque del 26/10, la Cyber y el plan B (9/11) no cambian; con el plan B, todo se corre una semana. Actualizamos fases, hitos, pedidos y decisiones."
+    },
+    {
+      "date": "2026-10-01",
+      "kind": "hito",
+      "title": "Tienda Nube conectada, dos semanas antes",
+      "body": "Brian creó en la tienda la aplicación a medida del ERP y esa misma noche quedó conectada, en solo lectura: el ERP leyó los 5.272 productos y enlazó 5.198 con sus artículos de Mercado Libre por SKU, sin crear ni duplicar nada, y las ventas de la tienda entran en vivo. Para revisar: 74 productos que están solo en Tienda Nube y 2.522 artículos de Mercado Libre que no están en la tienda. En octubre, solo lectura; después, todo."
     }
   ]
 }

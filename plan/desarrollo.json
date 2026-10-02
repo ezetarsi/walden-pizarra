@@ -2033,7 +2033,7 @@
     {
       "id": "d-tn",
       "title": "Tienda Nube conectada y vinculada (solo lectura)",
-      "summary": "Apenas lleguen los accesos, el ERP (que ya está preparado) se conecta a la tienda en solo lectura: lee productos, variantes y órdenes y enlaza cada producto y variante con su artículo, sin crear ni duplicar nada. Objetivo: vinculada el viernes 16/10. El stock y los pedidos pasan al stock central del 9 al 13/11 (d-tn-stock).",
+      "summary": "Conectada el 1/10 en solo lectura (dos semanas antes del objetivo del 16/10): el ERP lee productos, variantes y órdenes y enlaza cada producto y variante con su artículo por SKU, sin crear ni duplicar nada (5.198 de 5.272). Lo que quedó sin vincular se revisa en la demo del viernes 16/10. El stock y los pedidos pasan al stock central del 9 al 13/11 (d-tn-stock), o antes si lo deciden.",
       "module": "tn",
       "sprint": "s1",
       "start": "2026-10-01",
@@ -2045,26 +2045,26 @@
         "d-base"
       ],
       "needs": [
-        "Acceso a Tienda Nube: cuenta de socio, la app instalada en la tienda de Walden y una tienda de prueba (a más tardar el 9/10)"
+        "Acceso a Tienda Nube: la aplicación a medida «Integración ERP» en la tienda de Walden (listo el 1/10)"
       ],
       "impl": [
         "f1-tn-vincular"
       ],
       "tasks": [
         {
-          "title": "App de socio y webhooks firmados",
-          "date": "2026-10-06",
-          "done": false
+          "title": "Aplicación a medida y avisos en vivo",
+          "date": "2026-10-01",
+          "done": true
         },
         {
           "title": "Leer productos, variantes y órdenes (solo lectura)",
-          "date": "2026-10-08",
-          "done": false
+          "date": "2026-10-01",
+          "done": true
         },
         {
           "title": "Vincular productos y variantes",
-          "date": "2026-10-09",
-          "done": false
+          "date": "2026-10-01",
+          "done": true
         },
         {
           "title": "Tienda Nube vinculada, revisada en la demo del viernes 16/10",
@@ -2072,7 +2072,7 @@
           "done": false
         }
       ],
-      "tech": "App de socio creada desde el portal de socios e instalada en la tienda de Walden; webhooks verificados con HMAC-SHA256 (x-linkedstore-hmac-sha256); mismo libro de stock y reservas que Mercado Libre. Solo lectura hasta el 9/11: no escribe stock ni precios. La vinculación por SKU usa el maestro de artículos (d-importador) y las mismas reglas que Mercado Libre (d-vinculacion); lo dudoso va al mismo reporte de sin vincular."
+      "tech": "Aplicación a medida creada en el panel de la tienda: token directo (TN_ACCESS_TOKEN + TN_STORE_ID), sin portal de socios ni autorización. Los avisos se suscriben por la API a una dirección con una clave sacada del token (Tienda Nube no documenta cómo firma los de estas apps) y cada uno solo hace releer el producto o la venta. Mismo libro de stock y reservas que Mercado Libre. Solo lectura en octubre: no escribe stock ni precios hasta que se decida (el acceso para escribir ya está dado). La vinculación por SKU usa el maestro de artículos (d-importador) y las mismas reglas que Mercado Libre (d-vinculacion); lo dudoso va al mismo reporte de sin vincular."
     },
     {
       "id": "d-tn-stock",
