@@ -2852,6 +2852,16 @@
         "Certificado de ARCA y CUIT de la SRL (antes del 16/10).",
         "Correo de cada usuario en el ERP (para restablecer la contraseña)."
       ]
+    },
+    {
+      "date": "2026-10-04",
+      "done": [
+        "Marca de Walden: la W del logo vectorizada (99,9 % igual al original) en la interfaz, la pantalla de carga, las facturas, las etiquetas, los correos, los íconos y la página de mantenimiento.",
+        "Tres temas: el oscuro de siempre (sin cambios), Walden claro y Walden oscuro, con contraste AA verificado y un selector en el escritorio, el celular y el WMS.",
+        "App Android 1.6.0 publicada: ícono nuevo, cortina de arranque con la W animada igual que la web y el tema elegido recordado."
+      ],
+      "next": [],
+      "blockers": []
     }
   ],
   "decisions": [

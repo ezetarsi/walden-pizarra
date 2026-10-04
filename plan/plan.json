@@ -1638,6 +1638,12 @@
       "kind": "avance",
       "title": "Stock valorizado, días de stock y rotación",
       "body": "Lo pidió Brian y lo sumamos: el stock por depósito y FULL, valorizado a costo y a precio de venta, por producto, categoría, marca y proveedor, con los días de stock y la rotación. Arranca ya con el stock publicado en Mercado Libre y las ventas reales; el costo y el proveedor entran con la importación (5 al 9/10) y el stock del ERP con el stock central (16/10). Desde hoy se guarda una foto diaria del stock para calcular la rotación."
+    },
+    {
+      "date": "2026-10-04",
+      "kind": "avance",
+      "title": "La marca de Walden en el ERP, el WMS y la app",
+      "body": "El ERP y el WMS tienen la W del logo de Walden en todos lados (ícono de la app, pantalla de carga, barra lateral, login, facturas, etiquetas y correos) y tres temas: el oscuro de siempre, un Walden claro rehecho con el violeta y el verde de la marca y un Walden oscuro nuevo. Se elige desde el menú del usuario, el celular o el WMS. La app 1.6.0 ya está publicada: arranca con la W animada y recuerda el tema elegido."
     }
   ]
 }
