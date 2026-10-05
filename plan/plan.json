@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-10-01T19:56:00-03:00",
+  "updatedAt": "2026-10-05T08:41:00-03:00",
   "title": "Plan de implementación",
   "subtitle": "Del relevamiento a un ERP que reemplaza a Ecomm-App: octubre es para construirlo con datos reales y probarlo escribiendo de a una publicación en Mercado Libre y Tienda Nube; el 1/11 está todo listo para el corte (se decide el 30/10) y en noviembre se suman el mayorista y el depósito por ubicaciones. Acá marcamos lo hecho, lo que sigue y lo que necesitamos de ustedes.",
   "goal": {
@@ -29,7 +29,7 @@
       "start": "2026-10-05",
       "end": "2026-10-18",
       "accent": "violet",
-      "objective": "Construir con datos reales todo lo que reemplaza a Ecomm-App: artículos con proveedor y costo, publicaciones vinculadas sin duplicar, stock central con FULL, pedidos y FLEX, recepción y depósito con el celular, tablero y avisos; y la escritura en Mercado Libre y Tienda Nube con publicaciones de prueba, la facturación con el CUIT de la SRL, las respuestas, los precios y la publicación de lo nuevo de ML en Tienda Nube. Demos el 9 y el 16/10 (el 12 es feriado); el 16 elegimos las primeras publicaciones de prueba."
+      "objective": "Construir con datos reales todo lo que reemplaza a Ecomm-App (artículos con proveedor y costo, publicaciones vinculadas sin duplicar, stock central con FULL, pedidos y FLEX, recepción y depósito con el celular, tablero y avisos, la escritura de prueba en Mercado Libre y Tienda Nube, la facturación con el CUIT de la SRL, respuestas, precios y lo nuevo de ML en Tienda Nube) y, desde el 5/10, en paralelo, todo lo pedido el 4/10: costos y rentabilidad, permisos por usuario, proveedores, importador de OC, publicar y Preguntas. Demos el 9 y el 16/10 (el 12 es feriado)."
     },
     {
       "id": "fase-pruebas",
@@ -56,7 +56,7 @@
       "start": "2026-11-09",
       "end": "2026-11-15",
       "accent": "cyan",
-      "objective": "Afianzar con lo aprendido en la Cyber y sumar lo que falta: rentabilidad por artículo, proveedor y canal (demo el viernes 13/11) y costos y precios por Excel (10 y 11/11). Arrancan las devoluciones, el catálogo mayorista y el depósito por ubicaciones. Con el plan B (corte el 8/11), esta es la primera semana con el ERP y todo lo de noviembre se corre una semana."
+      "objective": "Afianzar con lo aprendido en la Cyber: la rentabilidad afinada con los datos reales (repaso el viernes 13/11) y los ajustes que pida el equipo. Arrancan las devoluciones, el catálogo mayorista y el depósito por ubicaciones. Con el plan B (corte el 8/11), esta es la primera semana con el ERP y todo lo de noviembre se corre una semana."
     },
     {
       "id": "fase-2",
@@ -124,13 +124,18 @@
       "accent": "blue"
     },
     {
+      "id": "publicar",
+      "label": "Publicar desde el ERP",
+      "accent": "lime"
+    },
+    {
       "id": "equipo",
       "label": "Puesta en marcha",
       "accent": "amber"
     },
     {
       "id": "facturacion",
-      "label": "Facturación ARCA",
+      "label": "Facturación: clientes y proveedores",
       "accent": "rose"
     },
     {
@@ -315,7 +320,7 @@
     {
       "id": "f1-articulos",
       "title": "Artículos, proveedores y marcas",
-      "detail": "Maestro de artículos con variantes, SKU, EAN (un mismo EAN puede ser de varias variantes), proveedor, marca, costo, packs por cantidad y unidades por bulto e inner. Importación desde Ecomm-App y la lista matriz, con cada artículo asignado a su proveedor. Dar de alta un artículo nuevo tiene que ser rápido (desde la recepción o a mano) y quedar listo para enlazarlo con su publicación.",
+      "detail": "Maestro de artículos con variantes, SKU, EAN (un mismo EAN puede ser de varias variantes), proveedor, marca, costo, packs por cantidad y unidades por bulto e inner. Importación desde Ecomm-App y la lista matriz, con cada artículo asignado a su proveedor. Dar de alta un artículo nuevo tiene que ser rápido (desde la recepción o a mano) y quedar listo para enlazarlo con su publicación. Antes de importar arreglamos que lo creado en el ERP no se borre al releer Mercado Libre. Cada proveedor con su CUIT y su condición frente al IVA (los usan después las facturas de proveedor y las órdenes de compra), y el alta acepta un artículo sin costo, que después pone la factura.",
       "phase": "fase-1",
       "lane": "articulos",
       "start": "2026-10-05",
@@ -324,6 +329,20 @@
       "owner": "sebigus",
       "priority": "imprescindible",
       "why": "“No tienen la función de asignarle un proveedor a los artículos, por lo que tenemos que hacerlo nosotros a través de fórmulas de Excel. Esto sería CLAVE mejorarlo.” — Valentin"
+    },
+    {
+      "id": "f1-costos-historial",
+      "title": "Costos con historial y cambio a mano: cada venta, con el costo de su momento",
+      "detail": "Desde la importación de Ecomm-App y la lista matriz (6 al 8/10), cada cambio de costo queda anotado: cuánto, desde cuándo, de dónde salió (Ecomm-App, la lista, un cambio a mano, el Excel o la factura del proveedor) y quién lo hizo. Así cada venta toma el costo que tenía el producto en ese momento, también las de octubre y las de la Cyber: es lo único que no se puede recuperar después. Desde el 9/10 se cambia un costo a mano en el ERP, con un motivo, y se ve el historial en la ficha (lo vemos en la demo). Hasta el corte, lo que cambien en Ecomm-App lo traemos cada viernes.",
+      "phase": "fase-1",
+      "lane": "articulos",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "owner": "sebigus",
+      "priority": "imprescindible",
+      "why": "Brian y Valentin (4/10): «Si se hicieron N ventas con un costo y a mitad de temporada aumenta el costo, el resto de las ventas sale calculadas con el nuevo costo. […] Así que se debería guardar en cada venta el costo de ese momento del producto.»",
+      "progress": 10
     },
     {
       "id": "f1-ml-vincular",
@@ -347,14 +366,15 @@
       "lane": "ml",
       "start": "2026-10-01",
       "end": "2026-10-07",
-      "status": "pendiente",
+      "status": "en_curso",
+      "progress": 20,
       "owner": "sebigus",
       "priority": "imprescindible"
     },
     {
       "id": "f1-usuarios",
       "title": "Usuarios y permisos",
-      "detail": "Cada persona entra con su usuario. El depósito ve lo que necesita para recibir y preparar; la oficina ve también costos y rentabilidad.",
+      "detail": "Cada persona entra con su usuario y su lista de permisos: se elige una plantilla (Administración, Oficina o Depósito) y se tilda o destilda lo que haga falta (ver «Permisos detallados por usuario», en construcción desde el 5/10). El Depósito ya no recibe ni ve costos (ni en la compu, ni en el celular, ni en los avisos): lo resuelve el servidor y ya está hecho (4/10). Quién contesta y quién configura las Preguntas sale de estos permisos. El martes 13/10 cargamos a cada persona con Valentin, antes de la capacitación.",
       "phase": "fase-1",
       "lane": "plataforma",
       "start": "2026-10-08",
@@ -481,7 +501,7 @@
     {
       "id": "f1-recepcion",
       "title": "Recepción de mercadería con escáner",
-      "detail": "Se carga el remito, el depósito escanea lo que llegó y el sistema marca qué es reposición y qué es artículo nuevo, y muestra las diferencias contra el remito. La oficina hace el segundo control y aprueba con un clic: el stock se actualiza en todos los canales. Si un EAN es de varias variantes, se elige con foto (y se puede imprimir una etiqueta interna por SKU). Mientras el equipo se acostumbra, también se puede cargar el ingreso subiendo el Excel de control de siempre. Se puede hacer con la cámara del celular (web o app Android), sin comprar lectores. Se prueba con un remito real en la demo del 16/10.",
+      "detail": "Se carga el remito, el depósito escanea lo que llegó y el sistema marca qué es reposición y qué es artículo nuevo, y muestra las diferencias contra el remito. La oficina hace el segundo control y aprueba con un clic: el stock se actualiza en todos los canales. Si un EAN es de varias variantes, se elige con foto (y se puede imprimir una etiqueta interna por SKU). Mientras el equipo se acostumbra, también se puede cargar el ingreso subiendo el Excel de control de siempre. Se puede hacer con la cámara del celular (web o app Android), sin comprar lectores. Lo recibido se compara con la factura del proveedor y, si falta algo, queda anotada la nota de crédito que hay que reclamarle. Se prueba con un remito real en la demo del 16/10.",
       "phase": "fase-1",
       "lane": "deposito",
       "start": "2026-10-07",
@@ -581,7 +601,7 @@
     {
       "id": "f1-marcha-blanca",
       "title": "Marcha blanca en paralelo",
-      "detail": "El ERP funciona con los datos reales y solo escribe en las publicaciones de prueba. Todos los días comparamos su stock contra Ecomm-App y la realidad, y explicamos cada diferencia. La comparación arranca en silencio el jueves 15/10, así el 30 decidimos con más de dos semanas de datos: es la base de la decisión del viernes 30/10. Si la decisión es esperar, la marcha blanca sigue durante la Cyber (solo se mira) hasta el corte del 8/11.",
+      "detail": "El ERP funciona con los datos reales y solo escribe en las publicaciones de prueba. Todos los días comparamos su stock contra Ecomm-App y la realidad, y explicamos cada diferencia. También comparamos la ganancia de cada venta con la de Ecomm-App (26 y 27/10). La comparación arranca en silencio el jueves 15/10, así el 30 decidimos con más de dos semanas de datos: es la base de la decisión del viernes 30/10. Si la decisión es esperar, la marcha blanca sigue durante la Cyber (solo se mira) hasta el corte del 8/11.",
       "phase": "fase-pruebas",
       "lane": "equipo",
       "start": "2026-10-19",
@@ -591,9 +611,23 @@
       "priority": "imprescindible"
     },
     {
+      "id": "f1-costo-venta",
+      "title": "El costo guardado en cada venta, la ganancia en Pedidos y la rentabilidad",
+      "detail": "Cada venta de Mercado Libre y de Tienda Nube guarda el costo que tenía el producto al venderse (también los packs), y Pedidos muestra la ganancia real de cada una: precio, comisión, envío, impuestos y costo. Con eso, la rentabilidad: qué deja cada artículo, proveedor, marca, categoría y canal en el período que elijan, con la ganancia, el margen y cuántas unidades salieron con cada costo, y avisos de baja rentabilidad. Las ventas de antes se completan solas desde el historial (las anteriores a la importación, estimadas con el primer costo conocido, salvo que nos pasen los costos viejos). La ve solo quien ve costos: el depósito no. En la demo del 9/10 la vemos con ventas reales y en la marcha blanca (26 y 27/10) la comparamos con Ecomm-App.",
+      "phase": "fase-1",
+      "lane": "articulos",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "owner": "sebigus",
+      "priority": "importante",
+      "why": "Es lo que decidieron el 4/10: la rentabilidad con el costo de cada venta y no con el de hoy. Verlo antes del corte permite comparar la ganancia con Ecomm-App en la marcha blanca.",
+      "progress": 10
+    },
+    {
       "id": "f1-capacitacion",
       "title": "Capacitación del equipo",
-      "detail": "Sesiones cortas (30 a 45 minutos), fuera de las horas pico de armado. Oficina: artículos, costos, tablero, alertas y avisos (martes 20 y jueves 22), y facturación, respuestas, precios y publicaciones (martes 27). Depósito: recepción y consulta con el celular, devoluciones FLEX y envíos a FULL (miércoles 21); preparación y empaque con el celular (viernes 23, ya con los ajustes de la prueba del 21). Y una guía rápida para tener a mano.",
+      "detail": "Sesiones cortas (30 a 45 minutos), fuera de las horas pico de armado. Oficina: artículos, costos y rentabilidad, tablero, alertas y avisos (martes 20 y jueves 22), y facturación de clientes y proveedores, órdenes de compra, el menú Preguntas, precios y publicaciones (martes 27). Depósito: recepción y consulta con el celular, devoluciones FLEX y envíos a FULL (miércoles 21); preparación y empaque con el celular (viernes 23, ya con los ajustes de la prueba del 21). Y una guía rápida para tener a mano.",
       "phase": "fase-pruebas",
       "lane": "equipo",
       "start": "2026-10-19",
@@ -605,7 +639,7 @@
     {
       "id": "f1-corte",
       "title": "Corte del domingo 1/11 y plan de vuelta atrás",
-      "detail": "Si el viernes 30/10 decidimos cortar: el domingo 1/11 se apaga Ecomm-App (stock, facturación, respuestas, precios y migración a Tienda Nube), se toma el stock de arranque (el de Ecomm-App más un conteo rápido de los más vendidos y de los que dieron diferencias, el sábado 31 o el domingo 1) y el ERP empieza a mandar el stock a Mercado Libre y a Tienda Nube, antes de la medianoche en que arranca el CyberMonday. Las ventas pagadas que todavía no salieron, los envíos a FULL en camino y los paquetes FLEX que están volviendo se cargan aparte, para no contarlos dos veces. Queda escrito paso a paso cómo volver a Ecomm-App si algo sale mal: primero se le carga el stock del día desde el ERP (un Excel que el ERP deja listo cada mañana desde el corte hasta el 8/11) y recién después se vuelve a prender. Lo ensayamos el jueves 29/10. Con el plan B, lo mismo el domingo 8/11.",
+      "detail": "Si el viernes 30/10 decidimos cortar: el domingo 1/11 se apaga Ecomm-App (stock, facturación, respuestas y mensajes automáticos, precios y migración a Tienda Nube), se toma el stock de arranque (el de Ecomm-App más un conteo rápido de los más vendidos y de los que dieron diferencias, el sábado 31 o el domingo 1) y el ERP empieza a mandar el stock a Mercado Libre y a Tienda Nube, antes de la medianoche en que arranca el CyberMonday. Las ventas pagadas que todavía no salieron, los envíos a FULL en camino y los paquetes FLEX que están volviendo se cargan aparte, para no contarlos dos veces. Queda escrito paso a paso cómo volver a Ecomm-App si algo sale mal: primero se le carga el stock del día desde el ERP (un Excel que el ERP deja listo cada mañana desde el corte hasta el 8/11) y recién después se vuelve a prender. Lo ensayamos el jueves 29/10. Con el plan B, lo mismo el domingo 8/11.",
       "phase": "fase-pruebas",
       "lane": "equipo",
       "start": "2026-10-26",
@@ -640,8 +674,8 @@
     },
     {
       "id": "f1b-rentabilidad",
-      "title": "Rentabilidad por artículo, proveedor y canal",
-      "detail": "Con las comisiones y los costos de envío de cada venta: qué deja cada artículo, proveedor y canal, con avisos de baja rentabilidad. La vemos en la demo del viernes 13/11.",
+      "title": "Rentabilidad afinada con los datos de la Cyber",
+      "detail": "La rentabilidad con el costo de cada venta anda desde el 9/10 (ver «El costo guardado en cada venta, la ganancia en Pedidos y la rentabilidad»). Pasada la Cyber la afinamos con los datos reales: revisamos los costos usados, las ventas que quedaron sin costo y las comisiones y envíos de esos días, ajustamos los avisos de baja rentabilidad y, con las devoluciones de noviembre, se resta lo que se pierde en cada una. La repasamos juntos en la demo del viernes 13/11.",
       "phase": "fase-1b",
       "lane": "tablero",
       "start": "2026-11-09",
@@ -650,6 +684,62 @@
       "owner": "sebigus",
       "priority": "importante",
       "why": "“Rentabilidad de cada artículo y de cada proveedor, dar avisos de proveedores y/o artículos con baja rentabilidad, esto es clave para tomar decisiones.” — Valentin"
+    },
+    {
+      "id": "f1b-permisos",
+      "title": "Permisos detallados por usuario",
+      "detail": "En lugar de tres roles fijos, cada usuario tiene su lista de permisos: por cada menú, «Ver» (lector) y «Editar» (editor), más casillas para lo delicado (aprobar remitos, configurar ARCA, prender la respuesta automática, escribir en Mercado Libre y Tienda Nube, ver costos, pagar a proveedores). Los tres roles de hoy pasan a ser plantillas: se elige una y se tilda o destilda lo que haga falta para cada persona. El servidor lo controla en cada pantalla, también en el celular. Con «ver como» esa persona, el historial de cambios y los avisos según los permisos. Lo vemos en la demo del 9/10 y el 13/10 cargamos a cada persona con Valentin, antes de la capacitación.",
+      "phase": "fase-1",
+      "lane": "plataforma",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "owner": "sebigus",
+      "priority": "importante",
+      "why": "Brian y Valentin (4/10): «cambiar los 3 roles básicos por creación de usuarios con el detalle de permisos, tildar o destildar cualquier permiso para tener un manejo completo de qué hace y qué no cada usuario, como lector y como editor».",
+      "progress": 10
+    },
+    {
+      "id": "f1b-listo",
+      "title": "Listo para publicar: qué le falta a cada ficha y si va a catálogo",
+      "detail": "En Publicaciones, un filtro nuevo «Para publicar»: listas para Mercado Libre, listas para Tienda Nube, a las que les falta algo y aptas para catálogo. Cada ficha dice, para cada canal, si está lista o qué le falta, con un botón que lleva a completar cada cosa, y se puede validar con Mercado Libre antes de crear. También muestra cuándo Mercado Libre dice que una publicación puede ir a catálogo. Es solo mirar: no escribe nada en los canales. Para probar en la demo del 9/10.",
+      "phase": "fase-1",
+      "lane": "publicar",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "owner": "sebigus",
+      "priority": "deseable",
+      "why": "Brian y Valentin (4/10): «un filtro \"Listo para publicar\" con los productos que tienen todos los campos obligatorios completos (y si no están todos, un indicador)».",
+      "progress": 10
+    },
+    {
+      "id": "f2-publicar",
+      "title": "Crear desde el ERP: familias, «Publicar similar» y catálogo con un clic",
+      "detail": "Activar en catálogo con un clic (con confirmación y un aviso cuando Mercado Libre pausa la publicación de hoy); «Publicar similar»: al dar de alta un producto de una familia que ya existe, se carga solo lo que comparte con sus parecidos (marca, categoría, atributos, descripción, medidas) y se completa con el catálogo de Mercado Libre por EAN; y crear en Mercado Libre y en Tienda Nube desde la ficha, con fotos propias. Todo con vista previa y confirmación. Se construye para la demo del 9/10 con los interruptores apagados: crear y activar en catálogo escriben en los canales, así que se prenden cuando ustedes lo decidan (16/10), de a una: en las pruebas del 19 al 30/10 solo si lo permiten, porque la regla del 1/10 no deja crear nada en las pruebas, o desde el corte (1/11).",
+      "phase": "fase-1",
+      "lane": "publicar",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "owner": "sebigus",
+      "priority": "deseable",
+      "why": "Brian y Valentin (4/10): «al dar de alta un producto nuevo de una familia existente, que se cargue automáticamente la info compartida de productos parecidos», y que revise si es apta para «Publicación de Catálogo» y la active «con 1 clic».",
+      "progress": 10
+    },
+    {
+      "id": "f1b-preguntas",
+      "title": "Preguntas: respuesta con datos, métricas y lo que falta de Ecomm-App",
+      "detail": "Se construye con el resto de Preguntas, para la demo del 9/10: la respuesta con datos (si el ERP está seguro con la ficha y el stock de esa publicación, responde eso; si no, el preescrito), que corre en la sombra desde el 19/10 y se prende solo si ustedes la aprueban revisando lo que habría respondido; las métricas (cuánto tardamos, quién respondió, cuántas quedaron solo con el preescrito); y ocultar, bloquear o eliminar, el apodo del comprador en el saludo y el aviso de entrega a acordar por correo en Tienda Nube, cada uno con su interruptor. Una respuesta escrita con inteligencia artificial (como el modo ChatGPT de Ecomm-App) la decidimos con ustedes el 16/10: usaría la misma clave de Claude y, si la quieren, la sumamos del 19 al 23/10, en sombra como la respuesta con datos.",
+      "phase": "fase-1",
+      "lane": "ml",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "owner": "sebigus",
+      "priority": "deseable",
+      "why": "El mensaje preescrito, como hoy en Ecomm-App, deja la pregunta cerrada sin la respuesta real: Mercado Libre acepta una sola respuesta. Ecomm-App además tiene métricas, bloqueo de compradores y un modo con ChatGPT.",
+      "progress": 10
     },
     {
       "id": "f1b-tn-stock",
@@ -677,15 +767,72 @@
     },
     {
       "id": "f1-costos-excel",
-      "title": "Costos y precios masivos por Excel",
-      "detail": "Subir un Excel para actualizar costos (y precios de referencia) de muchos artículos a la vez, con vista previa de los cambios antes de aplicarlos. Hoy se hace en Ecomm-App. Pasa después del corte: los costos iniciales ya entran con el importador del catálogo.",
-      "phase": "fase-1b",
+      "title": "Costos y listas de proveedores por Excel",
+      "detail": "Subir un Excel para actualizar costos de muchos artículos a la vez, con vista previa de las diferencias y de cómo cambia la ganancia antes de aplicar, con su historial. Hoy se hace en Ecomm-App. Las listas de precios de los proveedores llegan siempre en Excel (decisión del 4/10): el ERP recuerda el formato de cada proveedor y guarda su lista por artículo, como referencia de cuánto cuesta reponer. Proponemos que la lista no cambie el costo, que lo pone la factura. Lo probamos con sus listas reales (7/10) en la demo del 9/10.",
+      "phase": "fase-1",
       "lane": "articulos",
-      "start": "2026-11-10",
-      "end": "2026-11-11",
-      "status": "pendiente",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
       "owner": "sebigus",
-      "priority": "importante"
+      "priority": "importante",
+      "progress": 10
+    },
+    {
+      "id": "f2-facturas-proveedor",
+      "title": "Facturas y notas de crédito y débito de proveedores: el costo lo pone la factura",
+      "detail": "En Facturación, un selector arriba: Clientes / Proveedores. Del lado de proveedores se cargan las facturas (A, A con leyenda, B y C) con los controles de ARCA, y las notas de crédito y de débito asociadas a su factura. Al confirmar la factura, sus productos toman ese costo; una nota de crédito por un descuento (por ejemplo el 10 %) baja el costo de esa compra y, si lo deciden, corrige las ventas que ya salieron con ese costo. Con la constancia de ARCA en el alta del proveedor y el Libro IVA Compras para el contador. Lo probamos con sus facturas reales (7/10) en la demo del 9/10; la verificación con ARCA se prende con el certificado de la SRL (antes del 16/10).",
+      "phase": "fase-1",
+      "lane": "facturacion",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "owner": "sebigus",
+      "priority": "importante",
+      "why": "Brian y Valentin (4/10): «Sistema de carga de facturas, notas de crédito, recibos y cheques para tener las cuentas de cada proveedor, en el mismo menú de Facturación, con un selector arriba entre Facturas de Cliente / Proveedor», y «el costo es cargado por la factura de proveedor».",
+      "progress": 10
+    },
+    {
+      "id": "f1-cuenta-proveedor",
+      "title": "Cuenta corriente de proveedores: pagos, recibos, cheques y retenciones",
+      "detail": "La cuenta de cada proveedor en el ERP: facturas, notas de crédito, pagos y saldo, con los vencimientos y un aviso semanal de lo que hay que pagar. Las órdenes de pago se arman con todos los medios (transferencia, efectivo, cheques propios y de terceros), se imputan a sus facturas o quedan a cuenta, y llevan el recibo del proveedor adjunto; los cheques tienen su cartera y su chequera. Las retenciones de Ganancias las calcula el ERP (y las de Ingresos Brutos e IVA, si el contador dice que corresponden: del 19 al 23/10), con su certificado. Para la demo del 9/10, arrancando con el saldo de cada proveedor a una fecha.",
+      "phase": "fase-1",
+      "lane": "facturacion",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "progress": 10,
+      "owner": "sebigus",
+      "priority": "importante",
+      "why": "Brian y Valentin (4/10): «Sistema de carga de facturas, notas de crédito, recibos y cheques para tener las cuentas de cada proveedor, en el mismo menú de Facturación»."
+    },
+    {
+      "id": "f1-casilla-facturas",
+      "title": "La casilla de facturas, leída sola con ARCA y Claude",
+      "detail": "El ERP lee solo la casilla nueva de facturas de proveedores (proponemos facturas@waldentoys.com.ar): toma cada correo con su PDF, lee el QR y el texto, verifica la factura con ARCA y Claude arma los renglones; queda en una bandeja para que una persona la revise y la confirme (nada se confirma solo). También se puede subir una factura a mano por el mismo camino y comparar el mes con «Mis Comprobantes» de ARCA. Queda construido para la demo del 9/10 y se prende cuando estén la casilla (la crea Ezequiel, con la contraseña cargada en el servidor) y la clave de Claude a nombre de Walden (la verificación con ARCA, con el certificado de la SRL); mientras tanto, la casilla junta las facturas y el ERP las lee todas cuando se prende.",
+      "phase": "fase-1",
+      "lane": "facturacion",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "progress": 10,
+      "owner": "ambos",
+      "priority": "importante",
+      "why": "Brian y Valentin (4/10): Brian les pide a todos los proveedores la factura electrónica y se crea una casilla de correo nueva para recibirlas."
+    },
+    {
+      "id": "f2-importador-oc",
+      "title": "Alta de productos desde la orden de compra, con la revisión de Claude",
+      "detail": "Se sube la orden de compra del proveedor (Excel o CSV; en PDF o foto, la lee Claude) y el ERP la controla con las reglas fijas de cada proveedor: códigos, cantidades y bultos, descuentos, IVA, totales y precio contra la última compra. Marca qué no cierra, da de alta los productos nuevos con la información de su familia y deja la recepción del depósito precargada con lo pedido. Si algo no cierra, Claude analiza la OC, marca qué no cierra y qué hay que definir, y se corrige con un chat: Claude propone y una persona acepta. Con la factura del proveedor, compara lo pedido, lo recibido y lo facturado (lo recibido, con la recepción en el ERP). Los formatos de los proveedores principales los precargamos con sus OC reales (7/10) y el de un proveedor nuevo se arma en pantalla; también se usa desde el celular. Las reglas fijas andan desde la demo del 9/10; Claude se prende con la clave de Walden.",
+      "phase": "fase-1",
+      "lane": "articulos",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "owner": "sebigus",
+      "priority": "importante",
+      "why": "Brian y Valentin (4/10): dar de alta los productos cargando la orden de compra del proveedor, con validaciones fijas y, si algo no cierra, que Claude analice la OC, marque qué no cierra y qué hay que definir, con un chat para corregir.",
+      "progress": 10
     },
     {
       "id": "f2-guardia",
@@ -727,15 +874,45 @@
     },
     {
       "id": "f2-respuestas",
-      "title": "Respuestas automáticas fuera de horario",
-      "detail": "Reemplazar las respuestas automáticas por rango horario que hoy da Ecomm-App, para poder apagarlo sin perder nada. Se arma hasta el 23/10, se prueba con las publicaciones de prueba y entra en el corte.",
+      "title": "Respuestas automáticas por días y horarios, con saludo y firma",
+      "detail": "Lo que hoy hace Ecomm-App con las preguntas fuera de horario, en el ERP: reglas por días y horarios (fuera del horario de atención, feriados y fechas que ustedes elijan) con el mensaje preescrito de hoy, y un saludo y una firma que se cargan una vez. Se construye del 5 al 9/10 (la ven en la demo del 9/10) y en la del 16/10 la cargamos con ustedes con los textos y horarios de Ecomm-App. Desde el 19/10 corre en sombra: decide qué respondería a cada pregunta real sin mandar nada, y lo comparamos con lo que respondió Ecomm-App. Del 20 al 23/10 responde de verdad solo a las cuentas personales del equipo, y el jueves 29/10 entra en el ensayo del corte. En el corte se apaga en Ecomm-App y recién después se prende en el ERP: nunca los dos a la vez. Nunca responde sola una pregunta que Mercado Libre retuvo o marcó como spam.",
       "phase": "fase-1",
       "lane": "ml",
-      "start": "2026-10-13",
+      "start": "2026-10-05",
       "end": "2026-11-01",
-      "status": "pendiente",
+      "status": "en_curso",
       "owner": "sebigus",
-      "priority": "importante"
+      "priority": "imprescindible",
+      "why": "Brian y Valentin (4/10): \"respuesta automática con mensaje preescrito en días y horarios específicos, con saludo y firma configurables y preescritos\". Ecomm-App se apaga en el corte: si el ERP no responde, las preguntas de la noche y del fin de semana quedan esperando en plena Cyber, y Mercado Libre mide el tiempo de respuesta todo el día.",
+      "progress": 10
+    },
+    {
+      "id": "f2-preguntas",
+      "title": "Menú Preguntas: responder desde el ERP y respuestas rápidas",
+      "detail": "Un menú propio, Preguntas, abajo de Publicaciones, con el número de preguntas sin responder. Adentro: la bandeja (primero las sin responder, con el plazo, el stock de cada variante y si el comprador ya compró), las respuestas rápidas (título, color, texto y palabras clave para que el ERP sugiera la que va, como en Ecomm-App, y se insertan con @) y el saludo, la firma y el horario de atención. Se responde desde el ERP con el saludo y la firma ya puestos y viendo cómo le llega; si el texto tiene un teléfono, un correo o un link, no deja mandarlo, porque Mercado Libre lo sanciona. El menú, las respuestas rápidas (cargamos las de Ecomm-App) y responder desde el ERP se construyen para la demo del 9/10. Responder escribe en Mercado Libre: con el permiso de mensajes (13/10), se prende cuando ustedes quieran, dentro de las pruebas (primero un admin, después la oficina) o desde el corte.",
+      "phase": "fase-1",
+      "lane": "ml",
+      "start": "2026-10-05",
+      "end": "2026-11-01",
+      "status": "en_curso",
+      "owner": "sebigus",
+      "priority": "importante",
+      "why": "Brian y Valentin (4/10): \"extraer la sección de preguntas de Ecomm-App con todas sus funciones\", \"más accesible desde un menú propio (abajo de Publicaciones)\" y \"poder responder desde el ERP\".",
+      "progress": 10
+    },
+    {
+      "id": "f2-acordar",
+      "title": "Mensaje preescrito para ventas con entrega a acordar",
+      "detail": "Cuando se paga una venta de Mercado Libre con entrega a acordar, el ERP arma solo el mensaje preescrito, una vez por compra (un carrito es un solo mensaje): hasta 350 caracteres, con el nombre del comprador y el producto, sin teléfonos, correos ni links. Lo deja en «Para enviar», en el menú Preguntas y en el detalle de la venta, y lo manda una persona, como hoy en Ecomm-App: con «Enviar a Mercado Libre» o con «Copiar», para pegarlo en la mensajería de la venta. Nunca sale solo. Si en esa venta ya le escribieron (ustedes o el comprador), queda marcado «Ya le escribieron» para no mandarlo dos veces. Se construye del 5 al 9/10 y desde el 19/10 corre simulando, comparado con el que se manda desde Ecomm-App. En el corte se deja de mandar desde Ecomm-App y se manda desde el ERP. «Copiar» anda sin el permiso de mensajes de Mercado Libre; «Enviar», con el permiso (13/10).",
+      "phase": "fase-1",
+      "lane": "ml",
+      "start": "2026-10-05",
+      "end": "2026-11-01",
+      "status": "en_curso",
+      "owner": "sebigus",
+      "priority": "importante",
+      "why": "Brian y Valentin (4/10): \"extraer la función de mensaje automático preescrito para ventas con entrega a acordar\". Hoy Ecomm-App lo arma solo y lo manda una persona; el 1/11 Ecomm-App se apaga.",
+      "progress": 10
     },
     {
       "id": "f2-precios",
@@ -765,7 +942,7 @@
     {
       "id": "f2-apagado",
       "title": "Ecomm-App apagado y dado de baja",
-      "detail": "En el corte (1/11, o 8/11 con el plan B) se apaga todo lo que hace Ecomm-App: stock, facturación, respuestas, precios y migración a Tienda Nube. Queda disponible por si hay que volver y el lunes 30/11, pasado Black Friday, se da de baja, mucho antes de que venza el plan. Es una tarea operativa, no un despliegue: no choca con el congelamiento.",
+      "detail": "En el corte (1/11, o 8/11 con el plan B) se apaga todo lo que hace Ecomm-App: stock, facturación, respuestas y mensajes automáticos, precios y migración a Tienda Nube. Queda disponible por si hay que volver y el lunes 30/11, pasado Black Friday, se da de baja, mucho antes de que venza el plan. Es una tarea operativa, no un despliegue: no choca con el congelamiento.",
       "phase": "fase-arranque",
       "lane": "equipo",
       "start": "2026-11-01",
@@ -858,11 +1035,11 @@
     },
     {
       "id": "m-demo",
-      "title": "Primera demo con datos reales",
+      "title": "Primera demo con datos reales y lo pedido el 4/10",
       "date": "2026-10-09",
       "kind": "hito",
       "status": "pendiente",
-      "detail": "Viernes 9/10: el catálogo real cargado con proveedores y costos, y el diagnóstico de publicaciones (cuántas se vinculan solas y cuáles hay que ordenar)."
+      "detail": "Viernes 9/10: el catálogo real con proveedores y costos y el diagnóstico de publicaciones (cuántas se vinculan solas y cuáles hay que ordenar); comprobamos el costo importado con 10 artículos y su última factura. Y todo lo pedido el 4/10, para probar: costos con historial, costo de cada venta y rentabilidad, listas por Excel, permisos por usuario, facturas y cuentas de proveedores, importador de OC, publicar desde el ERP y Preguntas con el mensaje a acordar. Lo que depende de algo de afuera (casilla, clave de Claude, permiso de mensajes) se ve con ejemplos."
     },
     {
       "id": "m-vinculacion",
@@ -878,7 +1055,7 @@
       "date": "2026-10-16",
       "kind": "hito",
       "status": "pendiente",
-      "detail": "Viernes 16/10: publicaciones vinculadas, stock central con FULL, pedidos que entran solos, la escritura en Mercado Libre y Tienda Nube lista para las pruebas y la recepción de un remito real con el celular (FLEX, alertas y tablero se terminan el lunes 19 y el martes 20). Elegimos juntos las primeras publicaciones de prueba. Es el control de mitad de camino: si ese día no andan la vinculación, los pedidos y la escritura, avisamos que vamos al plan B (corte el 8/11)."
+      "detail": "Viernes 16/10: publicaciones vinculadas, stock central con FULL, pedidos que entran solos, la escritura en Mercado Libre y Tienda Nube lista para las pruebas y la recepción de un remito real con el celular (FLEX, alertas y tablero se terminan el lunes 19 y el martes 20). Elegimos juntos las primeras publicaciones de prueba y cargamos en el menú Preguntas las respuestas automáticas de Ecomm-App. Es el control de mitad de camino: si ese día no andan la vinculación, los pedidos y la escritura, avisamos que vamos al plan B (corte el 8/11)."
     },
     {
       "id": "m-tn",
@@ -910,7 +1087,7 @@
       "date": "2026-10-30",
       "kind": "hito",
       "status": "pendiente",
-      "detail": "El viernes 30/10 deciden Brian, Valentin y Ezequiel: tres días hábiles seguidos (28 al 30) sin diferencias de stock sin explicar; vinculadas el 100 % de las publicaciones con ventas en 60 días; las pruebas de escritura en los dos canales sin errores; las facturas de prueba iguales a las de Ecomm-App; respuestas y precios probados; FLEX con casos reales; un día de Cyber simulado sin atrasos; la vuelta atrás ensayada y el equipo capacitado. Si se cumple, corte el 1/11; si no, la Cyber pasa con Ecomm-App y el corte es el 8/11."
+      "detail": "El viernes 30/10 deciden Brian, Valentin y Ezequiel: tres días hábiles seguidos (28 al 30) sin diferencias de stock sin explicar; vinculadas el 100 % de las publicaciones con ventas en 60 días; las pruebas de escritura en los dos canales sin errores; las facturas de prueba iguales a las de Ecomm-App; respuestas (comparadas con Ecomm-App en la sombra) y precios probados; FLEX con casos reales; un día de Cyber simulado sin atrasos; la vuelta atrás ensayada y el equipo capacitado. Si se cumple, corte el 1/11; si no, la Cyber pasa con Ecomm-App y el corte es el 8/11."
     },
     {
       "id": "m-arranque",
@@ -943,6 +1120,14 @@
       "kind": "hito",
       "status": "pendiente",
       "detail": "Solo si el viernes 30/10 la respuesta es esperar: la Cyber pasa con Ecomm-App y el ERP sigue en marcha blanca (solo se mira), decidimos el viernes 6/11, corte el domingo 8/11 y el ERP arranca el lunes 9/11. Con el plan B todo lo de noviembre se corre una semana y lo que caería en Black Friday (mayorista online y depósito por ubicaciones) sale el lunes 30/11."
+    },
+    {
+      "id": "m-rentabilidad",
+      "title": "Repaso de la rentabilidad con los datos de la Cyber",
+      "date": "2026-11-13",
+      "kind": "hito",
+      "status": "pendiente",
+      "detail": "Viernes 13/11: la rentabilidad por artículo, proveedor y canal (andando desde el 9/10) repasada con los datos reales de la Cyber, con los avisos de baja rentabilidad ajustados. Con el plan B, el viernes 20/11."
     },
     {
       "id": "m-mayorista",
@@ -998,7 +1183,7 @@
       "id": "a-ml-app",
       "who": "brian",
       "due": "2026-09-30",
-      "status": "pendiente",
+      "status": "hecho",
       "title": "Crear la app de Mercado Libre con la cuenta de Walden",
       "detail": "Hay que entrar a developers.mercadolibre.com.ar con la cuenta vendedora y crear la aplicación. Lo hacemos juntos en la videollamada del miércoles 30/9 (20 minutos): vos entrás y nosotros te guiamos (nadie tiene que pasarnos contraseñas). Adelantado (era el 2/10): al día siguiente empezamos a leer las publicaciones. Si el 30/9 no se puede, la hacemos el jueves 1 o el viernes 2/10; cada día de demora corre el diagnóstico y la demo del 9/10.",
       "blocks": [
@@ -1035,7 +1220,8 @@
       "blocks": [
         "f0-datos",
         "f1-articulos",
-        "f1-costos-excel"
+        "f1-costos-excel",
+        "f1-costos-historial"
       ]
     },
     {
@@ -1044,7 +1230,7 @@
       "due": "2026-10-02",
       "status": "pendiente",
       "title": "El Excel de proveedores y marcas",
-      "detail": "El archivo con las fórmulas con las que hoy asignan cada artículo a su proveedor (y marca). Es la base del stock valorizado y la rentabilidad por proveedor. Lo necesitamos el viernes 2/10: lo importamos el 7/10 y lo vemos en la primera demo con datos reales (9/10).",
+      "detail": "El archivo con las fórmulas con las que hoy asignan cada artículo a su proveedor (y marca). Es la base del stock valorizado y la rentabilidad por proveedor. Lo necesitamos el viernes 2/10: lo importamos el 7/10 y lo vemos en la primera demo con datos reales (9/10). Si pueden, con el CUIT, la condición frente al IVA, el plazo de pago, el contacto y el correo desde el que factura cada proveedor.",
       "blocks": [
         "f1-articulos",
         "f1-tablero"
@@ -1152,9 +1338,10 @@
       "due": "2026-10-09",
       "status": "pendiente",
       "title": "Quiénes van a usar el ERP y qué tiene que ver cada uno",
-      "detail": "Nombre, mail y rol de cada persona (depósito u oficina), y su celular si quiere recibir avisos por WhatsApp. Adelantado (era el 16/10): la capacitación es del 20 al 29/10 y cada uno tiene que tener su usuario antes.",
+      "detail": "Nombre, mail y qué hace cada persona (para elegir su plantilla de permisos: Administración, Oficina o Depósito), y su celular si quiere recibir avisos por WhatsApp. El martes 13/10 cargamos a cada uno con su plantilla, antes de la capacitación (20 al 29/10).",
       "blocks": [
         "f1-usuarios",
+        "f1b-permisos",
         "f1-capacitacion",
         "f1-whatsapp"
       ]
@@ -1201,9 +1388,10 @@
       "due": "2026-10-16",
       "status": "pendiente",
       "title": "Certificado de ARCA y punto de venta de la SRL para el ERP",
-      "detail": "Con la clave fiscal de la SRL generamos juntos el certificado y un punto de venta nuevo para que el ERP facture sin mezclarse con Ecomm-App. Es una videollamada de 30 minutos antes del viernes 16/10: la clave la cargás vos, y el ERP tiene un asistente paso a paso. Con eso, del 19 al 30/10 probamos con pedidos reales y desde el corte factura el ERP.",
+      "detail": "Con la clave fiscal de la SRL generamos juntos el certificado y un punto de venta nuevo para que el ERP facture sin mezclarse con Ecomm-App. Es una videollamada de 30 minutos antes del viernes 16/10: la clave la cargás vos, y el ERP tiene un asistente paso a paso. Con eso, del 19 al 30/10 probamos con pedidos reales y desde el corte factura el ERP. En la misma llamada asociamos también «Constatación de comprobantes» y «Consulta de constancia de inscripción», para controlar después las facturas de los proveedores.",
       "blocks": [
-        "f2-facturacion"
+        "f2-facturacion",
+        "f2-facturas-proveedor"
       ]
     },
     {
@@ -1228,6 +1416,264 @@
       "blocks": [
         "f4-ubicaciones",
         "f4-inventario"
+      ]
+    },
+    {
+      "id": "a-preguntas-ecomm",
+      "title": "Cómo tienen configuradas hoy las preguntas y los mensajes en Ecomm-App",
+      "detail": "Capturas o textos de: las respuestas rápidas (nombre, color, texto y palabras clave); cada respuesta automática (días, horarios, si es respuesta única o ChatGPT, minutos de espera, si responde solo la primera pregunta y si lleva saludo y firma); el saludo y la despedida; el mensaje de entrega a acordar (con el texto exacto si menciona la dirección o el horario de retiro); y qué otros mensajes automáticos tienen prendidos (al venderse, fuera de horario, días no laborables). Con esto cargamos todo igual en la demo del 16/10, para que el 1/11 no cambie nada.",
+      "who": "valentin",
+      "due": "2026-10-09",
+      "status": "pendiente",
+      "blocks": [
+        "f2-respuestas",
+        "f2-preguntas",
+        "f2-acordar"
+      ]
+    },
+    {
+      "id": "a-horario",
+      "title": "Horario de atención y qué ventas son \"a acordar\"",
+      "detail": "El horario real de atención (días y horas), si atienden algún feriado y los días de octubre y noviembre en que no se atiende (inventario, vacaciones): fuera de ese horario responde la automática. Y qué ventas cuentan como entrega a acordar: solo \"acordar con el vendedor\" o también retiro en persona, envío propio o Mercado Envíos 1. Cuántas hay por mes lo sacamos nosotros de las ventas ya importadas.",
+      "who": "valentin",
+      "due": "2026-10-09",
+      "status": "pendiente",
+      "blocks": [
+        "f2-respuestas",
+        "f2-acordar"
+      ]
+    },
+    {
+      "id": "a-ecomm-preguntas",
+      "title": "Sumar a la consulta con Ecomm-App: respuestas y mensajes automáticos",
+      "detail": "Cómo se apagan el día del corte las respuestas automáticas, el mensaje de entrega a acordar y cualquier otro mensaje automático, sin apagar lo demás antes de tiempo; cómo se vuelven a prender si hubiera que volver; y si después del corte se puede seguir respondiendo a mano en Ecomm-App hasta la baja del 30/11. Si quedaran prendidos los dos sistemas, el comprador recibiría dos mensajes.",
+      "who": "valentin",
+      "due": "2026-10-09",
+      "status": "pendiente",
+      "blocks": [
+        "f2-respuestas",
+        "f2-acordar",
+        "f1-corte"
+      ]
+    },
+    {
+      "id": "a-ml-mensajes",
+      "title": "Permiso de Mercado Libre para responder preguntas y mandar mensajes desde el ERP",
+      "detail": "En la app de Mercado Libre del ERP hay que tildar \"Comunicaciones pre y post venta\" en lectura y escritura y después volver a autorizar la cuenta en el ERP, para que el permiso nuevo tome efecto. Lo hacés vos como dueño de la cuenta, con nosotros en la llamada (15 minutos; nadie pasa contraseñas). Sin esto el ERP solo puede simular: no responde las preguntas. El mensaje de entrega a acordar sí se puede copiar del ERP y pegar en Mercado Libre; con el permiso, sale con un botón.",
+      "who": "brian",
+      "due": "2026-10-13",
+      "status": "pendiente",
+      "blocks": [
+        "f2-respuestas",
+        "f2-preguntas"
+      ]
+    },
+    {
+      "id": "a-preguntas-decidir",
+      "title": "Decidir cómo responde el ERP desde el corte",
+      "detail": "En la demo del 16/10: si en el corte la automática manda el preescrito de hoy (lo que proponemos) y cuándo pasa a la respuesta con datos, si la aprueban (proponemos pasada la Cyber); si quieren una respuesta escrita con Claude, como el modo ChatGPT de Ecomm-App; si replicamos otros mensajes automáticos (proponemos que no: Mercado Libre pide no mandarlos); quiénes responden y mandan el mensaje a acordar, y quiénes configuran; si responden desde el ERP antes del corte; y una cuenta personal de Mercado Libre del equipo para las preguntas de prueba.",
+      "who": "ambos",
+      "due": "2026-10-16",
+      "status": "pendiente",
+      "blocks": [
+        "f2-respuestas",
+        "f2-preguntas",
+        "f2-acordar"
+      ]
+    },
+    {
+      "id": "a-preguntas-detalles",
+      "title": "Preguntas y mensaje a acordar: los detalles que faltan decidir",
+      "detail": "En la demo del 16/10, junto con «Decidir cómo responde el ERP»: la espera de la automática (proponemos 0 minutos, como hoy) y cómo fijamos el tope por hora (el número sale de la sombra el 30/10); si usan bloquear, ocultar o eliminar preguntas; si quieren el apodo del comprador en el saludo (proponemos que no); y si en Tienda Nube avisan algo en las ventas a acordar.",
+      "who": "ambos",
+      "due": "2026-10-16",
+      "status": "pendiente",
+      "blocks": [
+        "f2-respuestas",
+        "f1b-preguntas"
+      ]
+    },
+    {
+      "id": "a-preguntas-textos",
+      "title": "Revisar lo que habría respondido el ERP y aprobar los textos",
+      "detail": "Del 19 al 28/10, unos minutos por día: en el menú Preguntas se ve qué habría respondido el ERP al lado de lo que respondió Ecomm-App, y lo mismo con el mensaje a acordar. Antes del ensayo del jueves 29/10, aprobar los textos finales. Y, antes del viernes 23/10, que el contador revise el texto de la respuesta rápida \"Factura\", porque es una promesa fiscal.",
+      "who": "ambos",
+      "due": "2026-10-28",
+      "status": "pendiente",
+      "blocks": [
+        "f2-respuestas",
+        "f2-acordar"
+      ]
+    },
+    {
+      "id": "a-costo-iva",
+      "title": "Costo de Ecomm-App: ¿con o sin IVA? Y el último costo para la rentabilidad",
+      "detail": "Para el martes 6/10, cuando importamos los costos: si el costo de Ecomm-App y el de la lista matriz son con o sin IVA, con o sin la bonificación del proveedor, y de cuándo son. Y que confirman que cada venta usa el último costo vigente en ese momento (como escribieron) y no un costo por lote. Si no llega, importamos igual marcado «IVA a confirmar» y lo corregimos después. En la demo del 9/10 comprobamos juntos 10 artículos con su última factura: tráiganlas.",
+      "who": "ambos",
+      "due": "2026-10-06",
+      "status": "pendiente",
+      "blocks": [
+        "f1-costos-historial",
+        "f1-articulos"
+      ]
+    },
+    {
+      "id": "a-costos-semana",
+      "title": "Hasta el corte, cada viernes: los costos que cambiaron en Ecomm-App",
+      "detail": "Hasta el corte los costos se siguen cambiando en Ecomm-App. Cada viernes (9, 16, 23 y 30/10), si cambió algún costo en la semana, la exportación de costos de Ecomm-App o la lista matriz actualizada: lo traemos al ERP con su fecha (solo lo que cambió). Desde el corte proponemos cambiar los costos solo en el ERP, para no tener dos costos distintos.",
+      "who": "valentin",
+      "due": "2026-10-30",
+      "status": "pendiente",
+      "blocks": [
+        "f1-costos-historial",
+        "f1-costo-venta"
+      ]
+    },
+    {
+      "id": "a-costos-viejos",
+      "title": "Costos viejos con fecha y un informe de ganancia de Ecomm-App",
+      "detail": "Para la demo del 16/10: si guardaron los Excel de costos que subían a Ecomm-App, con su fecha, para que las ventas de antes de la importación tengan su costo real; si no, las estimamos con el primer costo conocido (díganos cuál prefieren). Y para el 23/10, si Ecomm-App tiene un informe de ganancia o rentabilidad, el de una semana de octubre, para compararlo en la marcha blanca.",
+      "who": "ambos",
+      "due": "2026-10-16",
+      "status": "pendiente",
+      "blocks": [
+        "f1-costo-venta",
+        "f1b-rentabilidad"
+      ]
+    },
+    {
+      "id": "a-alta-prueba-tn",
+      "title": "¿Se puede crear una publicación de prueba en Tienda Nube antes del corte?",
+      "detail": "La regla del 1/10 dice que en las pruebas no se crea ni se borra nada en los canales. Para probar que lo nuevo de Mercado Libre pasa solo a Tienda Nube proponemos usar una tienda de prueba (hay que conseguirla). La otra opción es permitir una sola alta de prueba en la tienda real, oculta, que se borra al terminar. Lo necesitamos para el 16/10.",
+      "who": "ambos",
+      "due": "2026-10-16",
+      "status": "pendiente",
+      "blocks": [
+        "f2-propagar"
+      ]
+    },
+    {
+      "id": "a-casilla",
+      "title": "La casilla nueva para las facturas de proveedores",
+      "detail": "Para el 9/10: confirmar la dirección (proponemos facturas@waldentoys.com.ar). La crea Ezequiel en DonWeb, como sistema@, y la contraseña no va por chat: la cargamos en el servidor con cargar-variable.sh. Con la casilla lista, antes del 16/10, Brian les pide a todos los proveedores la factura electrónica ahí, con el PDF adjunto (no un link), a nombre de quien diga el contador. El ERP la lee solo desde que estén la casilla y la clave de Claude; mientras tanto, junta las facturas y no se pierde ninguna.",
+      "who": "ambos",
+      "due": "2026-10-09",
+      "status": "pendiente",
+      "blocks": [
+        "f1-casilla-facturas",
+        "f2-facturas-proveedor"
+      ]
+    },
+    {
+      "id": "a-contador-srl",
+      "title": "Con el contador: desde cuándo los proveedores le facturan a la SRL",
+      "detail": "Antes del 16/10, porque cambia lo que Brian les pide a los proveedores: desde qué fecha facturan a nombre de la SRL (proponemos lo que se facture desde el corte, cuando la SRL empieza a facturar las ventas), qué se hace con las facturas y deudas a nombre de Brian, y cómo se documenta la mercadería que pasa de Brian a la SRL (si hay factura, no tiene que cambiar los costos).",
+      "who": "brian",
+      "due": "2026-10-15",
+      "status": "pendiente",
+      "blocks": [
+        "f2-facturas-proveedor"
+      ]
+    },
+    {
+      "id": "a-ejemplos-proveedores",
+      "title": "Facturas, notas de crédito, órdenes de compra y listas reales de los proveedores",
+      "detail": "Para el miércoles 7/10 (adelantado: era el 30/10), de los 5 a 10 proveedores principales, tal como llegan: 10 a 20 facturas recientes en PDF con 2 o 3 notas de crédito (una por descuento, una por devolución y, si hay, una por período) y sus remitos; 3 a 5 órdenes de compra de cada uno en su formato original (Excel, PDF o papel), y para 3 de ellas el remito y la factura que llegaron después; y 2 o 3 listas de precios en Excel. Además, Brian: un CSV de «Mis Comprobantes → Recibidos» de ARCA de un mes. Con eso probamos facturas, casilla, importador y listas en la demo del 9/10.",
+      "who": "valentin",
+      "due": "2026-10-07",
+      "status": "pendiente",
+      "blocks": [
+        "f2-facturas-proveedor",
+        "f1-casilla-facturas",
+        "f2-importador-oc",
+        "f1-costos-excel"
+      ]
+    },
+    {
+      "id": "a-reglas-proveedores",
+      "title": "Las reglas de cada proveedor y cómo dan de alta un producto hoy",
+      "detail": "Para la demo del 9/10 (adelantado: era el 30/10): qué es para ustedes la orden de compra (la que arman ustedes, la nota de pedido que manda el proveedor o las dos). De cada proveedor principal: si sus precios son con o sin IVA, descuentos en cascada, unidades sin cargo, pronto pago, bultos o inner, moneda y flete; si importan directo; la convención de SKU para productos nuevos y qué hacen con los que no traen código de barras; cómo relacionan el código del proveedor con el SKU; cómo llevan hoy las cuentas de proveedores y el saldo de cada uno a una fecha, para arrancar la cuenta corriente.",
+      "who": "valentin",
+      "due": "2026-10-09",
+      "status": "pendiente",
+      "blocks": [
+        "f2-importador-oc",
+        "f2-facturas-proveedor",
+        "f1-cuenta-proveedor"
+      ]
+    },
+    {
+      "id": "a-contador-proveedores",
+      "title": "Para el contador: retenciones, IVA y costos de las compras",
+      "detail": "Para el 16/10 (adelantado: era el 30/10): si la SRL es agente de retención (de Ganancias en general sí; de Ingresos Brutos o de IVA) y en qué provincias está inscripta en Ingresos Brutos; si el descuento financiero baja el costo; si las percepciones que no se computan van como gasto; si declara con «IVA Simple»; qué hacer con una factura B de un proveedor inscripto; qué proveedores facturan en dólares; y que todo el catálogo va al 21 % y sin impuestos internos. El ERP calcula las de Ganancias; las demás, según lo que conteste (del 19 al 23/10), y mientras tanto se cargan a mano.",
+      "who": "ambos",
+      "due": "2026-10-16",
+      "status": "pendiente",
+      "blocks": [
+        "f2-facturas-proveedor",
+        "f1-cuenta-proveedor"
+      ]
+    },
+    {
+      "id": "a-claude",
+      "title": "La cuenta de la API de Claude a nombre de Walden y su clave para el servidor",
+      "detail": "Para el 9/10 (adelantado: era el 30/10): el ERP usa Claude para revisar las órdenes de compra y leer las facturas de la casilla. Brian abre la cuenta de la API de Anthropic a nombre de Walden, con su medio de pago y un tope mensual (proponemos US$ 40, ajustable), y nos da el visto bueno para mandarle las OC y facturas de los proveedores. La clave nunca va por chat: la cargamos juntos en el servidor con cargar-variable.sh. Hasta entonces, el importador anda con las reglas fijas (Excel y CSV) y las facturas se cargan a mano.",
+      "who": "brian",
+      "due": "2026-10-09",
+      "status": "pendiente",
+      "blocks": [
+        "f2-importador-oc",
+        "f1-casilla-facturas"
+      ]
+    },
+    {
+      "id": "a-permisos",
+      "title": "Permisos por usuario: revisar las plantillas",
+      "detail": "Para el 16/10, después de ver el editor en la demo del 9/10: qué ve y qué edita cada plantilla (Administración, Oficina, Depósito) y qué cambiarían; quiénes tienen «Usuarios y permisos»; si el depósito ajusta stock a mano o corrige con un conteo; si la oficina aprueba conteos; si el depósito ve precios de venta; si hacen falta plantillas propias (por ejemplo «Atención al cliente»; se suman el 19/10); y quién registra los pagos a proveedores. El 13/10 cargamos a cada uno con la plantilla que proponemos y la ajustamos con lo que decidan.",
+      "who": "ambos",
+      "due": "2026-10-16",
+      "status": "pendiente",
+      "blocks": [
+        "f1b-permisos",
+        "f1-usuarios"
+      ]
+    },
+    {
+      "id": "a-publicar",
+      "title": "Para publicar desde el ERP: ejemplos y datos por defecto",
+      "detail": "Para el 7/10 (adelantado: era el 30/10), así lo probamos en la demo del 9/10: confirmar en la app de Mercado Libre el permiso «Publicación y sincronización» con escritura; la garantía, el tipo de publicación y las cuotas que usan; 5 a 10 productos nuevos para probar «Publicar similar» y 2 o 3 ejemplos de lo que entienden por eso; 3 a 5 publicaciones que crean aptas para catálogo; y si al crear en Tienda Nube la quieren oculta para revisarla (proponemos que sí) o visible.",
+      "who": "ambos",
+      "due": "2026-10-07",
+      "status": "pendiente",
+      "blocks": [
+        "f1b-listo",
+        "f2-publicar"
+      ]
+    },
+    {
+      "id": "a-publicar-decidir",
+      "title": "Publicar desde el ERP: catálogo, «familia» y cuándo se prende crear",
+      "detail": "Para el 16/10: si para activar en catálogo suman a la confirmación la casilla «Es exactamente este producto» (proponemos que sí); qué es una «familia» para ustedes (marca y línea o personaje, o también el proveedor); si algo de lo recomendado (medidas, garantía, descripción, EAN) frena el alta o solo avisa (proponemos que avise); y cuándo prenden crear en Mercado Libre y en Tienda Nube y activar en catálogo, que quedan hechos el 9/10 y apagados: proponemos de a una en las pruebas del 19 al 30/10, como excepción a la regla del 1/10, que no deja crear en las pruebas.",
+      "who": "ambos",
+      "due": "2026-10-16",
+      "status": "pendiente",
+      "blocks": [
+        "f1b-listo",
+        "f2-publicar"
+      ]
+    },
+    {
+      "id": "a-costos-decidir",
+      "title": "Costos y rentabilidad: lo que falta decidir",
+      "detail": "Para el 16/10 (adelantado: era el 30/10); se construye con lo que proponemos y se ajusta con lo que decidan: desde cuándo vale el costo de una factura; si la nota de crédito corrige las ventas ya hechas; si la lista del proveedor es solo referencia (proponemos que sí); flete y unidades sin cargo; si desde el corte los costos se cambian solo en el ERP (proponemos que sí); el costo de un artículo nuevo vendido antes de su factura (proponemos el de la OC, marcado); los avisos de baja rentabilidad (margen mínimo de 10 %, últimos 30 días, desde 5 unidades); y quién cambia costos a mano.",
+      "who": "ambos",
+      "due": "2026-10-16",
+      "status": "pendiente",
+      "blocks": [
+        "f1-costos-historial",
+        "f1-costo-venta",
+        "f1-costos-excel",
+        "f2-facturas-proveedor"
       ]
     }
   ],
@@ -1321,14 +1767,56 @@
       "state": "tomada",
       "title": "Octubre de pruebas y el 1/11, listos para dejar Ecomm-App",
       "detail": "Lo decidió Ezequiel: del 19 al 30/10 el ERP escribe en Mercado Libre y en Tienda Nube de a una publicación de prueba por canal, y Walden elige qué se manda (stock, precio, textos, fotos, atributos). El 1/11 todo listo para dejar Ecomm-App, facturación incluida: stock en los dos canales, facturas, respuestas, precios y publicaciones de ML a Tienda Nube. El viernes 30/10 decidimos: corte el domingo 1/11, o la Cyber con Ecomm-App y corte el 8/11 (plan B). Ya no hay arranque el 26/10. Lo demás de noviembre sigue igual."
+    },
+    {
+      "date": "2026-10-04",
+      "state": "propuesta",
+      "title": "Preguntas: en el corte, el mensaje preescrito de hoy; la respuesta con datos, cuando la aprueben",
+      "detail": "Mercado Libre acepta una sola respuesta por pregunta: un \"te respondemos mañana\" la deja cerrada. Igual proponemos arrancar el corte con lo mismo que hoy hace Ecomm-App (los mismos textos, días y horarios), para que el 1/11 no cambie nada en plena Cyber. La respuesta con datos (con la ficha y el stock cuando el ERP está seguro; si no, el preescrito) se construye para el 9/10 y corre en la sombra desde el 19/10: se prende solo si ustedes la aprueban viendo lo que habría respondido (proponemos pasada la Cyber). Responder desde el ERP y las respuestas rápidas, dentro de las pruebas si quieren, o desde el corte. La respuesta escrita con inteligencia artificial la decidimos con ustedes el 16/10."
+    },
+    {
+      "date": "2026-10-04",
+      "state": "tomada",
+      "title": "Costo por factura y costo guardado en cada venta",
+      "detail": "Lo decidieron Brian y Valentin: «El costo es cargado por la factura de proveedor. Si se carga una NC de proveedor por un descuento financiero/comercial (ej 10%) esa NC estaría asociada a la factura donde cargó los costos y aplicaría ese descuento en el monto. […] Así que se debería guardar en cada venta el costo de ese momento del producto.» Desde la importación (6 al 8/10) cada costo queda con fecha y origen, y cada venta toma el de su momento. La carga de facturas que pone el costo se construye desde el 5/10 (demo del 9/10), junto con el cambio a mano y el Excel."
+    },
+    {
+      "date": "2026-10-04",
+      "state": "tomada",
+      "title": "Listas de precios de los proveedores, siempre en Excel",
+      "detail": "Lo decidieron Brian y Valentin el 4/10. Desde el 9/10 el ERP lee cada lista con el formato de su proveedor, muestra la diferencia con el costo y la guarda como referencia de cuánto cuesta reponer. Proponemos que la lista no cambie el costo, que lo pone la factura; si prefieren que cambie el de los artículos sin factura, se puede."
+    },
+    {
+      "date": "2026-10-04",
+      "state": "tomada",
+      "title": "Facturas de proveedores: electrónicas, a una casilla de correo nueva",
+      "detail": "Lo decidieron Brian y Valentin el 4/10: Brian les pide a todos los proveedores la factura electrónica y se crea una casilla nueva para recibirlas (proponemos facturas@waldentoys.com.ar; la crea Ezequiel). Necesitamos la dirección para el 9/10 y el pedido a los proveedores antes del 16/10, a nombre de quien diga el contador. El ERP la lee solo desde que estén la casilla y la clave de Claude; mientras tanto, junta las facturas y no se pierde ninguna, y se pueden cargar a mano en Facturación → Proveedores desde el 9/10."
+    },
+    {
+      "date": "2026-10-04",
+      "state": "propuesta",
+      "title": "Lo pedido el 4/10: al corte, solo lo imprescindible; lo demás, en noviembre (reemplazada el 5/10)",
+      "detail": "Reemplazada por «Lo pedido el 4/10 se construye ya»: todo se construye desde el 5/10 para la demo del 9/10. La idea original: como octubre estaba al límite, al corte entraban solo el historial de costos (6 al 8/10), el cambio de costo a mano (20/10) y, si octubre daba, el costo de cada venta (21 al 27/10); lo demás iba del 9 al 25/11 en orden (rentabilidad y costos por Excel; facturas de proveedor; permisos; publicar; importador de OC) y lo que no entrara quedaba a definir con ustedes."
+    },
+    {
+      "date": "2026-10-04",
+      "state": "propuesta",
+      "title": "Desde el corte, los costos se cambian solo en el ERP",
+      "detail": "Hasta el corte se siguen cambiando en Ecomm-App y los traemos cada viernes. Desde el 1/11 (8/11 con el plan B) proponemos que se cambien solo en el ERP: a mano, con un motivo, o por Excel, las dos cosas desde el 9/10. Si se cambian en los dos lados no hay forma de saber cuál vale. La alternativa es seguir cambiándolos en Ecomm-App y reimportarlos cada semana."
+    },
+    {
+      "date": "2026-10-05",
+      "state": "tomada",
+      "title": "Lo pedido el 4/10 se construye ya, en paralelo, para la demo del 9/10",
+      "detail": "Lo decidió Ezequiel: «Si te pedí eso, era para cuando lo pedí. Avanzá con todo eso». Desde el 5/10 se construye en paralelo todo lo de la nota del 4/10: costos y rentabilidad, permisos por usuario, facturas y cuentas de proveedores con la casilla, el importador de órdenes de compra, publicar desde el ERP y Preguntas con el mensaje a acordar, para probarlo en la demo del viernes 9/10. Nada queda para noviembre ni a definir por falta de tiempo. Lo que depende de algo de afuera queda construido y se prende cuando llegue, y lo que escribe en Mercado Libre y Tienda Nube sigue apagado hasta que lo decidan (pruebas del 19 al 30/10, corte 1/11)."
     }
   ],
   "risks": [
     {
       "title": "Tiempo muy justo: octubre para construir todo",
       "level": "alto",
-      "detail": "Son dos semanas de construcción con datos reales (5 al 16/10) para todo lo que reemplaza a Ecomm-App, incluida la escritura en Mercado Libre y Tienda Nube, la facturación, las respuestas y los precios, y dos de pruebas (19 al 30/10) antes de un corte que cae el día antes de la Cyber.",
-      "mitigation": "Alcance mínimo marcado como imprescindible, demos el 9 y el 16/10 (el 16 es el control de mitad de camino), pruebas de a una publicación del 19 al 30 y decisión el viernes 30 con criterios claros. Si algo se atrasa, se corre primero lo que no pone en riesgo el stock: el WMS para preparar y empacar, WhatsApp y el tablero. Si falta algo imprescindible, la Cyber pasa con Ecomm-App y cortamos el 8/11 (plan B)."
+      "detail": "Son dos semanas de construcción con datos reales (5 al 16/10) para todo lo que reemplaza a Ecomm-App, incluida la escritura en Mercado Libre y Tienda Nube, la facturación, las respuestas y los precios, más lo pedido el 4/10 (5 al 9/10), y dos de pruebas (19 al 30/10) antes de un corte que cae el día antes de la Cyber.",
+      "mitigation": "Alcance mínimo marcado como imprescindible, demos el 9 y el 16/10 (el 16 es el control de mitad de camino), pruebas de a una publicación del 19 al 30 y decisión el viernes 30 con criterios claros. Si algo se atrasa, se corre primero lo que no pone en riesgo el stock: el WMS para preparar y empacar, WhatsApp y el tablero; lo del 4/10 se prende solo si está firme. Si falta algo imprescindible, la Cyber pasa con Ecomm-App y cortamos el 8/11 (plan B)."
     },
     {
       "title": "Cortar el día antes de la Cyber",
@@ -1352,7 +1840,7 @@
       "title": "Duplicar publicaciones",
       "level": "alto",
       "detail": "Lo que Valentin marcó como lo que no puede fallar.",
-      "mitigation": "El ERP no crea publicaciones en Mercado Libre: solo vincula las que existen, y las dudosas van a un reporte para revisar a mano. En las pruebas de octubre escribe solo en las publicaciones de prueba elegidas, y en Tienda Nube solo crea las nuevas de Mercado Libre que pasen las reglas, nunca una que ya esté vinculada."
+      "mitigation": "El ERP solo vincula las publicaciones que existen, y las dudosas van a un reporte para revisar a mano. Crear desde el ERP queda construido pero apagado: cuando lo prendan, frena si parece el mismo producto. En las pruebas de octubre escribe solo en las publicaciones de prueba elegidas, y en Tienda Nube solo crea las nuevas de Mercado Libre que pasen las reglas, nunca una que ya esté vinculada."
     },
     {
       "title": "Que el sistema se caiga en plena temporada",
@@ -1399,7 +1887,7 @@
     {
       "title": "Noviembre muy cargado, entre la Cyber y Black Friday",
       "level": "alto",
-      "detail": "Del 9 al 25/11 entran la rentabilidad, las devoluciones, el mayorista y el depósito por ubicaciones, con el equipo saliendo de la Cyber (y recién cortado de Ecomm-App) y preparando Black Friday.",
+      "detail": "Del 9 al 25/11 entran la rentabilidad afinada, las devoluciones, el mayorista y el depósito por ubicaciones, con el equipo saliendo de la Cyber (y recién cortado de Ecomm-App) y preparando Black Friday.",
       "mitigation": "Lo que reemplaza a Ecomm-App ya entró en el corte; lo de noviembre se prueba primero en el entorno de pruebas y se prende por partes, cada cosa con su vuelta atrás. Si algo del mayorista o del depósito no llega al 25/11, sale el lunes 30/11, pasado Black Friday. Capacitaciones cortas, fuera de las horas pico."
     },
     {
@@ -1425,6 +1913,72 @@
       "level": "bajo",
       "detail": "Sin el número y la cuenta comercial de Meta no se pueden mandar avisos por WhatsApp, y la verificación del negocio puede tardar hasta tres semanas.",
       "mitigation": "Los avisos salen igual por correo y en el ERP. WhatsApp se suma apenas esté la línea, fuera de la semana de la Cyber."
+    },
+    {
+      "title": "Las preguntas, en la misma semana que todo lo demás",
+      "level": "medio",
+      "detail": "Preguntas (menú, responder desde el ERP, respuestas rápidas, automáticas y el mensaje a acordar) se construye del 5 al 9/10 junto con el resto de lo pedido el 4/10, y se prueba en la misma ventana (19 al 30/10) que el stock, la facturación, los precios y Tienda Nube.",
+      "mitigation": "Primero lo que no puede seguir en Ecomm-App después del corte: las respuestas automáticas y el mensaje a acordar (lo arma el ERP; «Copiar» anda sin el permiso de Mercado Libre). Responder desde el ERP se prende solo si quieren; si no, se responde a mano en Mercado Libre, como hoy. Lo revisamos en el repaso del viernes 23/10."
+    },
+    {
+      "title": "Preguntas respondidas dos veces, o cerradas sin la respuesta real",
+      "level": "medio",
+      "detail": "Si en el corte responden Ecomm-App y el ERP a la vez, Mercado Libre se queda con la primera respuesta, y el comprador de una venta a acordar podría recibir dos mensajes si se lo mandan desde los dos lados. Y el mensaje preescrito, como hoy, deja la pregunta cerrada sin la respuesta real.",
+      "mitigation": "Orden fijo en el corte: primero se apaga en Ecomm-App, se verifica con una pregunta de prueba y recién después se prende en el ERP (para volver, al revés). Hasta el corte la automática solo simula, salvo con las cuentas del equipo. Si en una venta a acordar ya le escribieron, el ERP lo marca y pide confirmar antes de mandar. El preescrito invita a volver a preguntar y la respuesta con datos se puede prender cuando la aprueben."
+    },
+    {
+      "title": "Mercado Libre y los mensajes de plantilla en la venta",
+      "level": "bajo",
+      "detail": "Las buenas prácticas de Mercado Libre para apps conectadas no permiten mensajes de la venta automáticos o de plantilla, y el de entrega a acordar sale de un texto preescrito. Si lo retiene por \"parecer automático\", al comprador no le llega.",
+      "mitigation": "No es automático: el ERP lo arma y lo manda una persona, que lo lee y lo puede corregir, como hoy desde Ecomm-App. Por eso lo bajamos de medio a bajo. Además tiene un motivo real (coordinar una entrega que Mercado Libre no hace), va con el nombre y el producto y sale una vez por compra. Si Mercado Libre retiene uno, el ERP avisa y se ve en la venta."
+    },
+    {
+      "title": "Mucho cambio junto antes del corte",
+      "level": "alto",
+      "detail": "Del 5 al 9/10 se construye en paralelo todo lo pedido el 4/10 (costos y rentabilidad, permisos, proveedores, importador de OC, publicar y Preguntas), además del núcleo que reemplaza a Ecomm-App: llegan muchos cambios juntos al ERP justo antes de las pruebas y del corte.",
+      "mitigation": "Todo se prende por partes, con permisos y con la escritura en Mercado Libre y Tienda Nube apagada: lo que no toca los canales (costos, permisos, proveedores, importador) se usa desde el 9/10 y lo que escribe espera su decisión. La marcha blanca del 19 al 30/10 lo prueba con datos reales; si algo no está firme el 30/10, queda apagado sin frenar el corte."
+    },
+    {
+      "title": "Lo creado en el ERP se borra al releer Mercado Libre",
+      "level": "medio",
+      "detail": "Hoy, cada vez que el ERP relee Mercado Libre, da de baja los artículos que no salieron de ahí: lo importado de Ecomm-App y de la lista matriz que no está publicado desaparecería.",
+      "mitigation": "Se arregla el lunes 5/10, antes de importar, con un test que lo cuida. Lo necesitan la importación, el alta de artículos y, después, el importador de órdenes de compra."
+    },
+    {
+      "title": "Costos cambiados en dos lados o sin historial",
+      "level": "medio",
+      "detail": "Si un costo cambia por fuera del historial, o en Ecomm-App y en el ERP a la vez, la ganancia de cada venta sale con un costo que no era, y eso no se puede corregir después.",
+      "mitigation": "Desde la importación (6/10) el costo entra por una sola puerta, con un test que lo vigila. Hasta el corte traemos cada viernes lo que cambió en Ecomm-App; desde el corte proponemos cambiar los costos solo en el ERP."
+    },
+    {
+      "title": "No saber si el costo de Ecomm-App es con o sin IVA",
+      "level": "medio",
+      "detail": "Si el costo importado incluye el IVA o la bonificación del proveedor y lo tomamos al revés, la ganancia y las reglas de precio salen corridas un 21 % o más.",
+      "mitigation": "Se pregunta antes del 6/10; si no llega, se importa marcado «IVA a confirmar» y se corrige en masa. En la demo del 9/10 comparamos 10 artículos contra su última factura."
+    },
+    {
+      "title": "Temas fiscales de las facturas de proveedor",
+      "level": "medio",
+      "detail": "Las retenciones (en general la SRL tiene que retener Ganancias al pagar), las percepciones, las facturas B de proveedores inscriptos, las facturas a nombre de Brian durante el paso a la SRL y la moneda extranjera cambian cómo se carga cada factura.",
+      "mitigation": "La fecha de facturación a la SRL y las respuestas del contador antes del 16/10. Nada se confirma solo: una persona revisa cada factura. El ERP calcula las retenciones de Ganancias; las demás, según lo que diga el contador, y mientras tanto se cargan a mano."
+    },
+    {
+      "title": "Crear publicaciones desde el ERP",
+      "level": "medio",
+      "detail": "Una publicación creada desde el ERP puede duplicar otra, y en los rubros «solo catálogo» activar en catálogo inactiva la publicación de hoy.",
+      "mitigation": "Interruptores apagados hasta que ustedes los prendan, vista previa y confirmación, el freno de «es el mismo producto» y un aviso aparte para el solo catálogo. Queda construido el 9/10, pero se prende solo cuando lo decidan, de a una (en las pruebas, solo como excepción a la regla del 1/10); durante el congelamiento, crear pide una confirmación extra."
+    },
+    {
+      "title": "Los permisos por usuario cambian quién ve qué",
+      "level": "bajo",
+      "detail": "Cuando se carga a cada persona con su plantilla (13/10), alguien podría quedarse sin algo que usaba o ver algo que no debía, justo antes de la capacitación.",
+      "mitigation": "Los tres roles de hoy pasan a ser plantillas sin que nadie pierda acceso (un test lo vigila), «ver como» para revisar a cada persona antes de la capacitación y el historial de cada cambio. Los costos siguen ocultos al Depósito."
+    },
+    {
+      "title": "Claude y los datos de los proveedores",
+      "level": "bajo",
+      "detail": "Mandar órdenes de compra y facturas a Anthropic expone condiciones comerciales, y el gasto puede crecer si se usa mucho.",
+      "mitigation": "Solo con su visto bueno y su cuenta, con tope mensual (proponemos US$ 40, ajustable) y la clave cargada en el servidor (nunca por chat). Claude propone y una persona acepta: nunca confirma una orden de compra ni una factura ni cambia un costo solo. Sin Claude, el importador anda con las reglas fijas y las facturas se cargan a mano."
     }
   ],
   "facts": [
@@ -1471,6 +2025,14 @@
     {
       "label": "Lo que miran cada mañana",
       "value": "Venta del día sin cancelaciones, stock valorizado (total y por proveedor), agotados y rentabilidad"
+    },
+    {
+      "label": "Costos",
+      "value": "Hoy, un solo costo por artículo en Ecomm-App, cargado a mano o por Excel. Desde el 4/10: el costo lo pone la factura del proveedor, la nota de crédito de un descuento lo baja y cada venta guarda el de su momento"
+    },
+    {
+      "label": "Proveedores",
+      "value": "Listas de precios siempre en Excel. Brian les pide a todos la factura electrónica, a una casilla de correo nueva"
     }
   ],
   "pains": [
@@ -1511,7 +2073,9 @@
       "solvedBy": [
         "f1-articulos",
         "f1-tablero",
-        "f1b-rentabilidad"
+        "f1b-rentabilidad",
+        "f1-costos-historial",
+        "f1-costo-venta"
       ]
     },
     {
@@ -1539,6 +2103,47 @@
       "solvedBy": [
         "f3-catalogo",
         "f3-pedidos"
+      ]
+    },
+    {
+      "title": "Las preguntas se responden en Ecomm-App",
+      "detail": "Las respuestas rápidas, las automáticas fuera de horario con saludo y firma y el mensaje de las ventas a acordar están en Ecomm-App, que se apaga en el corte. Quieren responder desde el ERP, desde un menú propio.",
+      "source": "Brian y Valentin · pedido del 4/10",
+      "solvedBy": [
+        "f2-respuestas",
+        "f2-preguntas",
+        "f2-acordar",
+        "f1b-preguntas"
+      ]
+    },
+    {
+      "title": "Las cuentas de los proveedores van por fuera",
+      "detail": "Las facturas, notas de crédito, recibos y cheques de los proveedores no están en ningún sistema junto con el costo de cada artículo, y las listas de precios llegan en Excel.",
+      "source": "Brian y Valentin · nota del 4/10",
+      "solvedBy": [
+        "f2-facturas-proveedor",
+        "f1-cuenta-proveedor",
+        "f1-casilla-facturas",
+        "f1-costos-excel"
+      ]
+    },
+    {
+      "title": "Productos nuevos cargados a mano",
+      "detail": "Cada producto nuevo de una orden de compra se tipea, sin controlarlo contra las condiciones del proveedor ni aprovechar lo que ya tiene su familia.",
+      "source": "Brian y Valentin · nota del 4/10",
+      "solvedBy": [
+        "f2-importador-oc",
+        "f2-publicar",
+        "f1b-listo"
+      ]
+    },
+    {
+      "title": "Tres roles fijos que no alcanzan",
+      "detail": "Hoy hay tres roles que no se pueden ajustar. Quieren tildar o destildar cada permiso por persona, como lector y como editor.",
+      "source": "Brian y Valentin · nota del 4/10",
+      "solvedBy": [
+        "f1b-permisos",
+        "f1-usuarios"
       ]
     }
   ],
@@ -1644,6 +2249,36 @@
       "kind": "avance",
       "title": "La marca de Walden en el ERP, el WMS y la app",
       "body": "El ERP y el WMS tienen la W del logo de Walden en todos lados (ícono de la app, pantalla de carga, barra lateral, login, facturas, etiquetas y correos) y tres temas: el oscuro de siempre, un Walden claro rehecho con el violeta y el verde de la marca y un Walden oscuro nuevo. Se elige desde el menú del usuario, el celular o el WMS. La app 1.6.0 ya está publicada: arranca con la W animada y recuerda el tema elegido."
+    },
+    {
+      "date": "2026-10-04",
+      "kind": "avance",
+      "title": "Preguntas con menú propio y el mensaje para ventas a acordar (fechas cambiadas el 5/10)",
+      "body": "Cambió el 5/10: se construye todo del 5 al 9/10 (ver «Lo pedido el 4/10 se construye ya»). Lo pidieron Brian y Valentin: pasar al ERP la sección de preguntas de Ecomm-App con todas sus funciones y el mensaje automático de las ventas con entrega a acordar. Lo sumamos al plan: un menú Preguntas abajo de Publicaciones (13/10); las respuestas automáticas por días y horarios con saludo y firma, cargadas con ustedes en la demo del 16/10 y en sombra desde el 19/10; el mensaje a acordar, simulando desde el 21/10; las respuestas rápidas (21/10) y responder desde el ERP (desde el 23/10, si quieren). Todo entra en el corte (1/11, o 8/11 con el plan B): primero se apaga en Ecomm-App y recién después se prende en el ERP. Proponemos arrancar con el mismo mensaje preescrito de hoy y, desde el 9/11, una respuesta con los datos de la ficha si la aprueban; del 9 al 20/11, métricas y lo que falta. Necesitamos para el 9/10 cómo lo tienen configurado hoy en Ecomm-App y el horario de atención, y el 13/10 el permiso de Mercado Libre para responder (ver \"Qué necesitamos de ustedes\")."
+    },
+    {
+      "date": "2026-10-04",
+      "kind": "decision",
+      "title": "Costos: el costo lo pone la factura y cada venta guarda el suyo",
+      "body": "Brian y Valentin decidieron que el costo lo carga la factura del proveedor, que una nota de crédito por un descuento se asocia a su factura y baja ese costo, y que cada venta guarde el costo que tenía el producto en su momento, para que la rentabilidad tenga en cuenta los cambios de costo de la temporada. También: las listas de precios de los proveedores llegan siempre en Excel, y Brian les pide a todos la factura electrónica a una casilla de correo nueva. Para cumplirlo desde el corte, el ERP guarda el historial de costos desde la importación del 6 al 8/10 (ver \"Decisiones\")."
+    },
+    {
+      "date": "2026-10-04",
+      "kind": "avance",
+      "title": "Toda la nota del 4/10, especificada y en el plan (reemplazado el 5/10)",
+      "body": "Reemplazado el 5/10: todo se construye ya (ver la entrada de ese día). Además de Preguntas y el mensaje a acordar, sumamos al plan el resto de lo que pidieron el 4/10, con una especificación por tema. Al corte entra solo lo imprescindible: el historial de costos (6 al 8/10), el cambio de costo a mano (20/10) y, si octubre da, el costo guardado en cada venta con la ganancia en Pedidos (21 al 27/10; si no, el 9/11 sin perder nada). El Depósito ya no ve costos: lo dejamos hecho hoy. En noviembre, en este orden: rentabilidad con el costo de cada venta (demo 13/11) y costos y listas de proveedores por Excel (10 al 12/11); facturas y notas de crédito de proveedor que ponen el costo (16 al 25/11); permisos detallados por usuario (9 al 20/11); «Listo para publicar» (9 al 13/11) y crear desde el ERP con catálogo en un clic y «Publicar similar» (16 al 25/11); y el alta de productos desde la orden de compra (16 al 25/11). No entra todo: el 30/10 decidimos juntos el orden. Pagos y cuentas de proveedores, la revisión con Claude y crear en Mercado Libre desde la ficha quedan a definir con ustedes. Ver \"Qué necesitamos de ustedes\": lo primero es el martes 6/10."
+    },
+    {
+      "date": "2026-10-04",
+      "kind": "decision",
+      "title": "El mensaje a acordar lo arma el ERP y lo manda una persona",
+      "body": "Ezequiel aclaró que en Ecomm-App el mensaje se arma solo y lo manda una persona: en el ERP es igual. Queda en «Para enviar» (menú Preguntas y detalle de la venta) y se manda con un botón o se copia y se pega en Mercado Libre. Ya no hay que decidir si sale solo. Las respuestas automáticas a las preguntas no cambian: siguen saliendo solas."
+    },
+    {
+      "date": "2026-10-05",
+      "kind": "decision",
+      "title": "Lo pedido el 4/10 se construye ya: demo el viernes 9/10",
+      "body": "Lo decidió Ezequiel: «Si te pedí eso, era para cuando lo pedí. Avanzá con todo eso». Desde hoy se construye en paralelo todo lo de la nota del 4/10, para probarlo en la demo del viernes 9/10: costos con historial y cambio a mano, el costo de cada venta y la rentabilidad, y las listas de proveedores por Excel; permisos por usuario; facturas, notas de crédito y débito y Libro IVA Compras de proveedores, con el selector Clientes / Proveedores, la cuenta corriente con pagos, recibos, cheques y retenciones, y la casilla leída con Claude; el importador de órdenes de compra con reglas fijas, Claude y chat; «Listo para publicar», familias, crear desde el ERP, «Publicar similar» y catálogo con un clic; y Preguntas en su menú, con el mensaje a acordar. Lo de afuera se prende cuando llegue: la casilla (la crea Ezequiel), la clave de Claude de Walden (tope de US$ 40 por mes) y el permiso de mensajes (13/10). Responder, crear y catálogo siguen apagados hasta que lo decidan. Adelantamos pedidos: ejemplos reales para el miércoles 7/10. Noviembre vuelve a ser rentabilidad afinada, devoluciones, mayorista y ubicaciones."
     }
   ]
 }

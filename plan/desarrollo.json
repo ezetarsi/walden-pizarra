@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "updatedAt": "2026-10-01T19:56:00-03:00",
+  "updatedAt": "2026-10-05T08:41:00-03:00",
   "title": "Timeline de desarrollo",
-  "subtitle": "Lo que construimos nosotros, feature por feature y día por día: octubre es el mes de construir con datos reales todo lo que reemplaza a Ecomm-App y de probarlo escribiendo de a una publicación en Mercado Libre y Tienda Nube; el domingo 1/11 está listo para el corte (se decide el viernes 30/10). En noviembre se suman la rentabilidad, las devoluciones, el mayorista y el depósito por ubicaciones.",
+  "subtitle": "Lo que construimos nosotros, feature por feature y día por día: en octubre, todo lo que reemplaza a Ecomm-App, con datos reales y probado de a una publicación en Mercado Libre y Tienda Nube, y desde el 5/10, en paralelo, todo lo pedido el 4/10 (demo del 9/10); el 1/11, listo para el corte. En noviembre: rentabilidad afinada con la Cyber, devoluciones, mayorista y depósito por ubicaciones.",
   "start": "2026-09-22",
   "target": {
     "label": "Arranque: adiós a Ecomm-App",
     "date": "2026-11-01"
   },
   "focus": {
-    "start": "2026-09-28",
-    "end": "2026-10-31"
+    "start": "2026-10-05",
+    "end": "2026-11-01"
   },
   "modules": [
     {
@@ -54,6 +54,11 @@
       "accent": "blue"
     },
     {
+      "id": "publicar",
+      "label": "Publicar desde el ERP",
+      "accent": "lime"
+    },
+    {
       "id": "mayorista",
       "label": "Mayorista",
       "accent": "orange"
@@ -91,11 +96,11 @@
     {
       "id": "s2",
       "n": 2,
-      "title": "Catálogo real, stock central y recepción",
+      "title": "Catálogo real, stock central y lo pedido el 4/10",
       "start": "2026-10-05",
       "end": "2026-10-11",
-      "goal": "El catálogo de Walden importado con proveedores y costos, el diagnóstico de publicaciones y la vinculación arrancada, el stock central con depósito y FULL, la recepción con el celular y una venta de prueba que recorra todo el sistema.",
-      "demo": "Viernes 9/10: primera demo con datos reales, con el catálogo con proveedores y costos y el diagnóstico de publicaciones."
+      "goal": "El catálogo importado con proveedores y costos (con el historial de costos y el arreglo para que lo creado en el ERP no se borre al releer Mercado Libre), el diagnóstico, la vinculación arrancada, el stock central y la recepción. Y desde el lunes 5, en paralelo, todo lo pedido el 4/10 por frentes: T1 costos y rentabilidad, T2 proveedores y comprobantes, T2b cuenta corriente, T3 importador de OC, T4 permisos, T5 publicar, T6 preguntas y T7 casilla de facturas.",
+      "demo": "Viernes 9/10: primera demo con datos reales (catálogo con proveedores y costos, diagnóstico de publicaciones y 10 artículos contra su última factura) y todo lo del 4/10 para probar: costos y rentabilidad, permisos, facturas y cuentas de proveedores, importador de OC, publicar y Preguntas. Lo que depende de afuera, con ejemplos."
     },
     {
       "id": "s3",
@@ -103,8 +108,8 @@
       "title": "El núcleo con datos reales y la escritura de prueba",
       "start": "2026-10-12",
       "end": "2026-10-18",
-      "goal": "Vinculación, pedidos, stock central con FULL y envío de stock terminados; la escritura en Mercado Libre y Tienda Nube con publicaciones de prueba (stock, precios, textos, fotos y atributos, con registro y deshacer); el certificado de ARCA de la SRL; y arrancan las respuestas, los precios, la publicación de ML en Tienda Nube y el stock de Tienda Nube. El comparador de marcha blanca corre en silencio desde el jueves 15.",
-      "demo": "Viernes 16/10: segunda demo, con el núcleo con datos reales (vinculación, pedidos, FULL), la escritura lista para las pruebas y la recepción de un remito real con el celular. Elegimos juntos las primeras publicaciones de prueba. Si falta algo del núcleo, avisamos ese día que vamos al plan B (corte el 8/11)."
+      "goal": "Vinculación, pedidos, stock central con FULL y envío de stock terminados; la escritura en Mercado Libre y Tienda Nube con publicaciones de prueba (stock, precios, textos, fotos y atributos, con registro y deshacer); el certificado de ARCA de la SRL; el permiso de mensajes de Mercado Libre (13/10); y arrancan los precios, la publicación de ML en Tienda Nube y el stock de Tienda Nube. El comparador de marcha blanca corre en silencio desde el jueves 15.",
+      "demo": "Viernes 16/10: segunda demo, con el núcleo con datos reales (vinculación, pedidos, FULL), la escritura lista para las pruebas y la recepción de un remito real con el celular. Elegimos juntos las primeras publicaciones de prueba y cargamos en Preguntas las automáticas de Ecomm-App. Si falta algo del núcleo, avisamos ese día que vamos al plan B (corte el 8/11)."
     },
     {
       "id": "s4",
@@ -112,7 +117,7 @@
       "title": "Pruebas de a una publicación (1.ª semana)",
       "start": "2026-10-19",
       "end": "2026-10-25",
-      "goal": "El ERP escribe en Mercado Libre y Tienda Nube de a una publicación de prueba por canal, con lo que Walden elija; marcha blanca con datos reales comparada todos los días contra Ecomm-App; facturas de prueba con pedidos reales; respuestas, precios y publicación en Tienda Nube terminados y probados en las publicaciones de prueba; FLEX con casos reales; un día de Cyber simulado; y la capacitación en sesiones cortas.",
+      "goal": "El ERP escribe en Mercado Libre y Tienda Nube de a una publicación de prueba por canal, con lo que Walden elija; marcha blanca comparada todos los días contra Ecomm-App; facturas de prueba con pedidos reales; respuestas (en sombra), mensaje a acordar, precios y publicación en Tienda Nube probados; FLEX con casos reales; un día de Cyber simulado; y la capacitación.",
       "demo": "Viernes 23/10: repaso de la primera semana de pruebas y qué se suma a la segunda."
     },
     {
@@ -121,7 +126,7 @@
       "title": "Pruebas, decisión y corte",
       "start": "2026-10-26",
       "end": "2026-11-01",
-      "goal": "Segunda semana de pruebas de a una publicación (con lo aprendido en la primera), marcha blanca y facturas de prueba; ensayo del corte y de la vuelta atrás el jueves 29; decisión el viernes 30; conteo rápido el sábado 31 y, si se decide, corte el domingo 1/11: el ERP reemplaza a Ecomm-App.",
+      "goal": "Segunda semana de pruebas de a una publicación (con lo aprendido en la primera), marcha blanca (también la ganancia de cada venta contra Ecomm-App) y facturas de prueba; ensayo del corte y de la vuelta atrás el jueves 29; decisión el viernes 30; conteo rápido el sábado 31 y, si se decide, corte el domingo 1/11: el ERP reemplaza a Ecomm-App.",
       "demo": "Viernes 30/10: decisión de corte, 1/11 u 8/11."
     },
     {
@@ -136,20 +141,20 @@
     {
       "id": "s7",
       "n": 7,
-      "title": "Completar el ERP: rentabilidad y costos",
+      "title": "Rentabilidad afinada, devoluciones, mayorista y ubicaciones",
       "start": "2026-11-09",
       "end": "2026-11-15",
-      "goal": "Con lo aprendido en la Cyber: rentabilidad por artículo, proveedor y canal (demo el viernes 13/11); costos y precios por Excel (10 y 11/11). Arrancan devoluciones, el catálogo mayorista y el depósito por ubicaciones (hasta el 20/11). Con el plan B (corte el 8/11), esta es la primera semana con el ERP y todo lo demás se corre una semana.",
-      "demo": "Viernes 13/11: rentabilidad por artículo, proveedor y canal, Tienda Nube en el stock central y la facturación probada con pedidos reales."
+      "goal": "Con lo aprendido en la Cyber: la rentabilidad afinada con los datos reales (repaso el viernes 13/11) y los ajustes que pida el equipo. Arrancan devoluciones, el catálogo mayorista y el depósito por ubicaciones (hasta el 20/11). Con el plan B (corte el 8/11), esta es la primera semana con el ERP y todo lo demás se corre una semana.",
+      "demo": "Viernes 13/11: repaso de la rentabilidad con los datos de la Cyber, las primeras devoluciones con su seguimiento y el avance del mayorista y las ubicaciones."
     },
     {
       "id": "s8",
       "n": 8,
-      "title": "Devoluciones, mayorista y depósito por ubicaciones",
+      "title": "Devoluciones, mayorista y ubicaciones",
       "start": "2026-11-16",
       "end": "2026-11-22",
       "goal": "Se terminan devoluciones, el catálogo mayorista online y las ubicaciones con picking por escáner (20/11); arrancan los pedidos mayoristas directo al ERP y packing, despacho e inventario cíclico (hasta el 25/11).",
-      "demo": "Viernes 20/11: la primera semana facturando, el catálogo mayorista online y el picking por ubicación."
+      "demo": "Viernes 20/11: devoluciones con su seguimiento, el catálogo mayorista online y el picking por ubicación."
     },
     {
       "id": "s9",
@@ -996,7 +1001,7 @@
       "start": "2026-10-05",
       "end": "2026-10-06",
       "status": "pendiente",
-      "estimateDays": 3,
+      "estimateDays": 4,
       "dependsOn": [
         "d-shell"
       ],
@@ -1004,6 +1009,11 @@
         "f1-articulos"
       ],
       "tasks": [
+        {
+          "title": "Antes de importar: lo creado en el ERP (artículos, variantes, marcas y fichas) no se da de baja ni se pisa al releer Mercado Libre, con test",
+          "date": "2026-10-05",
+          "done": false
+        },
         {
           "title": "Artículo → variantes → SKU, EAN compartido",
           "date": "2026-10-05",
@@ -1028,8 +1038,14 @@
           "title": "Probar el lector de códigos real del depósito con la búsqueda por EAN",
           "date": "2026-10-06",
           "done": false
+        },
+        {
+          "title": "Proveedor con CUIT, condición frente al IVA, plazos, contacto y correo de facturación; alta con costo vacío y sin EAN inventado",
+          "date": "2026-10-06",
+          "done": false
         }
-      ]
+      ],
+      "tech": "Arreglo del rearmado (docs/publicar-listo-y-catalogo.md §3.3, +1 día): origen 'erp' en marcas, artículos, variantes y fichas; el upsert de variantes no muda articulo_id ni pisa la ficha. Sin él, lo importado de Ecomm-App que no está en ML desaparece en la próxima relectura. Columnas E0 de proveedores (docs/cuentas-de-proveedores.md §5.1): cuit validado y condicion_iva; plazos, contacto, correos de facturación y moneda (los usa d-facturas-proveedor, en paralelo). El alta en Real nunca escribe variantes.costo directo: costo vacío o por el servicio de costos (docs/costos-y-rentabilidad.md), y nunca inventa un EAN con 779."
     },
     {
       "id": "d-esqueleto",
@@ -1077,14 +1093,15 @@
       "start": "2026-10-06",
       "end": "2026-10-08",
       "status": "pendiente",
-      "estimateDays": 3,
+      "estimateDays": 3.75,
       "dependsOn": [
         "d-articulos",
         "d-datos"
       ],
       "impl": [
         "f1-articulos",
-        "f1-carga-real"
+        "f1-carga-real",
+        "f1-costos-historial"
       ],
       "tasks": [
         {
@@ -1093,7 +1110,17 @@
           "done": false
         },
         {
+          "title": "Historial de costos desde la importación: cada costo con fecha, origen y el dato del IVA, por una sola puerta y con test",
+          "date": "2026-10-06",
+          "done": false
+        },
+        {
           "title": "Importar lista matriz y proveedores",
+          "date": "2026-10-07",
+          "done": false
+        },
+        {
+          "title": "Lector de Excel que lee solo valores (lo reusan los costos por Excel y el importador de órdenes de compra)",
           "date": "2026-10-07",
           "done": false
         },
@@ -1107,32 +1134,37 @@
           "date": "2026-10-08",
           "done": false
         }
+      ],
+      "tech": "Parte A de docs/costos-y-rentabilidad.md §14.1 (0,75 días; es lo único de costos que no se puede mover): costos_sku con fecha_comprobante y afecta_vigente desde el primer día, variantes.costo_id, trigger que impide reescribir el historial y candado por SKU; importarCostos con fuente, fecha e IVA («IVA a confirmar» si Walden no contestó el 6/10); la reimportación de cada viernes solo agrega lo que cambió; test de que nada escribe variantes.costo por fuera del servicio. El lector de Excel de la lista matriz lee solo valores (no fórmulas) y lo reusan d-costos y d-importador-oc.",
+      "needs": [
+        "Si el costo de Ecomm-App y de la lista matriz es con o sin IVA y con o sin bonificación (Walden, 6/10)"
       ]
     },
     {
       "id": "d-usuarios",
       "title": "Usuarios y permisos",
-      "summary": "Cada persona entra con su usuario. El depósito ve lo que necesita para recibir y preparar; la oficina ve también costos y rentabilidad. Todo queda registrado con quién lo hizo.",
+      "summary": "Cada persona entra con su usuario y su lista de permisos (d-permisos): se elige una plantilla (Administración, Oficina o Depósito) y se ajusta. El Depósito no recibe ni ve costos (hecho el 4/10). Quién contesta y quién configura Preguntas sale de los permisos. Todo queda registrado con quién lo hizo.",
       "module": "plataforma",
       "sprint": "s2",
-      "start": "2026-10-08",
+      "start": "2026-10-09",
       "end": "2026-10-13",
       "status": "pendiente",
       "estimateDays": 1,
       "dependsOn": [
-        "d-shell"
+        "d-shell",
+        "d-permisos"
       ],
       "needs": [
-        "Lista de personas y roles (Valentin, 9/10)"
+        "Lista de personas y qué hace cada una (Valentin, 9/10)"
       ],
       "impl": [
         "f1-usuarios"
       ],
       "tasks": [
         {
-          "title": "Roles depósito y oficina",
-          "date": "2026-10-08",
-          "done": false
+          "title": "El Depósito no recibe ni ve costos: el servidor los saca de cada respuesta y el celular compartido se recarga al cambiar de persona",
+          "done": true,
+          "doneOn": "2026-10-04"
         },
         {
           "title": "Registro de quién hizo qué",
@@ -1140,11 +1172,17 @@
           "done": false
         },
         {
-          "title": "Alta de usuarios",
+          "title": "Alta de cada persona con su plantilla y sus ajustes, con Valentin",
+          "date": "2026-10-13",
+          "done": false
+        },
+        {
+          "title": "Preguntas con los permisos: la Oficina contesta y Administración configura (propuesta, se confirma el 16/10)",
           "date": "2026-10-13",
           "done": false
         }
-      ]
+      ],
+      "tech": "Hecho el 4/10 (f8533a2): veCostos y requireVeCostos en shared/api.ts; análisis de stock, catálogo y rentabilidad sin costos para el Depósito; recarga al cambiar de persona en la misma página. Desde el 5/10, d-permisos (frente T4) reemplaza los roles por permisos por usuario con plantillas, y los módulos nuevos nacen con sus claves de docs/permisos.md. Acá queda el alta de cada persona con su plantilla (13/10)."
     },
     {
       "id": "d-vinculacion",
@@ -1324,7 +1362,7 @@
       "start": "2026-10-07",
       "end": "2026-10-16",
       "status": "pendiente",
-      "estimateDays": 5,
+      "estimateDays": 6.5,
       "dependsOn": [
         "d-articulos"
       ],
@@ -1367,12 +1405,22 @@
           "done": false
         },
         {
+          "title": "Recepción preparada desde la orden de compra (d-importador-oc), con lo pedido por renglón",
+          "date": "2026-10-15",
+          "done": false
+        },
+        {
+          "title": "Lo recibido contra lo facturado por renglón y la nota de crédito a reclamar al proveedor",
+          "date": "2026-10-16",
+          "done": false
+        },
+        {
           "title": "Recepción de un remito real con el celular (demo del 16/10)",
           "date": "2026-10-16",
           "done": false
         }
       ],
-      "tech": "La carga del remito y el escaneo solo necesitan los artículos; la aprobación impacta en el stock central (d-stock, listo el 9/10). El lector funciona como teclado: el mismo campo de escaneo de la pantalla base, y en el celular la cámara del WMS."
+      "tech": "La carga del remito y el escaneo solo necesitan los artículos; la aprobación impacta en el stock central (d-stock, listo el 9/10). El lector funciona como teclado: el mismo campo de escaneo de la pantalla base, y en el celular la cámara del WMS. No escribe el costo: lo pone la factura de proveedor (docs/cuentas-de-proveedores.md). El importador de órdenes de compra (d-importador-oc, 5 al 9/10) le suma la orden y el renglón de origen (15/10). B4 de docs/cuentas-de-proveedores.md §15.5 (1,5, el 16/10): compras_renglon_vinculos entre la recepción y la factura de d-facturas-proveedor, y los reclamos (NC esperadas) que después sigue d-devoluciones."
     },
     {
       "id": "d-wms-real",
@@ -1616,7 +1664,8 @@
         "d-stock-inicial"
       ],
       "impl": [
-        "f1-marcha-blanca"
+        "f1-marcha-blanca",
+        "f1-costo-venta"
       ],
       "tasks": [
         {
@@ -1627,6 +1676,11 @@
         {
           "title": "Explicar cada diferencia",
           "date": "2026-10-20",
+          "done": false
+        },
+        {
+          "title": "Ganancia de cada venta comparada con la de Ecomm-App (26 y 27/10)",
+          "date": "2026-10-26",
           "done": false
         },
         {
@@ -1709,7 +1763,7 @@
           "done": false
         },
         {
-          "title": "Paso a paso del corte (Mercado Libre, Tienda Nube, facturación, respuestas y precios)",
+          "title": "Paso a paso del corte (Mercado Libre, Tienda Nube, facturación, respuestas, mensaje a acordar y precios)",
           "date": "2026-10-27",
           "done": false
         },
@@ -1856,9 +1910,9 @@
       "module": "puesta",
       "sprint": "s3",
       "start": "2026-10-15",
-      "end": "2026-10-23",
+      "end": "2026-10-27",
       "status": "pendiente",
-      "estimateDays": 2,
+      "estimateDays": 2.5,
       "impl": [
         "f1-capacitacion"
       ],
@@ -1891,6 +1945,11 @@
         {
           "title": "Segunda sesión de depósito: preparación y empaque con el celular",
           "date": "2026-10-23",
+          "done": false
+        },
+        {
+          "title": "Tercera sesión de oficina: facturación de clientes y proveedores, órdenes de compra, Preguntas, precios y publicaciones",
+          "date": "2026-10-27",
           "done": false
         }
       ]
@@ -2032,70 +2091,314 @@
       "tasks": []
     },
     {
-      "id": "d-costos",
-      "title": "Costos y precios por Excel",
-      "summary": "Subir un Excel para actualizar costos (y precios de referencia) de muchos artículos a la vez, con vista previa antes de aplicar.",
-      "module": "articulos",
+      "id": "d-rentabilidad-cyber",
+      "title": "Rentabilidad afinada con los datos de la Cyber",
+      "summary": "La rentabilidad anda desde el 9/10 (d-rentabilidad). Pasada la Cyber se afina con los datos reales: los costos usados, las ventas que quedaron sin costo, las comisiones y los envíos de esos días, los avisos de baja rentabilidad ajustados y lo que se pierde en cada devolución. Repaso el viernes 13/11.",
+      "tech": "Sobre ventas_costos y la consulta de d-rentabilidad: control de las ventas sin costo y de las estimadas, umbrales de los avisos con los datos de la Cyber y las devoluciones restadas cuando entre d-devoluciones (decisión 19 de costos). Con el plan B, del 16 al 20/11 (repaso el 20/11).",
+      "module": "tablero",
       "sprint": "s7",
-      "start": "2026-11-10",
-      "end": "2026-11-11",
+      "start": "2026-11-09",
+      "end": "2026-11-13",
       "status": "pendiente",
       "estimateDays": 1.5,
       "dependsOn": [
-        "d-articulos"
+        "d-rentabilidad",
+        "d-guardia-cyber"
       ],
+      "needs": [],
+      "impl": [
+        "f1b-rentabilidad"
+      ],
+      "tasks": [
+        {
+          "title": "Revisar la rentabilidad de la Cyber: costos usados, ventas sin costo y comisiones reales",
+          "date": "2026-11-09",
+          "done": false
+        },
+        {
+          "title": "Avisos de baja rentabilidad ajustados con los datos reales",
+          "date": "2026-11-11",
+          "done": false
+        },
+        {
+          "title": "Repaso con Brian y Valentin (viernes 13/11)",
+          "date": "2026-11-13",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-costos",
+      "title": "Costos y listas de proveedores por Excel",
+      "summary": "Subir un Excel para actualizar costos de muchos artículos a la vez, con vista previa de las diferencias y de la ganancia antes de aplicar. Las listas de precios de los proveedores (siempre en Excel) se leen con el formato de cada uno y quedan guardadas por proveedor y artículo, como referencia de cuánto cuesta reponer.",
+      "module": "articulos",
+      "sprint": "s2",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "estimateDays": 2,
+      "dependsOn": [],
       "impl": [
         "f1-costos-excel"
       ],
       "tasks": [
         {
-          "title": "Subir y leer el Excel",
-          "date": "2026-11-10",
+          "title": "Formato de cada proveedor sobre el lector de Excel de la lista matriz",
+          "date": "2026-10-07",
           "done": false
         },
         {
-          "title": "Vista previa y aplicar con historial",
-          "date": "2026-11-11",
+          "title": "Vista previa de diferencias e impacto en la ganancia; aplicar como costo o como lista del proveedor",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "La lista de cada proveedor en Artículos y en la ficha, probada con las listas reales",
+          "date": "2026-10-09",
+          "done": false
+        }
+      ],
+      "tech": "docs/costos-y-rentabilidad.md §14.2 (2 días): proveedor_formatos (firma del encabezado y mapeo recordado; una sola tabla, compartida con d-importador-oc) sobre el lector de Excel de la lista matriz; costos_reposicion por proveedor y SKU. Todo costo entra por el servicio (cambiarCosto) con su historial. Si la lista matriz llegó en CSV y no hay lector de Excel, +0,5. Frente T1, en paralelo con el lector de Excel de d-importador (7/10).",
+      "needs": [
+        "Dos o tres listas de precios de proveedores en Excel (Valentin, 7/10)"
+      ]
+    },
+    {
+      "id": "d-permisos",
+      "title": "Permisos detallados por usuario",
+      "summary": "Cada usuario con su propia lista de permisos en lugar de tres roles fijos: por cada menú, Ver y Editar, más casillas para lo delicado (aprobar remitos, configurar ARCA, prender la respuesta automática, escribir en los canales, ver costos, pagar a proveedores). Los roles de hoy pasan a ser plantillas. El servidor lo controla en cada ruta. Con «ver como» esa persona, el historial de cambios y los avisos según los permisos.",
+      "tech": "docs/permisos.md §13, partes 1 y 2 (5 + 2,5 días): shared/accesos.ts, migración, users.ts con accesos_version, requireAcceso en las ~130 rutas (y en las nuevas de los frentes T1, T2, T2b, T3, T5, T6 y T7, que nacen con su clave de §5.4) con test de inventario y de \"nadie pierde\", usePuede, menú y SinAcceso, reemplazo de unas 130 referencias a roles, editor con casillas y WMS; editor del celular y \"ver como\", historial y acceso.denegado, avisos por permiso y limpieza de requireRole. Plantillas propias (+1), si Walden las pide el 16/10: el 19/10. Facturas de proveedor, cuenta corriente e importador de OC usan facturacion_proveedores.* y articulos.importar_oc (implican costos.ver). Frente T4; el alta de cada persona con su plantilla queda en d-usuarios (13/10).",
+      "module": "plataforma",
+      "sprint": "s2",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "estimateDays": 7.5,
+      "dependsOn": [
+        "d-shell"
+      ],
+      "needs": [
+        "Revisión de las plantillas y las decisiones de permisos (Walden, 16/10)",
+        "Lista de personas y qué hace cada una (Valentin, 9/10)"
+      ],
+      "impl": [
+        "f1b-permisos"
+      ],
+      "tasks": [
+        {
+          "title": "Catálogo de permisos, plantillas y migración sin que nadie pierda acceso",
+          "date": "2026-10-05",
+          "done": false
+        },
+        {
+          "title": "Cada ruta del servidor con su permiso, con el test que avisa si a una le falta",
+          "date": "2026-10-06",
+          "done": false
+        },
+        {
+          "title": "Menú, buscador, botones y celular según los permisos",
+          "date": "2026-10-07",
+          "done": false
+        },
+        {
+          "title": "Editor con casillas en Configuración → Usuarios y permisos, y el WMS",
+          "date": "2026-10-07",
+          "done": false
+        },
+        {
+          "title": "«Ver como» esa persona y el editor en el celular",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "Historial de permisos y avisos según los permisos",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "Limpieza de los roles viejos y demo del viernes 9/10",
+          "date": "2026-10-09",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-listo-publicar",
+      "title": "Listo para publicar y aptas para catálogo",
+      "summary": "Cada ficha dice, para Mercado Libre y para Tienda Nube por separado, si está lista para publicar o qué le falta, con un botón para completar cada cosa. En Publicaciones, el filtro «Para publicar» (listas para ML, listas para TN, les falta algo, aptas para catálogo). Se puede validar con Mercado Libre antes de crear, y se ve cuándo una publicación puede ir a catálogo. Solo mira: no escribe nada.",
+      "tech": "Tramo A de docs/publicar-listo-y-catalogo.md §13 (piezas 1 a 5, 6 días): completitudFicha en shared/publicaciones (requisitos de ML y TN, duplicado, ml_iva_distinto), fichas_listo y su trabajo, GET /listo, reglas de categoría y domain_discovery, pantallas (filtro, chips, tarjeta, Completar), ValidadorMl y catálogo en lectura. d-propagar (13/10) usa este núcleo. El arreglo del rearmado (pieza 0) va en d-articulos. Frente T5, en paralelo con d-publicar.",
+      "module": "publicar",
+      "sprint": "s2",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "estimateDays": 6,
+      "dependsOn": [
+        "d-ml-app"
+      ],
+      "needs": [
+        "Garantía, tipo de publicación y cuotas por defecto; 3 a 5 publicaciones que crean aptas para catálogo (Walden, 7/10)"
+      ],
+      "impl": [
+        "f1b-listo"
+      ],
+      "tasks": [
+        {
+          "title": "Qué pide cada canal: requisitos de Mercado Libre y Tienda Nube por categoría",
+          "date": "2026-10-05",
+          "done": false
+        },
+        {
+          "title": "Estado «lista o qué le falta» de cada ficha, calculado en el servidor",
+          "date": "2026-10-06",
+          "done": false
+        },
+        {
+          "title": "Filtro «Para publicar», marcas en la lista y tarjeta en la ficha con «Completar»",
+          "date": "2026-10-07",
+          "done": false
+        },
+        {
+          "title": "Validar con Mercado Libre antes de crear, y en el celular",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "Aptas para catálogo, solo mirar",
+          "date": "2026-10-09",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-publicar",
+      "title": "Crear desde el ERP: familias, «Publicar similar» y catálogo con un clic",
+      "summary": "Activar en catálogo con un clic (con confirmación y aviso cuando ML pausa la publicación de hoy); «Publicar similar»: al dar de alta un producto de una familia que ya existe, toma lo que comparte con sus parecidos y se completa con el catálogo de ML por EAN o nombre; y crear en Mercado Libre y en Tienda Nube desde la ficha, con fotos propias. Todo con vista previa, confirmación e interruptores apagados: se prenden cuando Walden lo decida (16/10), de a una: en las pruebas del 19 al 30/10 solo como excepción a la regla del 1/10 (no se crea nada en las pruebas), o desde el corte.",
+      "tech": "Tramos B y C de docs/publicar-listo-y-catalogo.md §13 (9,5 días) y la pieza 12, crear en ML desde la ficha y \"Vender uno igual\" (3,5): base de altas (tablas, guardia, interruptores, outbox, auditoría), activar en catálogo, \"Publicar similar\" con parecidos y heredarFicha (el mismo núcleo que usa d-importador-oc, se construye una sola vez), crear en TN, fotos propias y cierre con el usuario de prueba. Crear en ML necesita el tag user_product_seller. La base de altas y las fotos las reusa d-propagar (13/10). Frente T5. Los interruptores de crear y de catálogo quedan apagados hasta que Walden decida; durante el congelamiento (desde el 26/11), crear pide una confirmación extra.",
+      "module": "publicar",
+      "sprint": "s2",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "estimateDays": 13,
+      "dependsOn": [],
+      "needs": [
+        "Permiso «Publicación y sincronización» con escritura en la app de Mercado Libre (Brian, 7/10)",
+        "5 a 10 productos nuevos para probar «Publicar similar» y qué es una «familia» (Walden, 7/10)"
+      ],
+      "impl": [
+        "f2-publicar"
+      ],
+      "tasks": [
+        {
+          "title": "Base de altas con guardia e interruptores apagados",
+          "date": "2026-10-05",
+          "done": false
+        },
+        {
+          "title": "Activar en catálogo con un clic, con confirmación y el aviso de «solo catálogo»",
+          "date": "2026-10-06",
+          "done": false
+        },
+        {
+          "title": "«Publicar similar»: el alta toma lo que comparte la familia y se completa con el catálogo de Mercado Libre",
+          "date": "2026-10-07",
+          "done": false
+        },
+        {
+          "title": "Crear en Mercado Libre y en Tienda Nube desde la ficha, con fotos propias",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "Pruebas de punta a punta con el usuario de prueba y demo del viernes 9/10",
+          "date": "2026-10-09",
           "done": false
         }
       ]
     },
     {
       "id": "d-rentabilidad",
-      "title": "Rentabilidad por artículo, proveedor y canal",
-      "summary": "Con las comisiones y los costos de envío de cada venta: qué deja cada artículo, proveedor y canal, con avisos de baja rentabilidad.",
+      "title": "Rentabilidad por artículo, proveedor y canal, con el costo de cada venta",
+      "summary": "Con el costo guardado en cada venta (el de su momento), las comisiones, el envío y los impuestos: qué deja cada artículo, proveedor, marca, categoría y canal, en el período que se elija, con avisos de baja rentabilidad solo para quien ve costos. Para la demo del 9/10; pasada la Cyber se afina con los datos reales (d-rentabilidad-cyber).",
       "module": "tablero",
-      "sprint": "s7",
-      "start": "2026-11-09",
-      "end": "2026-11-13",
-      "status": "pendiente",
-      "estimateDays": 3,
-      "dependsOn": [
-        "d-pedidos",
-        "d-tablero"
-      ],
+      "sprint": "s2",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "estimateDays": 3.5,
+      "dependsOn": [],
       "impl": [
-        "f1b-rentabilidad"
+        "f1-costo-venta"
       ],
       "tasks": [
         {
-          "title": "Comisiones y costos de envío por venta",
-          "date": "2026-11-09",
+          "title": "Ganancia de cada venta en el servidor, por canal: costo guardado, comisiones, envío e impuestos",
+          "date": "2026-10-06",
           "done": false
         },
         {
-          "title": "Rentabilidad por artículo, proveedor y canal",
-          "date": "2026-11-11",
+          "title": "Rentabilidad por artículo, proveedor, marca, categoría y canal, con el período y los costos usados",
+          "date": "2026-10-07",
           "done": false
         },
         {
-          "title": "Avisos de baja rentabilidad",
-          "date": "2026-11-12",
+          "title": "Avisos de baja rentabilidad solo para quien ve costos, y exportación",
+          "date": "2026-10-08",
           "done": false
         },
         {
-          "title": "Demo con Brian y Valentin (viernes 13/11)",
-          "date": "2026-11-13",
+          "title": "Demo con Brian y Valentin (viernes 9/10)",
+          "date": "2026-10-09",
+          "done": false
+        }
+      ],
+      "tech": "docs/costos-y-rentabilidad.md §14.2 (3,5 días): Excel de costos viejos con fecha y nuevo relleno; numerosVenta pasa a shared/rentabilidad y se calcula en el servidor por SKU con el costo guardado (ventas_costos), por canal y con los parámetros guardados, período de hasta 400 días; devoluciones excluidas y contadas (decisión 19). Frente T1, en paralelo con d-costo-venta (lee ventas_costos con el mismo contrato). El Excel de costos viejos se carga cuando lo traigan (d-encendido, 16/10) y el repaso con los datos de la Cyber es d-rentabilidad-cyber."
+    },
+    {
+      "id": "d-preguntas-nov",
+      "title": "Preguntas: respuesta con datos, métricas y extras",
+      "summary": "Por prioridad: la respuesta con datos (si el ERP está seguro con la ficha y el stock de esa publicación, responde eso; si no, el preescrito), que corre en la sombra y se prende solo si Walden la aprueba revisando lo que habría respondido; métricas (el tiempo de respuesta que mide Mercado Libre, quién respondió, cuántas quedaron solo con el preescrito); y ocultar, bloquear o eliminar, el apodo del comprador en el saludo, \"mala sugerencia\" y el aviso de entrega a acordar por correo en Tienda Nube, cada uno con su interruptor: se usa lo que Walden decida.",
+      "tech": "Contexto del servidor para respuestaAutomatica: ficha y stock central armados en el servidor (server/catalogo/armado.ts), solo la publicación donde preguntaron, confianza de 0,8 o más; \"qué habría respondido\" sobre las preguntas guardadas con revisión Bien/Mal; pasar a \"con datos o preescrito\" es configuración. Métricas con /users/{id}/questions/response_time. Ocultar y bloquear (forma del cuerpo a confirmar con la cuenta real). El apodo implica leerlo y guardarlo (hoy no se guarda a propósito). Tienda Nube por correo: evento nuevo del centro de avisos con el SMTP de sistema@waldentoys.com.ar. La respuesta escrita con IA (Claude) se decide con Walden el 16/10: usaría el cliente de Claude de d-importador-oc (2 a 3 días con su evaluación): si la quieren, del 19 al 23/10, en sombra. Frente T6.",
+      "module": "ml",
+      "sprint": "s2",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "estimateDays": 4.5,
+      "dependsOn": [
+        "d-ml-app"
+      ],
+      "needs": [
+        "Qué extras de Ecomm-App usan (ocultar, bloquear, métricas) y si quieren el aviso por correo en Tienda Nube (Walden, 16/10)"
+      ],
+      "impl": [
+        "f1b-preguntas"
+      ],
+      "tasks": [
+        {
+          "title": "Respuesta con datos: qué habría respondido sobre las preguntas guardadas, para que Walden la revise",
+          "date": "2026-10-06",
+          "done": false
+        },
+        {
+          "title": "Métricas de preguntas",
+          "date": "2026-10-07",
+          "done": false
+        },
+        {
+          "title": "Ocultar, bloquear o eliminar, apodo en el saludo y mala sugerencia, cada uno con su interruptor",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "Aviso de entrega a acordar por correo en Tienda Nube, apagado hasta que lo decidan",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "Revisión \"Bien / Mal\" de la respuesta con datos y demo del viernes 9/10",
+          "date": "2026-10-09",
           "done": false
         }
       ]
@@ -2227,6 +2530,225 @@
           "date": "2026-11-19",
           "done": false
         }
+      ],
+      "tech": "Una nota de crédito de proveedor por devolución no cambia el costo unitario (docs/costos-y-rentabilidad.md). La NC del proveedor se asocia a su factura en d-facturas-proveedor (desde el 9/10), sobre los reclamos de d-recepcion (B4, 16/10), y la rentabilidad resta lo que se pierde en devoluciones y reclamos (decisión 19 de costos)."
+    },
+    {
+      "id": "d-facturas-proveedor",
+      "title": "Facturas y notas de crédito y débito de proveedor que ponen el costo",
+      "summary": "En Facturación, el selector Clientes / Proveedores. Se cargan las facturas de proveedor (A, A con leyenda, B y C) con los controles de ARCA, y las notas de crédito y de débito asociadas a su factura (también por período). Confirmar la factura pone el costo de sus productos y la nota de crédito de un descuento lo baja; si Walden lo decide, también corrige las ventas que salieron con ese costo. Con la constancia de ARCA en el alta del proveedor y el Libro IVA Compras.",
+      "tech": "B1 completo de docs/cuentas-de-proveedores.md §15.2 (8 días: modelo, núcleo shared/compras, API, costo, pantallas con el PDF al lado, constancia de inscripción y Libro IVA Compras en CSV) más 1,75 de docs/costos-y-rentabilidad.md §14.3 (ajuste de ventas por NC y ND, provisorio confirmado, anulación con la fila que vuelve a valer, factura tardía y afecta_vigente). registrarCostoCompra entra por el servicio de costos (T1). Claves facturacion_proveedores.* de d-permisos (T4). Frente T2: la cuenta corriente es d-cuenta-proveedor (T2b) y la casilla, d-casilla-facturas (T7). La constatación con ARCA se prende con los servicios asociados al certificado de la SRL (antes del 16/10); hasta entonces, controles locales.",
+      "module": "facturacion",
+      "sprint": "s2",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "estimateDays": 9.75,
+      "dependsOn": [
+        "d-facturacion-base"
+      ],
+      "needs": [
+        "10 a 20 facturas y 2 o 3 notas de crédito reales en PDF (Valentin, 7/10)",
+        "Respuestas del contador: IVA Simple, factura B de un inscripto y el paso de Brian a la SRL (16/10)",
+        "Servicios «Constatación de comprobantes» y «Consulta de constancia de inscripción» en el certificado de ARCA (Brian, antes del 16/10)"
+      ],
+      "impl": [
+        "f2-facturas-proveedor"
+      ],
+      "tasks": [
+        {
+          "title": "Comprobantes de proveedor: modelo, controles (CUIT, tipo de factura según el IVA del proveedor, totales) y costo por renglón",
+          "date": "2026-10-05",
+          "done": false
+        },
+        {
+          "title": "Notas de crédito y de débito asociadas a su factura, también por período, repartidas entre los renglones",
+          "date": "2026-10-06",
+          "done": false
+        },
+        {
+          "title": "Selector Clientes / Proveedores en Facturación, carga con el PDF al lado y Resumen",
+          "date": "2026-10-07",
+          "done": false
+        },
+        {
+          "title": "Confirmar pone el costo y la nota de crédito lo baja, con el ajuste de las ventas ya hechas si Walden lo decide",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "Constancia de inscripción de ARCA en el alta del proveedor y Libro IVA Compras",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "Prueba con facturas y notas de crédito reales y demo del viernes 9/10",
+          "date": "2026-10-09",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-cuenta-proveedor",
+      "title": "Cuenta corriente de proveedores: pagos, recibos, cheques y retenciones",
+      "summary": "La cuenta de cada proveedor en el ERP: facturas, notas de crédito, pagos y saldo. Órdenes de pago con todos los medios (transferencia, efectivo, cheques propios y de terceros), imputadas a sus facturas o a cuenta, con el recibo del proveedor adjunto; cartera y chequera de cheques; retenciones de Ganancias calculadas por el ERP (y las de Ingresos Brutos e IVA si el contador dice que corresponden, del 19 al 23/10); vencimientos y un aviso semanal de lo que hay que pagar. Arranca con el saldo de cada proveedor a una fecha.",
+      "tech": "B2 de docs/cuentas-de-proveedores.md §15.3 (6 días: órdenes de pago e imputación, retenciones y avisos de la OP, cartera y chequera con la tabla cheques compartida, cuenta corriente y vencimientos, PDF de la OP, saldos iniciales y prueba con un mes real) y B5 Ganancias, RG 830 (2,5: mínimo no sujeto acumulado por proveedor y mes, exclusiones, certificado y exportación para el contador). Ingresos Brutos e IVA (+2,5) solo si la SRL es agente y el TXT del Libro IVA Digital (B6, 1) solo si lo pide el contador: con su respuesta (16/10), del 19 al 23/10. Núcleo de cuenta corriente en shared/cuentas/, que después reusa el mayorista. Frente T2b, sobre el modelo de comprobantes de d-facturas-proveedor (T2), construido en paralelo; claves facturacion_proveedores.* de d-permisos.",
+      "module": "facturacion",
+      "sprint": "s2",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "estimateDays": 8.5,
+      "dependsOn": [],
+      "needs": [
+        "Respuestas del contador: si la SRL es agente de retención y en qué provincias (16/10)",
+        "Saldo de cada proveedor a una fecha y cómo llevan hoy las cuentas (Valentin, 9/10)"
+      ],
+      "impl": [
+        "f1-cuenta-proveedor"
+      ],
+      "tasks": [
+        {
+          "title": "Órdenes de pago con todos los medios, imputación a facturas y pago a cuenta",
+          "date": "2026-10-06",
+          "done": false
+        },
+        {
+          "title": "Cartera y chequera de cheques, cuentas bancarias y recibo del proveedor adjunto",
+          "date": "2026-10-07",
+          "done": false
+        },
+        {
+          "title": "Retenciones de Ganancias calculadas por el ERP, con su certificado",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "Cuenta corriente, saldos, vencimientos y aviso semanal de pagos",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "Saldos iniciales, prueba con un mes real y demo del viernes 9/10",
+          "date": "2026-10-09",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-casilla-facturas",
+      "title": "La casilla de facturas, leída sola con ARCA y Claude",
+      "summary": "El ERP lee solo la casilla de facturas de proveedores (propuesta: facturas@waldentoys.com.ar): toma cada correo con su PDF, lee el QR y el texto, lo verifica con ARCA y Claude arma los renglones; la factura queda en una bandeja para que una persona la revise y la confirme. También se sube a mano por el mismo camino y se compara con «Mis Comprobantes» de ARCA. Construido para la demo del 9/10; se prende cuando estén la casilla (la crea Ezequiel) y la clave de Claude de Walden. Mientras tanto, la casilla junta las facturas.",
+      "tech": "B3 de docs/cuentas-de-proveedores.md §15.4 (8,5 días): lector IMAP de solo lectura (correos, adjuntos, reenvíos y topes), bandeja y subida a mano, QR y texto del PDF de ARCA y de 3 o 4 sistemas comunes, constatación WSCDC (ARCA real y falso), renglones con Claude (esquema, controles, topes, Claude falso), equivalencias del proveedor, \"Mis Comprobantes\" y evaluación con facturas reales. El cliente de Claude es el de d-importador-oc (T3): se construye una sola vez. Secretos con cargar-variable.sh (la contraseña de la casilla y ANTHROPIC_API_KEY), nunca por chat; interruptor apagado hasta que estén los dos y tope mensual en la configuración (US$ 40 entre la casilla y el importador, ajustable). IMAP conserva lo recibido: al prenderse procesa todo desde la fecha de inicio. Frente T7.",
+      "module": "facturacion",
+      "sprint": "s2",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "estimateDays": 8.5,
+      "dependsOn": [],
+      "needs": [
+        "Casilla de facturas creada (Ezequiel; propuesta facturas@waldentoys.com.ar) y su contraseña cargada en el servidor",
+        "Clave de la API de Claude a nombre de Walden, con tope mensual (Brian, 9/10)",
+        "Servicio «Constatación de comprobantes» asociado al certificado de ARCA (Brian, antes del 16/10)"
+      ],
+      "impl": [
+        "f1-casilla-facturas"
+      ],
+      "tasks": [
+        {
+          "title": "Lector de la casilla (solo lectura), bandeja y subida a mano por el mismo camino",
+          "date": "2026-10-05",
+          "done": false
+        },
+        {
+          "title": "QR y texto del PDF, y constatación con ARCA (real y simulada)",
+          "date": "2026-10-06",
+          "done": false
+        },
+        {
+          "title": "Renglones con Claude, con topes y su versión simulada para probar sin la clave",
+          "date": "2026-10-07",
+          "done": false
+        },
+        {
+          "title": "Equivalencias del proveedor y comparación con «Mis Comprobantes» de ARCA",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "Evaluación con las facturas reales y demo del viernes 9/10",
+          "date": "2026-10-09",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-importador-oc",
+      "title": "Alta de productos desde la orden de compra, con la revisión de Claude",
+      "summary": "Se sube la orden de compra (Excel o CSV; PDF o foto, con Claude) y el ERP la controla con las reglas fijas de cada proveedor (códigos, cantidades, bultos, descuentos, IVA, totales y precio contra la última compra), marca qué no cierra, da de alta los productos nuevos con la información de su familia y prepara la recepción con lo pedido. Si algo no cierra, Claude analiza la OC, marca qué hay que definir y se corrige con un chat: Claude propone y una persona acepta. Con la factura del proveedor, compara lo pedido, lo recibido y lo facturado. El formato de un proveedor nuevo se arma en pantalla, y también anda en el celular.",
+      "tech": "docs/importador-oc.md §20, etapas 1 a 4 (6,5 + 4,75 + 1,5 + 4,5 días). Etapa 1: Excel y CSV con el lector de la lista matriz (d-importador, 7/10), formatos precargados de los proveedores principales en proveedor_formatos (la misma tabla de d-costos), reglas fijas, altas con parecidos y heredarFicha (el núcleo de \"Publicar similar\" de d-publicar, construido una sola vez), confirmar y la recepción desde la OC (se engancha con d-recepcion el 15/10). Etapa 2: cliente de Claude compartido con d-casilla-facturas (streaming, salida estructurada con zod, topes del mes y de la OC, registro de uso, Claude falso para tests y Demo), panel con propuestas y chat, PDF y fotos. Etapa 3: conciliación OC, recepción y factura con d-facturas-proveedor. Archivos en ARCHIVOS_DIR. Claude se prende con ANTHROPIC_API_KEY (cargar-variable.sh); sin la clave, las reglas fijas andan solas. Etapa 4: mapeo de columnas en pantalla, las reglas que faltan (R13 contra la lista de d-costos), raíz del código y variantes agrupadas, \"reemplaza a\", celular y reporte de uso de Claude. Frente T3.",
+      "module": "articulos",
+      "sprint": "s2",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "estimateDays": 17.25,
+      "dependsOn": [],
+      "needs": [
+        "3 a 5 órdenes de compra reales de cada proveedor principal, con su remito y su factura (Valentin, 7/10)",
+        "Las reglas de cada proveedor y la convención de SKU para productos nuevos (Valentin, 9/10)",
+        "Clave de la API de Claude a nombre de Walden, con tope mensual (Brian, 9/10)"
+      ],
+      "impl": [
+        "f2-importador-oc"
+      ],
+      "tasks": [
+        {
+          "title": "Subida y lectura de Excel y CSV con los formatos de los proveedores principales",
+          "date": "2026-10-05",
+          "done": false
+        },
+        {
+          "title": "Reglas fijas: códigos, cantidades y bultos, descuentos, IVA, totales y precio contra la última compra",
+          "date": "2026-10-06",
+          "done": false
+        },
+        {
+          "title": "Altas de productos nuevos con la información de su familia (con «Publicar similar»)",
+          "date": "2026-10-07",
+          "done": false
+        },
+        {
+          "title": "Revisar con Claude: análisis, propuestas para aceptar y chat; PDF y fotos",
+          "date": "2026-10-07",
+          "done": false
+        },
+        {
+          "title": "Pantallas: revisión con lo que no cierra, altas, confirmar y recepción preparada",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "Comparación de lo pedido, lo recibido y lo facturado",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "Formato de un proveedor nuevo armado en pantalla, las reglas que faltan, variantes agrupadas y «reemplaza a»",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "La orden de compra y el panel de Claude en el celular, y el uso de Claude del mes",
+          "date": "2026-10-09",
+          "done": false
+        },
+        {
+          "title": "Prueba con órdenes de compra reales y demo del viernes 9/10",
+          "date": "2026-10-09",
+          "done": false
+        }
       ]
     },
     {
@@ -2292,34 +2814,337 @@
       ]
     },
     {
-      "id": "d-respuestas",
-      "title": "Respuestas automáticas",
-      "summary": "Las respuestas automáticas por rango horario que hoy da Ecomm-App, para poder apagarlo.",
+      "id": "d-preguntas",
+      "title": "Menú Preguntas, saludo, firma y horario",
+      "summary": "Un menú propio, Preguntas, abajo de Publicaciones, con el número de preguntas sin responder (en rojo si alguna pasó el plazo). La bandeja que hoy está dentro de Publicaciones se muda ahí y la ficha la sigue mostrando. El saludo, la firma, el horario de atención y los feriados se guardan y se editan en una pestaña. Y la conexión para responder y mandar mensajes en Mercado Libre, con su control: nunca dos respuestas a la misma pregunta, nunca un teléfono, un correo o un link.",
+      "tech": "Módulo preguntas en el grupo Catálogo después de Publicaciones (src/app/modules.tsx, insignia en src/shell/insignias.ts); BandejaPreguntas sale de src/modules/publicaciones/Preguntas.tsx a src/modules/preguntas/ y ?vista=preguntas redirige; buscador (src/data/busqueda.ts), rutas.preguntas() y actividad. ConfigRespuestas deja la constante CONFIG_RESPUESTAS_POR_DEFECTO (shared/publicaciones/parametros.ts) y pasa a settings, con el horario como HorarioSemanal de shared/avisos/horario.ts (momentoArgentina usa 0 = domingo; ConfigRespuestas, 1 = lunes). Escritor propio de comunicaciones (POST /answers y mensajes post venta), aparte de server/escritura: guardia, idempotencia, relectura antes de reintentar, 403 que apaga y avisa, 429 con Retry-After, registro de cada envío y ML falso para tests. guardarPreguntas devuelve cuáles son nuevas y guarda hold/suspected_spam sin pisar las columnas nuevas. Rutas con las claves preguntas.* de docs/permisos.md, que d-permisos (frente T4) activa la misma semana; hasta entonces, admin/oficina. Frente T6; el permiso de Brian (13/10) y el encendido van en d-encendido. Especificación: docs/preguntas-y-mensajes.md (unificada el 4/10).",
       "module": "ml",
-      "sprint": "s4",
-      "start": "2026-10-13",
-      "end": "2026-11-01",
-      "status": "pendiente",
+      "sprint": "s2",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "estimateDays": 2.25,
+      "dependsOn": [
+        "d-ml-app"
+      ],
+      "needs": [
+        "Permiso «Comunicaciones pre y post venta» con escritura y nueva autorización de la cuenta (Brian, 13/10): solo para responder y «Enviar»",
+        "Saludo, firma y horario de atención de Ecomm-App (Valentin, 9/10)"
+      ],
+      "impl": [
+        "f2-preguntas",
+        "f2-respuestas"
+      ],
+      "tasks": [
+        {
+          "title": "Menú Preguntas abajo de Publicaciones: bandeja movida, insignia, buscador y redirección",
+          "date": "2026-10-05",
+          "done": false
+        },
+        {
+          "title": "Saludo, firma, horario de atención y feriados guardados, con su pestaña",
+          "date": "2026-10-06",
+          "done": false
+        },
+        {
+          "title": "Escritor de respuestas y mensajes con su guardia, probado con el Mercado Libre falso",
+          "date": "2026-10-07",
+          "done": false
+        },
+        {
+          "title": "En la demo del viernes 9/10: el menú andando con las preguntas reales",
+          "date": "2026-10-09",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-respuestas",
+      "title": "Respuestas automáticas por días y horarios",
+      "summary": "Lo que hoy hace Ecomm-App fuera de horario: reglas por días y horarios (fuera del horario de atención, feriados, fechas puntuales) con el mensaje preescrito, hasta 3 versiones que se turnan, saludo y firma por regla, \"solo la primera pregunta de cada comprador\" y unos minutos de espera opcionales (si en ese rato responde una persona, gana la persona). Una línea semanal muestra el horario de atención y cuándo responde la automática, y \"Probar\" dice qué haría con una pregunta de ejemplo. Corre en sombra con las preguntas reales, comparada con lo que respondió Ecomm-App, antes de prenderla en el corte.",
+      "tech": "Tablas de reglas y de respuestas (outbox con índice único por pregunta; la persona cancela la automática pendiente en la misma transacción). Núcleo puro con tests: regla vigente (HorarioSemanal de shared/avisos/horario.ts, feriados de feriadosNacionales más los puente a mano, una sola lista por orden), decisión y armado del texto (sin {numero}: 13 dígitos disparan problemasMensajeML). Motor en la cola (server/jobs/queue.ts, 2 trabajos compartidos: medirla en la marcha blanca); barrido de sin responder cada 5 min con la automática prendida o en sombra. Modos: apagada, sombra, prueba (solo cuentas del equipo, hasta 10 ids) y activa; activa pide la hora en que se apagó Ecomm-App (activaDesde) y no toma preguntas viejas. Nunca hold, suspected_spam ni publicaciones pausadas. Tope por hora: el doble del pico de la sombra; 3 rechazos pausan; apagado de emergencia. SPEC §11.4 (\"con contenido o nada\", \"desde el 16/11\") y PLAN_ACCIONES.respuestas_automaticas se actualizan. La respuesta con datos va en d-preguntas-nov.",
+      "module": "ml",
+      "sprint": "s2",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
       "estimateDays": 3,
       "dependsOn": [
-        "d-ml-avisos"
+        "d-ml-app"
+      ],
+      "needs": [
+        "Reglas, textos, espera y saludo de las automáticas de Ecomm-App, y si usan el modo ChatGPT (Valentin, 9/10)",
+        "Horario de atención y días sin atención de octubre y noviembre (Valentin, 9/10)",
+        "Forma de la automática en el corte (demo del 16/10)",
+        "Cómo se apagan en Ecomm-App las automáticas el día del corte (consulta a Ecomm-App, 9/10)"
       ],
       "impl": [
         "f2-respuestas"
       ],
       "tasks": [
         {
-          "title": "Reglas por rango horario y textos (los mismos de Ecomm-App)",
+          "title": "Reglas por días y horarios, núcleo y motor con espera, \"solo la primera\" y \"gana la persona\"",
+          "date": "2026-10-06",
+          "done": false
+        },
+        {
+          "title": "Sombra, línea semanal y Probar",
+          "date": "2026-10-07",
+          "done": false
+        },
+        {
+          "title": "Modos apagada, sombra, prueba (cuentas del equipo) y activa, con tope por hora y apagado de emergencia",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "En la demo del viernes 9/10, simulando con preguntas reales",
+          "date": "2026-10-09",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-acordar",
+      "title": "Mensaje para ventas con entrega a acordar",
+      "summary": "Cuando se paga una venta de Mercado Libre con entrega a acordar, el ERP arma solo el mensaje preescrito (nombre y producto, hasta 350 caracteres, sin datos de contacto), uno por compra, y lo deja en «Para enviar», en el menú Preguntas y en el detalle de la venta. Lo manda una persona, como hoy en Ecomm-App: «Enviar a Mercado Libre» o «Copiar» para pegarlo en la mensajería de la venta. Nunca sale solo. Si en esa venta ya hubo mensajes, queda marcado «Ya le escribieron» (o «el comprador escribió: respondele a mano») para no mandarlo dos veces. Si Mercado Libre retiene uno, avisa. En la venta se ve si salió, quién lo mandó y cuándo.",
+      "tech": "Detección con el envío (ventas_ml_envios.modo not_specified o sin envío; hoy logisticaDeEnvio junta todo en 'propia' y sin envío leído dice colecta): se calcula al guardar la orden y también en guardarEnvio; si el envío no se leyó, espera. Se arma solo para ventas pagadas después de prender la regla y hace menos de 48 h (no por origen: lo que entra por el repaso queda 'importacion'). Tabla propia ventas_mensajes_auto (docs/preguntas-y-mensajes.md §4.7), con para_enviar, enviado, copiado y descartado y la marca ya_escribieron; no pasa por el centro de avisos, cuyo canal Mercado Libre sigue simulado. Sin envío automático, programación, pausa ni tope: el POST sale solo del clic de una persona con preguntas.editar, con la guardia y una relectura de la conversación justo antes. problemasMensajeML con el texto completo (350, contacto, Latin-1). Intenta sin motivo y, si ML lo rechaza, OTHER (contradice docs/whatsapp-normativa.md §1.3: se confirma con la primera venta real). Moderación traducida, con aviso si lo retiene. En sombra no se descarta por el mensaje de Ecomm-App: se guarda para comparar.",
+      "module": "ml",
+      "sprint": "s2",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "estimateDays": 1.75,
+      "dependsOn": [
+        "d-ml-app"
+      ],
+      "needs": [
+        "Qué ventas cuentan como entrega a acordar y el texto de Ecomm-App (Valentin, 9/10)",
+        "Permiso de Comunicaciones con escritura (Brian, 13/10), solo para «Enviar»: con «Copiar» no hace falta"
+      ],
+      "impl": [
+        "f2-acordar"
+      ],
+      "tasks": [
+        {
+          "title": "Detección de la venta a acordar con su envío y armado del mensaje con la marca «Ya le escribieron», con interruptor propio",
+          "date": "2026-10-07",
+          "done": false
+        },
+        {
+          "title": "Bandeja «Para enviar»: Enviar a Mercado Libre (guardia, relectura y moderación), Copiar y Descartar; chip en el detalle de la venta",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "En la demo del viernes 9/10: armado con ventas reales a acordar, sin mandar nada",
+          "date": "2026-10-09",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-costo-manual",
+      "title": "Cambiar un costo a mano, con motivo e historial",
+      "summary": "En la ficha del artículo, cambiar el costo con un motivo obligatorio y ver todo el historial (cuánto, desde cuándo, de dónde salió y quién lo cambió), en la compu y en el celular. Si el salto es grande, pide confirmación. Se usa desde el 9/10: desde el corte proponemos que los costos se cambien solo en el ERP.",
+      "tech": "Parte B de docs/costos-y-rentabilidad.md §14.1: GET, PUT y anular en /api/costos/sku/:sku por cambiarCosto, con la clave costos.editar de docs/permisos.md (d-permisos, misma semana; hasta entonces admin/oficina) y oculto sin costos.ver; aviso desde 15 % y confirmación desde 50 % (decisión 17). Frente T1: se construye en paralelo con el historial de d-importador (6/10) contra la interfaz del servicio de costos; el comando de consola (npm run costos) queda para soporte.",
+      "module": "articulos",
+      "sprint": "s2",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "estimateDays": 0.75,
+      "dependsOn": [],
+      "needs": [
+        "Si desde el corte los costos se cambian solo en el ERP (Walden, 16/10)"
+      ],
+      "impl": [
+        "f1-costos-historial"
+      ],
+      "tasks": [
+        {
+          "title": "Cambio a mano sobre el servicio de costos: motivo, costo provisorio y confirmación del salto",
+          "date": "2026-10-06",
+          "done": false
+        },
+        {
+          "title": "Historial en la ficha, en la compu y en el celular, oculto al Depósito",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "Un cambio a mano de punta a punta en la demo del viernes 9/10",
+          "date": "2026-10-09",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-costo-venta",
+      "title": "Costo guardado en cada venta y ganancia en Pedidos",
+      "summary": "Cada venta de Mercado Libre y de Tienda Nube guarda el costo que tenía el producto al venderse, con los packs y las ventas que todavía no tienen SKU (se completan solas al vincular). Pedidos muestra la ganancia real de cada venta, solo a quien ve costos. Las ventas de antes se completan desde el historial. Se compara con Ecomm-App en la marcha blanca (26 y 27/10).",
+      "tech": "Partes C, D y E de docs/costos-y-rentabilidad.md §14.1: ventas_costos con el costo vigente a la hora de la venta (costoEn sobre costos_sku), fijado después del commit de guardarOrdenes y guardarOrdenesTn (ya devuelven los ids), en una transacción propia, nunca dentro de la que guarda las ventas; el trabajo de completado cada 15 minutos hace de red; sin_sku, sin_costo y venta_cambiada; relleno de las anteriores (exactas desde la importación, estimadas antes). Hoy server/ventas/pedido.ts:165 guarda costoMercaderia: 0. Frente T1, en paralelo con el historial de d-importador (6/10): el relleno corre después de la importación (8/10) y el historial nunca entra con fecha hacia atrás. La comparación con Ecomm-App va en d-comparador (26/10).",
+      "module": "articulos",
+      "sprint": "s2",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "estimateDays": 2.5,
+      "dependsOn": [],
+      "needs": [
+        "Los Excel de costos viejos con su fecha, si los guardaron (Walden, 16/10)",
+        "Si Ecomm-App tiene un informe de ganancia, el de una semana de octubre (Valentin, 23/10)"
+      ],
+      "impl": [
+        "f1-costo-venta",
+        "f1-marcha-blanca"
+      ],
+      "tasks": [
+        {
+          "title": "Costo fijado después de guardar cada venta de ML y TN (nunca dentro de esa transacción), con packs, ventas sin SKU y sin costo",
+          "date": "2026-10-06",
+          "done": false
+        },
+        {
+          "title": "Ventas editadas, trabajo que completa cada 15 minutos y relleno de las ventas anteriores con el historial importado",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "Pedidos con el costo y la ganancia de cada venta, ocultos al Depósito",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "Pruebas con datos reales y demo del viernes 9/10",
+          "date": "2026-10-09",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-preguntas-responder",
+      "title": "Responder desde el ERP y respuestas rápidas",
+      "summary": "Responder las preguntas de Mercado Libre sin salir del ERP: el saludo y la firma ya puestos (se sacan con un toque, y si el comprador ya preguntó en las últimas 24 horas el saludo viene sacado), la vista de cómo le llega con el contador de 2.000 caracteres y el bloqueo de teléfonos, correos y links. Respuestas rápidas compartidas con título, color, texto y palabras clave: el ERP sugiere primero las que corresponden, como en Ecomm-App, y se insertan con @ o /. En la bandeja se ve si el comprador ya compró. También en el celular.",
+      "tech": "Tabla de respuestas rápidas (semilla: las 7 PLANTILLAS_RESPUESTA sin {saludo}/{firma} y palabras clave de las REGLAS de intención), ABM, sugeridor por palabras (tildes, plural), Probar y \"Copiar de Ecomm-App\". Responder: POST por el escritor de d-preguntas, doble clic = un solo POST, si ya respondió otro se muestra su respuesta, la persona cancela la automática pendiente. Bandeja en Real (src/data/real/preguntas-ml.ts): hoy sugerencia null, compro false, borrador null y siempre por: 'fuera_del_erp'; pasa a cruzar ventas_ml_ordenes por comprador_id, leer la configuración guardada y marcar por: 'erp'. CambiosMl de preguntas a /api/vivo (hoy sin suscriptores). Celular a 375 px. PLAN_ACCIONES.responder (hoy 'noviembre' y 'nunca en la semana de la Cyber') pasa a la fecha nueva.",
+      "module": "ml",
+      "sprint": "s2",
+      "start": "2026-10-05",
+      "end": "2026-10-09",
+      "status": "en_curso",
+      "estimateDays": 2.75,
+      "dependsOn": [
+        "d-ml-app"
+      ],
+      "needs": [
+        "Respuestas rápidas de Ecomm-App con color y palabras clave (Valentin, 9/10)",
+        "Si responden desde el ERP antes del corte y quiénes (demo del 16/10)",
+        "Texto de la respuesta rápida \"Factura\" revisado por el contador (Brian, 23/10)"
+      ],
+      "impl": [
+        "f2-preguntas"
+      ],
+      "tasks": [
+        {
+          "title": "Respuestas rápidas: título, color, palabras clave, sugeridor, @ y /, Probar",
+          "date": "2026-10-06",
+          "done": false
+        },
+        {
+          "title": "Responder desde el ERP: editor con saludo y firma, \"Así le llega\" y la persona gana sobre la automática",
+          "date": "2026-10-07",
+          "done": false
+        },
+        {
+          "title": "Bandeja en Real (ya compró, en vivo) y en el celular",
+          "date": "2026-10-08",
+          "done": false
+        },
+        {
+          "title": "Cargadas las respuestas rápidas de Ecomm-App y demo del viernes 9/10",
+          "date": "2026-10-09",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "d-encendido",
+      "title": "Encendido por partes de lo pedido el 4/10",
+      "summary": "Lo construido del 5 al 9/10 que depende de algo de afuera o escribe en los canales se prende por partes, con el calendario de siempre: el permiso de mensajes de Mercado Libre (13/10) para responder y «Enviar» («Copiar» anda sin él); la casilla de facturas y la clave de Claude, apenas estén; las respuestas automáticas en sombra y el mensaje a acordar simulando desde el 19/10; responder desde el ERP dentro de las pruebas, si Walden quiere; y en el corte, la automática y el mensaje a acordar desde el ERP. Crear y activar en catálogo, solo cuando Walden lo decida.",
+      "tech": "Interruptores por función (apagado, sombra, prueba, activo) en Configuración, cada cambio auditado y con su vuelta atrás. Las escrituras en Mercado Libre y Tienda Nube (responder, mensaje a acordar, crear, catálogo) siguen la regla de la escritura de prueba: apagadas hasta decidirlas, de a una del 19 al 30/10 y en el corte. Crear y catálogo, en las pruebas, solo como excepción a la regla del 1/10 (a-publicar-decidir). Secretos (contraseña de la casilla, ANTHROPIC_API_KEY) con cargar-variable.sh; el tope de Claude (US$ 40 por mes, ajustable) va en la configuración y corta solo.",
+      "module": "puesta",
+      "sprint": "s3",
+      "start": "2026-10-13",
+      "end": "2026-11-01",
+      "status": "pendiente",
+      "estimateDays": 2.5,
+      "dependsOn": [
+        "d-preguntas",
+        "d-respuestas",
+        "d-acordar",
+        "d-preguntas-responder",
+        "d-preguntas-nov",
+        "d-casilla-facturas",
+        "d-importador-oc",
+        "d-publicar"
+      ],
+      "needs": [
+        "Permiso de Comunicaciones con escritura en la app de Mercado Libre (Brian, 13/10)",
+        "Casilla de facturas con su contraseña en el servidor (Ezequiel) y la clave de Claude de Walden (Brian, 9/10)",
+        "Qué se prende y cuándo: respuesta con datos, responder desde el ERP, crear y catálogo (Walden, 16/10 y 30/10)"
+      ],
+      "impl": [
+        "f2-respuestas",
+        "f2-preguntas",
+        "f2-acordar",
+        "f1b-preguntas",
+        "f1-casilla-facturas",
+        "f2-importador-oc",
+        "f2-publicar"
+      ],
+      "tasks": [
+        {
+          "title": "Con Brian: permiso de Comunicaciones con escritura en la app de Mercado Libre y nueva autorización (scope verificado)",
+          "date": "2026-10-13",
+          "done": false
+        },
+        {
+          "title": "Casilla de facturas y clave de Claude cargadas en el servidor: se prenden la lectura de la casilla y la revisión de las OC (o apenas estén)",
           "date": "2026-10-14",
           "done": false
         },
         {
-          "title": "Responder fuera de horario desde el ERP, probado en las publicaciones de prueba",
-          "date": "2026-10-21",
+          "title": "Si los traen, los costos viejos con su fecha: relleno de las ventas estimadas",
+          "date": "2026-10-16",
           "done": false
         },
         {
-          "title": "En el corte: Ecomm-App deja de responder",
+          "title": "Respuestas automáticas en sombra y mensaje a acordar simulando, con las preguntas y ventas reales, comparados con Ecomm-App",
+          "date": "2026-10-19",
+          "done": false
+        },
+        {
+          "title": "Regla de prueba: la automática responde de verdad solo a las cuentas personales del equipo (hasta el 23/10)",
+          "date": "2026-10-20",
+          "done": false
+        },
+        {
+          "title": "Responder desde el ERP dentro de las pruebas, si Walden lo decide: primero un admin, después la oficina",
+          "date": "2026-10-23",
+          "done": false
+        },
+        {
+          "title": "Ensayo del corte: apagar en Ecomm-App la automática y el mensaje a acordar, prenderlos en el ERP y volver atrás",
+          "date": "2026-10-29",
+          "done": false
+        },
+        {
+          "title": "Respuesta con datos: Walden decide con lo que habría respondido, junto con la decisión de corte",
+          "date": "2026-10-30",
+          "done": false
+        },
+        {
+          "title": "Corte (domingo 1/11): se apaga en Ecomm-App, se verifica con una pregunta de prueba y se prenden en el ERP la automática con el preescrito y el mensaje a acordar",
           "date": "2026-11-01",
           "done": false
         }
@@ -2336,7 +3161,7 @@
       "status": "pendiente",
       "estimateDays": 4,
       "dependsOn": [
-        "d-costos",
+        "d-importador",
         "d-envio-stock"
       ],
       "impl": [
@@ -2358,7 +3183,8 @@
           "date": "2026-11-01",
           "done": false
         }
-      ]
+      ],
+      "tech": "Las reglas leen el costo vigente del historial de costos (d-importador, 6 al 8/10), por la misma puerta que el Excel de d-costos (9/10). Un cambio de costo marca los precios «a revisar» y nunca escribe solo en Mercado Libre ni en Tienda Nube (docs/costos-y-rentabilidad.md)."
     },
     {
       "id": "d-propagar",
@@ -2373,7 +3199,9 @@
       "dependsOn": [
         "d-tn",
         "d-tn-stock",
-        "d-vinculacion"
+        "d-vinculacion",
+        "d-listo-publicar",
+        "d-publicar"
       ],
       "impl": [
         "f2-propagar"
@@ -2394,6 +3222,10 @@
           "date": "2026-11-01",
           "done": false
         }
+      ],
+      "tech": "La regla del 1/10 prohíbe crear y borrar en las pruebas: la creación en Tienda Nube se prueba con una tienda de prueba (hay que conseguirla) o con una sola alta de prueba oculta, si Walden lo permite (decisión 7 de docs/publicar-listo-y-catalogo.md, pedido a-alta-prueba-tn del 16/10). Usa la base de altas, el núcleo de completitud y las fotos que dejan hechos d-listo-publicar y d-publicar (5 al 9/10).",
+      "needs": [
+        "Si se permite una alta de prueba en Tienda Nube o se usa una tienda de prueba (Walden, 16/10)"
       ]
     },
     {
@@ -2410,14 +3242,15 @@
         "d-arca",
         "d-precios",
         "d-respuestas",
-        "d-propagar"
+        "d-propagar",
+        "d-acordar"
       ],
       "impl": [
         "f2-apagado"
       ],
       "tasks": [
         {
-          "title": "En el corte: apagar stock, facturación, respuestas, precios y migración de Ecomm-App, y revisar que ya no haga nada",
+          "title": "En el corte: apagar stock, facturación, respuestas y mensajes automáticos, precios y migración de Ecomm-App, y revisar que ya no haga nada",
           "date": "2026-11-01",
           "done": false
         },
@@ -2432,7 +3265,7 @@
           "done": false
         }
       ],
-      "tech": "Sin deploys: se revisa que Ecomm-App ya no escriba nada (stock, facturas, respuestas, precios, Tienda Nube), se lo desconecta de Mercado Libre y Tienda Nube y se exporta lo que haga falta guardar (comprobantes y ventas)."
+      "tech": "Sin deploys: se revisa que Ecomm-App ya no escriba nada (stock, facturas, respuestas, mensajes automáticos, precios, Tienda Nube), se lo desconecta de Mercado Libre y Tienda Nube y se exporta lo que haga falta guardar (comprobantes y ventas)."
     },
     {
       "id": "d-mayorista-catalogo",
@@ -2518,7 +3351,7 @@
           "done": false
         }
       ],
-      "tech": "Se construye en paralelo con d-mayorista-catalogo (comparten listas, escalas y mínimos): la puerta interna del ERP para confirmar y cancelar no necesita el catálogo terminado, y la prueba de punta a punta se hace con el catálogo online (20/11). Factura con el mismo emisor que d-arca, en producción desde el corte. Ya no espera al apagado de Ecomm-App."
+      "tech": "Se construye en paralelo con d-mayorista-catalogo (comparten listas, escalas y mínimos): la puerta interna del ERP para confirmar y cancelar no necesita el catálogo terminado, y la prueba de punta a punta se hace con el catálogo online (20/11). Factura con el mismo emisor que d-arca, en producción desde el corte. Ya no espera al apagado de Ecomm-App. Fija el costo de cada venta después de confirmar el pedido, como d-costo-venta. Si registra cheques, usa la tabla cheques y el núcleo de cuenta corriente de d-cuenta-proveedor (docs/cuentas-de-proveedores.md §5.7)."
     },
     {
       "id": "d-ubicaciones",
@@ -2860,10 +3693,37 @@
         "Tres temas: el oscuro de siempre (sin cambios), Walden claro y Walden oscuro, con contraste AA verificado y un selector en el escritorio, el celular y el WMS.",
         "App Android 1.6.0 publicada: ícono nuevo, cortina de arranque con la W animada igual que la web y el tema elegido recordado.",
         "Walden claro \"papel salvia\" (los fondos con una pizca del verde de la marca) como tema por defecto, con el tema guardado por usuario; en el Walden oscuro, los menús en verde.",
-        "La W sola, sin fondo, en todo el ERP, la web, los correos y el ícono de la app; en el centro del ecosistema, con un neón finito de su color. App 1.6.1 publicada."
+        "La W sola, sin fondo, en todo el ERP, la web, los correos y el ícono de la app; en el centro del ecosistema, con un neón finito de su color. App 1.6.1 publicada.",
+        "Pedido de Brian y Valentin (4/10) especificado y sumado al plan: menú Preguntas abajo de Publicaciones, responder desde el ERP, respuestas rápidas, respuestas automáticas por días y horarios con saludo y firma, y el mensaje automático de las ventas a acordar.",
+        "Mensaje a acordar: Ezequiel aclaró que en Ecomm-App se arma solo y lo manda una persona; en el ERP es igual (bandeja «Para enviar» con Enviar y Copiar, sin envío automático). d-acordar baja de 2,25 a 1,75 días y Preguntas para el corte, de 10,25 a 9,75.",
+        "El Depósito ya no recibe ni ve costos: el servidor los saca de cada respuesta (análisis de stock, catálogo, rentabilidad) y el celular compartido se recarga al cambiar de persona.",
+        "Toda la nota de Walden del 4/10 especificada en docs/: costos y rentabilidad, cuentas de proveedores, permisos, importador de órdenes de compra, publicar desde el ERP y preguntas (las dos versiones, unificadas en una). Sumada al plan, con lo imprescindible para el corte y el orden de noviembre."
       ],
-      "next": [],
+      "next": [
+        "Lunes 5/10: arreglar el rearmado antes de importar, para que lo creado en el ERP no se borre al releer Mercado Libre.",
+        "Martes 6/10: preguntarle a Walden si el costo de Ecomm-App es con o sin IVA, e importar los costos con su historial (una sola puerta).",
+        "Pedirle a Valentin la configuración de Preguntas de Ecomm-App y el horario de atención para el 9/10."
+      ],
       "blockers": []
+    },
+    {
+      "date": "2026-10-05",
+      "done": [
+        "Decisión de Ezequiel: todo lo pedido el 4/10 se construye ya, en paralelo con agentes, para probarlo en la demo del viernes 9/10. Nada queda para noviembre ni a definir por falta de tiempo.",
+        "Timelines rearmados por frentes, del 5 al 9/10: T1 costos y rentabilidad, T2 proveedores y comprobantes, T2b cuenta corriente, T3 importador de OC, T4 permisos, T5 publicar, T6 preguntas y T7 casilla de facturas. Lo que depende de afuera o escribe en los canales se prende por partes (d-encendido).",
+        "Noviembre vuelve a ser rentabilidad afinada con la Cyber (d-rentabilidad-cyber), devoluciones, mayorista y depósito por ubicaciones."
+      ],
+      "next": [
+        "Hoy: arrancan los ocho frentes en paralelo, y el arreglo del rearmado antes de importar (d-articulos).",
+        "Martes 6/10: la importación con el historial de costos (una sola puerta) y la respuesta de Walden sobre el IVA del costo.",
+        "Miércoles 7/10: ejemplos reales de facturas, notas de crédito, órdenes de compra y listas de los proveedores (Valentin).",
+        "Viernes 9/10: demo con datos reales y todo lo del 4/10 para probar."
+      ],
+      "blockers": [
+        "Exportación de Ecomm-App y lista matriz (pendiente desde el 2/10).",
+        "Clave de la API de Claude a nombre de Walden (Brian) y la casilla de facturas (Ezequiel): hasta que estén, Claude y la casilla se prueban simulados.",
+        "Permiso de mensajes de Mercado Libre (Brian, 13/10): hasta entonces, responder y «Enviar» solo simulan."
+      ]
     }
   ],
   "decisions": [
@@ -2968,6 +3828,24 @@
       "state": "tomada",
       "title": "Octubre de pruebas y el 1/11, listos para dejar Ecomm-App",
       "detail": "Lo decidió Ezequiel: del 19 al 30/10 el ERP escribe en Mercado Libre y Tienda Nube de a una publicación de prueba por canal, y Walden elige qué se manda (stock, precio, textos, fotos, atributos). El 1/11 todo listo para dejar Ecomm-App, facturación incluida; decisión el viernes 30/10 entre corte el 1/11 o el 8/11 (plan B). S3 (12 al 18/10): núcleo con datos reales y la escritura de prueba (d-ensayo), certificado de ARCA, y arrancan respuestas, precios, propagación y el stock de Tienda Nube. S4 (19 al 25/10): primera semana de pruebas, facturas de prueba con pedidos reales, FLEX, prueba de carga, capacitación; repaso el 23. S5 (26/10 al 1/11): segunda semana de pruebas, ensayo del corte el 29, decisión el 30, conteo el 31 y corte el 1/11. S6: Cyber (con el ERP o, con el plan B, con Ecomm-App y corte el 8/11). S7 a S10 sin cambios de fondo: rentabilidad, costos, devoluciones, mayorista y ubicaciones; baja de Ecomm-App el 30/11."
+    },
+    {
+      "date": "2026-10-04",
+      "state": "propuesta",
+      "title": "Preguntas (pedido del 4/10): qué entra en el corte y en qué orden (actualizada el 5/10)",
+      "detail": "Pedido (e) y (f) de Brian y Valentin, en cinco features que desde el 5/10 se construyen juntas para la demo del 9/10 (frente T6): d-preguntas (menú, configuración y escritor con guardia), d-respuestas (automáticas con el preescrito y sombra), d-acordar (mensaje a acordar: lo arma el ERP y lo manda una persona), d-preguntas-responder (respuestas rápidas y responder) y d-preguntas-nov (respuesta con datos, métricas y extras). El encendido sigue el calendario de siempre (d-encendido): permiso de mensajes el 13/10, sombra y mensaje a acordar simulando desde el 19/10, cuentas del equipo del 20 al 23/10, ensayo el 29/10 y, en el corte, primero se apaga en Ecomm-App y después se prende en el ERP. La respuesta con datos se prende solo si Walden la aprueba; la respuesta escrita con IA se decide el 16/10 (si la quieren, del 19 al 23/10, en sombra). Antes (4/10): 9,75 días del 13 al 30/10, responder con salida al 9–20/11 y la respuesta con datos desde el 9/11. Especificación: docs/preguntas-y-mensajes.md."
+    },
+    {
+      "date": "2026-10-04",
+      "state": "propuesta",
+      "title": "Nota del 4/10, (a) a (d) y costos: qué entra en el corte y qué en noviembre (reemplazada el 5/10)",
+      "detail": "Reemplazada por «Lo pedido el 4/10 se construye ya, en paralelo (frentes T1 a T7)». La idea original: del 13 al 30/10 ya había unos 75 días en 14 hábiles, así que al corte entraba solo lo imprescindible: el arreglo del rearmado en d-articulos (5/10), el historial de costos en d-importador (6 al 8/10), d-costo-manual (20/10) y, si octubre daba, d-costo-venta (21 al 27/10). Noviembre, en orden y cortando desde abajo: d-rentabilidad y d-costos; d-facturas-proveedor (B1 mínimo); d-permisos; d-listo-publicar y d-publicar; d-importador-oc (etapa 1). B2 a B6, Claude y crear en ML quedaban a definir con Walden."
+    },
+    {
+      "date": "2026-10-05",
+      "state": "tomada",
+      "title": "Lo pedido el 4/10 se construye ya, en paralelo (frentes T1 a T7)",
+      "detail": "Lo decidió Ezequiel: «Si te pedí eso, era para cuando lo pedí. Avanzá con todo eso». Del 5 al 9/10, con agentes en paralelo y para la demo del viernes 9/10: T1 costos (historial en d-importador, d-costo-manual, d-costo-venta, d-rentabilidad y d-costos); T2 proveedores y comprobantes (d-facturas-proveedor, B1 completo); T2b cuenta corriente (d-cuenta-proveedor, B2 y Ganancias); T7 casilla (d-casilla-facturas, B3); T3 importador de OC (d-importador-oc, etapas 1 a 4); T4 permisos (d-permisos, partes 1 y 2); T5 publicar (d-listo-publicar y d-publicar, con crear en ML); T6 preguntas (las cinco features de Preguntas). Los frentes comparten contratos (servicio de costos, claves de permisos, cliente de Claude, núcleo de herencia, base de altas) que se construyen una vez: las dependencias entre ellos pasan al texto técnico. Lo de afuera se prende en d-encendido: casilla, clave de Claude (tope US$ 40) y permiso de mensajes (13/10). La escritura en ML y TN sigue apagada hasta decidirla (pruebas del 19 al 30/10, corte 1/11). B4, con d-recepcion (16/10); IIBB, IVA y B6, si el contador lo pide, del 19 al 23/10. Noviembre: d-rentabilidad-cyber, devoluciones, mayorista y ubicaciones."
     }
   ]
 }
