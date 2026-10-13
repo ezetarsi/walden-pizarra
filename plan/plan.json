@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-10-05T08:41:00-03:00",
+  "updatedAt": "2026-10-13T17:40:00-03:00",
   "title": "Plan de implementación",
   "subtitle": "Del relevamiento a un ERP que reemplaza a Ecomm-App: octubre es para construirlo con datos reales y probarlo escribiendo de a una publicación en Mercado Libre y Tienda Nube; el 1/11 está todo listo para el corte (se decide el 30/10) y en noviembre se suman el mayorista y el depósito por ubicaciones. Acá marcamos lo hecho, lo que sigue y lo que necesitamos de ustedes.",
   "goal": {
@@ -917,14 +917,16 @@
     {
       "id": "f2-precios",
       "title": "Precios desde el ERP",
-      "detail": "Pasar la actualización de precios de Ecomm-App al ERP (por canal, con reglas sobre el costo), para que stock y precios salgan del mismo lugar. Se prueba en las publicaciones de prueba del 19 al 30/10 y entra en el corte.",
+      "detail": "Desde el 13/10 el ERP tiene el menú Precios: una lista por canal (Mercado Libre Clásica y Premium, Tienda Nube, el catálogo mayorista y especiales por cliente) que parte del costo, por defecto el mayor entre costo y reposición, con reglas por variante, producto, marca, proveedor, categoría o rubro (gana la más específica), redondeo por canal, «Probar con un artículo», vista previa y aplicar con historial. Permisos para ver, editar y aplicar por separado. Un costo nuevo no cambia ningún precio solo: queda en «A revisar». Los precios de Mercado Libre y Tienda Nube se cargan a mano con lo que propone el ERP (copiar o Excel, decisión del 13/10); la lista del catálogo mayorista ya se maneja desde Precios. Falta cargar los datos reales de cada canal (cargo por vender, impuestos, cuotas sin interés) y compararlo con los precios de hoy en la marcha blanca (19 al 30/10).",
       "phase": "fase-1",
       "lane": "articulos",
       "start": "2026-10-13",
       "end": "2026-11-01",
-      "status": "pendiente",
+      "status": "en_curso",
       "owner": "sebigus",
-      "priority": "importante"
+      "priority": "importante",
+      "why": "Brian y Valentin (13/10): una lista por canal, porque la del catálogo mayorista no es la misma que la de Mercado Libre o Tienda Nube, que parta del costo y con fórmulas por categoría, rubro, etc.",
+      "progress": 60
     },
     {
       "id": "f2-propagar",
