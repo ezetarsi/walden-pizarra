@@ -1,0 +1,33 @@
+[Unit]
+Description=Walden - Pizarra colaborativa del proyecto Walden (ERP/WMS/Catalogo)
+After=network.target
+
+[Service]
+Type=simple
+User=pizarra
+Group=pizarra
+WorkingDirectory=/opt/pizarra/app
+EnvironmentFile=-/opt/pizarra/.env
+Environment=NODE_ENV=production
+Environment=PORT=8787
+# Solo loopback: la entrada es el tunel de Cloudflare (pizarra-tunel) y, cuando
+# exista el subdominio, nginx. Igual que tickets/catalogo.
+Environment=HOST=127.0.0.1
+Environment=DATA_DIR=/opt/pizarra/data
+Environment=TRUST_PROXY=true
+Environment=TRUST_PROXY_HOPS=1
+Environment=COOKIE_SECURE=true
+# Node 24 portable (necesita node:sqlite); el node del sistema (18) no se toca.
+ExecStart=/opt/pizarra/node/bin/node dist-server/index.js
+Restart=on-failure
+RestartSec=5
+# SIGTERM: el servidor guarda las pizarras antes de salir.
+TimeoutStopSec=20
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/pizarra/data
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,19 @@
+[Unit]
+Description=Walden - Pizarra: tunel temporal de Cloudflare (link *.trycloudflare.com)
+# Temporal hasta tener el subdominio con nginx. El link cambia si este servicio se reinicia:
+# el actual se ve con /opt/pizarra/url-actual.sh
+After=network-online.target pizarra.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pizarra
+Group=pizarra
+ExecStart=/usr/local/bin/cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8787
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

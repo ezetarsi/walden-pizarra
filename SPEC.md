@@ -14,8 +14,8 @@ Tono cálido y claro, sin tecnicismos innecesarios (Brian y Valentin no son téc
 ## 0. Entorno y reglas para agentes
 
 - Windows. Node 24 está en `C:\Program Files\nodejs` pero **no** en el PATH heredado. En cada comando:
-  - Bash: `export PATH="/c/Program Files/nodejs:$PATH"; cd /c/walden/pizarra && ...`
-  - PowerShell: `$env:PATH = "C:\Program Files\nodejs;" + $env:PATH; Set-Location C:\walden\pizarra; ...`
+  - Bash: `export PATH="/c/Program Files/nodejs:$PATH"; cd /c/walden-pizarra && ...`
+  - PowerShell: `$env:PATH = "C:\Program Files\nodejs;" + $env:PATH; Set-Location C:\walden-pizarra; ...`
 - **No correr `npm install` ni agregar dependencias.** Todo lo necesario ya está instalado (ver package.json).
   Si algo falta de verdad, dejalo anotado en tu respuesta final.
 - **Solo editá los archivos que te asignaron** (§2). Los archivos de contrato (§3) son de solo lectura:

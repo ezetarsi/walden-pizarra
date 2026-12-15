@@ -201,6 +201,10 @@ de Odoo, catalogo, preventa y tickets, con el mismo esquema que esas apps:
 | Link público temporal (`*.trycloudflare.com`) | `pizarra-tunel.service` |
 | Respaldo | `pizarra-respaldo.timer` → `/opt/pizarra/respaldo.sh` |
 
+Las unidades de systemd y el script de respaldo están en [`infra/`](infra/README.md). Hasta el 15/12/2026 vivían en el
+repo de Walden, con la pizarra entera. El bloque de nginx de `pizarra.waldentoys.com.ar` es compartido con el ERP y
+sigue en `infra/nginx/walden.conf` de ezetarsi/walden-erp: ver [infra/README.md](infra/README.md).
+
 Comandos útiles (desde Git Bash con la clave `~/.ssh/id_ed25519`):
 
 ```bash

@@ -1,0 +1,13 @@
+[Unit]
+Description=Walden - Pizarra: respaldo diario de la base (30 dias en /opt/pizarra/respaldos)
+
+[Service]
+Type=oneshot
+User=pizarra
+Group=pizarra
+ExecStart=/opt/pizarra/respaldo.sh
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/pizarra/data /opt/pizarra/respaldos
